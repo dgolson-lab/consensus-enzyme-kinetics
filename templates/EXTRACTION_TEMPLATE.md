@@ -133,3 +133,18 @@ ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,
 - `enzyme`: e.g. `yeast ADH1 (commercial, Sigma)`, `yeast ADH1 recombinant`, `yeast ADH2`, `yeast ADH (isozyme n.s.)`.
 - `confirmed_on_page_image`: `yes` / `no` (say why in notes).
 - Keep the paper's own units; do not convert.
+
+
+---
+
+## Digitized Figure Data Schema (`*_digitized.csv`)
+
+Every CSV containing data points digitized from a published chart MUST preserve full two-stage provenance on every row:
+
+1. **Original chart coordinates & axis units** (for direct verification against `overlays/*.png`):
+   - `plot_x`, `plot_x_label` — numeric x-coordinate and axis label/units exactly as plotted on the original figure (e.g., `1/[ethanol] (M^-1)`, `[ethanol] (M)`, `pH`).
+   - `plot_y`, `plot_y_label` — numeric y-coordinate and axis label/units exactly as plotted (e.g., `1/v (min/OD)`, `e/v0 (s)`, `log10(V1/Kb)`).
+2. **Standardized analysis columns** (consistent SI/biochemical units: `mM`, `s`, `s^-1`, `°C`):
+   - Substrate/coenzyme concentrations (`ethanol_mM`, `acetaldehyde_mM`, `NAD_mM`, `NADH_mM`) and `rate` + `rate_units` (or `value` + `units`).
+3. **Explicit conversion provenance (`conversion_note`):**
+   - Plain-text formula describing exactly how each standardized column was derived from `(plot_x, plot_y)` (e.g., `ethanol_mM = 1000 / plot_x; rate = 1 / plot_y`, plus whether nominal caption concentrations were snapped).

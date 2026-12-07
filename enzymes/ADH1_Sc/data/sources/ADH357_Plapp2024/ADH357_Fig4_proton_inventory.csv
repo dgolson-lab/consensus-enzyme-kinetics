@@ -1,37 +1,37 @@
-panel,pH,substrate,mole_fraction_D2O,V1_over_Kb_mM-1_s-1
-A,9.0,1-butanol,0.0,1.116
-A,9.0,1-butanol,0.125,1.254
-A,9.0,1-butanol,0.25,1.386
-A,9.0,1-butanol,0.375,1.548
-A,9.0,1-butanol,0.5,1.7
-A,9.0,1-butanol,0.625,1.876
-A,9.0,1-butanol,0.75,2.102
-A,9.0,1-butanol,0.875,2.242
-A,9.0,1-butanol,1.0,2.414
-A,9.0,1-butanol-d9,0.0,0.256
-A,9.0,1-butanol-d9,0.125,0.2955
-A,9.0,1-butanol-d9,0.25,0.3282
-A,9.0,1-butanol-d9,0.375,0.3691
-A,9.0,1-butanol-d9,0.5,0.4169
-A,9.0,1-butanol-d9,0.625,0.4716
-A,9.0,1-butanol-d9,0.75,0.5209
-A,9.0,1-butanol-d9,0.875,0.5746
-A,9.0,1-butanol-d9,1.0,0.6461
-B,6.0,1-butanol,0.0,0.1018
-B,6.0,1-butanol,0.125,0.1075
-B,6.0,1-butanol,0.25,0.123
-B,6.0,1-butanol,0.375,0.1364
-B,6.0,1-butanol,0.5,0.1546
-B,6.0,1-butanol,0.625,0.1793
-B,6.0,1-butanol,0.75,0.1973
-B,6.0,1-butanol,0.875,0.2055
-B,6.0,1-butanol,1.0,0.2358
-B,6.0,1-butanol-d9,0.0,0.02238
-B,6.0,1-butanol-d9,0.125,0.02657
-B,6.0,1-butanol-d9,0.25,0.0283
-B,6.0,1-butanol-d9,0.375,0.03466
-B,6.0,1-butanol-d9,0.5,0.03753
-B,6.0,1-butanol-d9,0.625,0.04112
-B,6.0,1-butanol-d9,0.75,0.04452
-B,6.0,1-butanol-d9,0.875,0.05018
-B,6.0,1-butanol-d9,1.0,0.05574
+panel,pH,substrate,mole_fraction_D2O,V1_over_Kb_mM-1_s-1,plot_x,plot_x_label,plot_y,plot_y_label,conversion_note
+A,9.0,1-butanol,0.0,1.116,0.0,mole fraction D2O (n),1.116,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.125,1.254,0.125,mole fraction D2O (n),1.254,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.25,1.386,0.25,mole fraction D2O (n),1.386,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.375,1.548,0.375,mole fraction D2O (n),1.548,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.5,1.7,0.5,mole fraction D2O (n),1.7,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.625,1.876,0.625,mole fraction D2O (n),1.876,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.75,2.102,0.75,mole fraction D2O (n),2.102,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,0.875,2.242,0.875,mole fraction D2O (n),2.242,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol,1.0,2.414,1.0,mole fraction D2O (n),2.414,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.0,0.256,0.0,mole fraction D2O (n),0.256,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.125,0.2955,0.125,mole fraction D2O (n),0.2955,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.25,0.3282,0.25,mole fraction D2O (n),0.3282,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.375,0.3691,0.375,mole fraction D2O (n),0.3691,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.5,0.4169,0.5,mole fraction D2O (n),0.4169,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.625,0.4716,0.625,mole fraction D2O (n),0.4716,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.75,0.5209,0.75,mole fraction D2O (n),0.5209,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,0.875,0.5746,0.875,mole fraction D2O (n),0.5746,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+A,9.0,1-butanol-d9,1.0,0.6461,1.0,mole fraction D2O (n),0.6461,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.0,0.1018,0.0,mole fraction D2O (n),0.1018,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.125,0.1075,0.125,mole fraction D2O (n),0.1075,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.25,0.123,0.25,mole fraction D2O (n),0.123,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.375,0.1364,0.375,mole fraction D2O (n),0.1364,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.5,0.1546,0.5,mole fraction D2O (n),0.1546,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.625,0.1793,0.625,mole fraction D2O (n),0.1793,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.75,0.1973,0.75,mole fraction D2O (n),0.1973,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,0.875,0.2055,0.875,mole fraction D2O (n),0.2055,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol,1.0,0.2358,1.0,mole fraction D2O (n),0.2358,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.0,0.02238,0.0,mole fraction D2O (n),0.02238,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.125,0.02657,0.125,mole fraction D2O (n),0.02657,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.25,0.0283,0.25,mole fraction D2O (n),0.0283,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.375,0.03466,0.375,mole fraction D2O (n),0.03466,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.5,0.03753,0.5,mole fraction D2O (n),0.03753,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.625,0.04112,0.625,mole fraction D2O (n),0.04112,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.75,0.04452,0.75,mole fraction D2O (n),0.04452,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,0.875,0.05018,0.875,mole fraction D2O (n),0.05018,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)
+B,6.0,1-butanol-d9,1.0,0.05574,1.0,mole fraction D2O (n),0.05574,V1/Kb (mM^-1 s^-1),mole_fraction_D2O = plot_x (direct); V1_over_Kb_mM-1_s-1 = plot_y (plotted directly in linear mM^-1 s^-1)

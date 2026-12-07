@@ -1,46 +1,46 @@
-substrate,solvent,pL,log10_V1_over_Kb,V1_over_Kb_mM-1_s-1
-1-butanol,D2O,6.11,-0.333,0.464
-1-butanol,D2O,6.42,-0.173,0.671
-1-butanol,D2O,6.81,0.021,1.05
-1-butanol,D2O,7.47,0.317,2.08
-1-butanol,D2O,7.66,0.399,2.5
-1-butanol,D2O,7.92,0.482,3.03
-1-butanol,D2O,8.62,0.659,4.56
-1-butanol,D2O,8.94,0.702,5.03
-1-butanol,D2O,9.23,0.766,5.84
-1-butanol,D2O,9.71,0.903,7.99
-1-butanol,D2O,10.12,0.994,9.86
-1-butanol,H2O,6.26,-0.452,0.353
-1-butanol,H2O,6.43,-0.374,0.422
-1-butanol,H2O,6.58,-0.322,0.476
-1-butanol,H2O,6.78,-0.219,0.604
-1-butanol,H2O,6.96,-0.145,0.717
-1-butanol,H2O,7.37,0.041,1.1
-1-butanol,H2O,7.7,0.175,1.5
-1-butanol,H2O,8.06,0.272,1.87
-1-butanol,H2O,8.48,0.341,2.19
-1-butanol,H2O,9.13,0.481,3.03
-1-butanol,H2O,9.47,0.591,3.9
-1-butanol,H2O,10.02,0.752,5.64
-1-butanol-d9,D2O,6.11,-0.918,0.121
-1-butanol-d9,D2O,6.42,-0.764,0.172
-1-butanol-d9,D2O,6.81,-0.584,0.26
-1-butanol-d9,D2O,7.41,-0.287,0.516
-1-butanol-d9,D2O,7.63,-0.171,0.674
-1-butanol-d9,D2O,7.94,-0.093,0.807
-1-butanol-d9,D2O,8.51,0.062,1.15
-1-butanol-d9,D2O,9.08,0.162,1.45
-1-butanol-d9,D2O,9.52,0.313,2.05
-1-butanol-d9,D2O,9.99,0.486,3.06
-1-butanol-d9,H2O,6.14,-1.124,0.0752
-1-butanol-d9,H2O,6.45,-0.975,0.106
-1-butanol-d9,H2O,7.33,-0.565,0.272
-1-butanol-d9,H2O,7.84,-0.399,0.399
-1-butanol-d9,H2O,8.17,-0.32,0.478
-1-butanol-d9,H2O,8.67,-0.21,0.616
-1-butanol-d9,H2O,8.9,-0.184,0.655
-1-butanol-d9,H2O,9.17,-0.117,0.764
-1-butanol-d9,H2O,9.52,0.005,1.01
-1-butanol-d9,H2O,9.87,0.133,1.36
-1-butanol-d9,H2O,10.07,0.203,1.59
-1-butanol-d9,H2O,10.39,0.227,1.69
+substrate,solvent,pL,log10_V1_over_Kb,V1_over_Kb_mM-1_s-1,plot_x,plot_x_label,plot_y,plot_y_label,conversion_note
+1-butanol,D2O,6.11,-0.333,0.464,6.11,pH or pD (pL),-0.333,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,6.42,-0.173,0.671,6.42,pH or pD (pL),-0.173,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,6.81,0.021,1.05,6.81,pH or pD (pL),0.021,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,7.47,0.317,2.08,7.47,pH or pD (pL),0.317,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,7.66,0.399,2.5,7.66,pH or pD (pL),0.399,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,7.92,0.482,3.03,7.92,pH or pD (pL),0.482,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,8.62,0.659,4.56,8.62,pH or pD (pL),0.659,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,8.94,0.702,5.03,8.94,pH or pD (pL),0.702,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,9.23,0.766,5.84,9.23,pH or pD (pL),0.766,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,9.71,0.903,7.99,9.71,pH or pD (pL),0.903,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,D2O,10.12,0.994,9.86,10.12,pH or pD (pL),0.994,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,6.26,-0.452,0.353,6.26,pH or pD (pL),-0.452,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,6.43,-0.374,0.422,6.43,pH or pD (pL),-0.374,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,6.58,-0.322,0.476,6.58,pH or pD (pL),-0.322,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,6.78,-0.219,0.604,6.78,pH or pD (pL),-0.219,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,6.96,-0.145,0.717,6.96,pH or pD (pL),-0.145,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,7.37,0.041,1.1,7.37,pH or pD (pL),0.041,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,7.7,0.175,1.5,7.7,pH or pD (pL),0.175,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,8.06,0.272,1.87,8.06,pH or pD (pL),0.272,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,8.48,0.341,2.19,8.48,pH or pD (pL),0.341,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,9.13,0.481,3.03,9.13,pH or pD (pL),0.481,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,9.47,0.591,3.9,9.47,pH or pD (pL),0.591,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol,H2O,10.02,0.752,5.64,10.02,pH or pD (pL),0.752,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,6.11,-0.918,0.121,6.11,pH or pD (pL),-0.918,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,6.42,-0.764,0.172,6.42,pH or pD (pL),-0.764,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,6.81,-0.584,0.26,6.81,pH or pD (pL),-0.584,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,7.41,-0.287,0.516,7.41,pH or pD (pL),-0.287,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,7.63,-0.171,0.674,7.63,pH or pD (pL),-0.171,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,7.94,-0.093,0.807,7.94,pH or pD (pL),-0.093,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,8.51,0.062,1.15,8.51,pH or pD (pL),0.062,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,9.08,0.162,1.45,9.08,pH or pD (pL),0.162,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,9.52,0.313,2.05,9.52,pH or pD (pL),0.313,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,D2O,9.99,0.486,3.06,9.99,pH or pD (pL),0.486,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,6.14,-1.124,0.0752,6.14,pH or pD (pL),-1.124,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,6.45,-0.975,0.106,6.45,pH or pD (pL),-0.975,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,7.33,-0.565,0.272,7.33,pH or pD (pL),-0.565,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,7.84,-0.399,0.399,7.84,pH or pD (pL),-0.399,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,8.17,-0.32,0.478,8.17,pH or pD (pL),-0.32,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,8.67,-0.21,0.616,8.67,pH or pD (pL),-0.21,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,8.9,-0.184,0.655,8.9,pH or pD (pL),-0.184,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,9.17,-0.117,0.764,9.17,pH or pD (pL),-0.117,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,9.52,0.005,1.01,9.52,pH or pD (pL),0.005,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,9.87,0.133,1.36,9.87,pH or pD (pL),0.133,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,10.07,0.203,1.59,10.07,pH or pD (pL),0.203,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
+1-butanol-d9,H2O,10.39,0.227,1.69,10.39,pH or pD (pL),0.227,"log10(V1/Kb, mM^-1 s^-1)",pL = plot_x (direct); V1_over_Kb_mM-1_s-1 = 10^plot_y (linear catalytic efficiency from log10 y-axis)
