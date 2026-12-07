@@ -1,0 +1,9 @@
+THIRD-PARTY VERIFICATION OVERLAY NOTICE
+
+These PNG images plot our extracted/digitized coordinates directly onto cropped
+figure panels from the original publication or thesis so reviewers and users can
+visually double-check data extraction accuracy.
+
+The underlying original figure panels remain copyright of their respective
+authors and publishers and are EXCLUDED from this repository's CC BY 4.0
+license. Confirm publisher permissions before public redistribution.

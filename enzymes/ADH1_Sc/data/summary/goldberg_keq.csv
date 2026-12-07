@@ -1,0 +1,63 @@
+source,grade,T_C,pH,I_M,I_basis,Keq_app
+Euler & Adler 1936,C,25,6.4,,,1.3e-5
+Euler & Adler 1936,C,25,7.0,,,5.3e-5
+Euler & Adler 1936,C,25,7.7,,,1.3e-4
+Adler & Sreenivasaya 1937,D,25,6.05,,,6.0e-6
+Adler & Sreenivasaya 1937,D,25,7.25,,,7.7e-5
+Adler & Sreenivasaya 1937,D,25,8.0,,,1.2e-5
+Negelein & Wulff 1937,C,20,7.9,,,7.41e-4
+Schlenk 1938,C,25,6.30,,,2.6e-5
+Schlenk 1938,C,25,6.85,,,8.8e-5
+Schlenk 1938,C,25,7.15,,,1.9e-4
+Schlenk 1938,C,25,7.34,,,3.0e-4
+Schlenk 1938,C,25,7.61,,,5.1e-4
+Schlenk 1938,C,25,7.77,,,8.0e-4
+Schlenk 1938,C,25,8.17,,,2.2e-3
+Racker 1950,B,25,8.0,,,1.15e-3
+Theorell & Bonnichsen 1951,B,20,7.0,,,1.1e-4
+Theorell & Bonnichsen 1951,B,20,8.0,,,7.1e-4
+Theorell & Bonnichsen 1951,B,20,9.0,,,1.05e-2
+Theorell & Bonnichsen 1951,B,20,10.0,,,9.0e-2
+Kaplan 1956,C,30,7.0,,,1.6e-4
+Backlin 1958,A,20,7.0,0.1,stated,7.95e-5
+Backlin 1958,A,20,8.0,0.1,stated,8.40e-4
+Backlin 1958,A,20,9.0,0.1,stated,8.07e-3
+Backlin 1958,A,20,10.0,0.1,stated,7.95e-2
+Backlin 1958,A,20,7.0,0.050,stated,7.36e-5
+Backlin 1958,A,20,7.0,0.096,stated,8.07e-5
+Backlin 1958,A,20,7.0,0.189,stated,9.27e-5
+Backlin 1958,A,20,7.0,0.259,stated,9.25e-5
+Backlin 1958,A,20,7.0,0.376,stated,9.97e-5
+Backlin 1958,A,20,7.0,0.423,stated,1.047e-4
+Backlin 1958,A,20,7.0,0.749,stated,1.184e-4
+Backlin 1958,A,15,7.0,0.1,stated,6.46e-5
+Backlin 1958,A,20,7.0,0.1,stated,8.00e-5
+Backlin 1958,A,25,7.0,0.1,stated,9.77e-5
+Backlin 1958,A,30,7.0,0.1,stated,1.202e-4
+Backlin 1958,A,35,7.0,0.1,stated,1.445e-4
+Backlin 1958,A,15,8.0,0.1,stated,6.42e-4
+Backlin 1958,A,20,8.0,0.1,stated,7.95e-4
+Backlin 1958,A,25,8.0,0.1,stated,9.66e-4
+Backlin 1958,A,30,8.0,0.1,stated,1.175e-3
+Backlin 1958,A,35,8.0,0.1,stated,1.413e-3
+Backlin 1958,A,15,9.0,0.1,stated,6.35e-3
+Backlin 1958,A,20,9.0,0.1,stated,7.94e-3
+Backlin 1958,A,25,9.0,0.1,stated,9.72e-3
+Backlin 1958,A,30,9.0,0.1,stated,1.200e-2
+Backlin 1958,A,35,9.0,0.1,stated,1.454e-2
+Burton 1974,A,10.6,7.691,0.012,from buffer,1.44e-4
+Burton 1974,A,10.6,7.680,0.012,from buffer,1.28e-4
+Burton 1974,A,10.6,7.673,0.012,from buffer,1.19e-4
+Burton 1974,A,17.35,7.658,0.012,from buffer,1.87e-4
+Burton 1974,A,17.35,7.646,0.012,from buffer,1.74e-4
+Burton 1974,A,20.25,7.635,0.012,from buffer,2.13e-4
+Burton 1974,A,34.6,7.605,0.012,from buffer,5.42e-4
+Burton 1974,A,34.6,7.584,0.012,from buffer,4.87e-4
+Burton 1974,A,34.6,7.571,0.012,from buffer,4.38e-4
+Burton 1974,A,42.8,7.568,0.012,from buffer,7.34e-4
+Burton 1974,A,42.8,7.545,0.012,from buffer,6.80e-4
+Burton 1974,A,42.8,7.528,0.012,from buffer,6.63e-4
+Cornell 1979,B,38,7.0,0.25,stated,1.94e-4
+Cook 1980,C,25,9.0,,,2.9e-3
+Crabb 1983,C,37,7.3,,,3.7e-4
+Bedino & Testore 1987,C,25,7.4,,,2.4e-4

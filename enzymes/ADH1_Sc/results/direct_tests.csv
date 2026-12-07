@@ -1,0 +1,5 @@
+comparison (ratio of the two buffers),Ka,Kb,Kia,Kq,Kp,Kiq,V1,V2,V1/Kb,V2/Kq,V2/Kp
+"Wild type, pH 7.3: 83 mM phosphate + KCl / pyrophosphate + phosphate (Iowa)",1.12,0.66,1.44,1.00,0.67,1.09,0.95,0.75,1.44,0.74,1.11
+"H44R/H48Q mutant, pH 7.3: same two buffers (Iowa, Jacobi 2024)",3.93,1.05,1.01,0.99,1.08,0.65,1.78,1.58,1.70,1.60,1.46
+"Wild type, pH 9.9: glycine / carbonate (Hull, Dickenson 1975, 1977)",0.55,1.09,1.22,0.63,1.26,0.57,0.87,1.09,0.80,1.72,0.87
+"Wild type, pH 9.9: pyrophosphate / carbonate (Hull, Dickenson 1977)",,,,2.64,2.30,0.94,,2.40,,0.91,1.04

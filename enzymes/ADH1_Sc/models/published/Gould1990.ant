@@ -1,0 +1,29 @@
+// Gould & Plapp (1990) Biochemistry 29:5463 — Table I wild-type recombinant S. cerevisiae ADH1 (pH 7.3, 30 C, 83 mM K-phosphate + 40 mM KCl).
+model ADH1_Gould1990(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+
+  // Parameters (mM, s; mM/s (set ADH1 in mM active sites))
+  V1  = 360;          // s-1 (ethanol oxidation)
+  V2  = 1800;          // s-1 (acetaldehyde reduction)
+  Ka  = 0.16;          // mM (Km NAD+)
+  Kb  = 21.0;          // mM (Km ethanol)
+  Kia = 0.95;         // mM (Ki NAD+)
+  Kp  = 0.74;          // mM (Km acetaldehyde)
+  Kq  = 0.094;          // mM (Km NADH)
+  Kiq = 0.031;         // mM (Ki NADH)
+  Kip = 1.5;         // mM (Ki acetaldehyde)
+  Kib = 120.0;         // mM (Ki ethanol)
+  Keq := V1 * Kp * Kiq / (V2 * Kb * Kia);   // Haldane-consistent apparent Keq (ox)
+  r   := V1 / (V2 * Keq);
+
+  // Positive flux = acetaldehyde reduction (AcH + NADH -> EtOH + NAD+)
+  J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
+    ADH1 * V1 * (Acetaldehyde * NADH / Keq - Ethanol * NAD) / ( \
+      Kia * Kb + Kb * NAD + Ka * Ethanol + NAD * Ethanol \
+      + r * (Kq * Acetaldehyde + Kp * NADH + Acetaldehyde * NADH) \
+      + r * Kq * NAD * Acetaldehyde / Kia + Ka * Ethanol * NADH / Kiq + NAD * Ethanol * Acetaldehyde / Kip + r * Ethanol * Acetaldehyde * NADH / Kib \
+    );
+
+  // Default initial concentrations (mM) for smoke testing
+  Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
+end

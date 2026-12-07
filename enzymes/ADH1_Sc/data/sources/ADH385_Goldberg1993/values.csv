@@ -1,0 +1,66 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH385,Keq,K',1.3e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,6.4,,,,,,quoted,p.523,yes,Euler & Adler 1936,yes,Goldberg grade C
+ADH385,Keq,K',5.3e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.0,,,,,,quoted,p.523,yes,Euler & Adler 1936,yes,Goldberg grade C
+ADH385,Keq,K',1.3e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.7,,,,,,quoted,p.523,yes,Euler & Adler 1936,yes,Goldberg grade C
+ADH385,Keq,K',6.0e-6,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,6.05,,,,,,quoted,p.523,yes,Adler & Sreenivasaya 1937,yes,Goldberg grade D
+ADH385,Keq,K',7.7e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.25,,,,,,quoted,p.523,yes,Adler & Sreenivasaya 1937,yes,Goldberg grade D
+ADH385,Keq,K',1.2e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,8.0,,,,,,quoted,p.523,yes,Adler & Sreenivasaya 1937,yes,Goldberg grade D
+ADH385,Keq,K',7.41e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.9,,,,,,quoted,p.523,yes,Negelein & Wulff 1937,yes,Goldberg grade C
+ADH385,Keq,K',2.6e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,6.30,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',8.8e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,6.85,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',1.9e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.15,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',3.0e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.34,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',5.1e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.61,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',8.0e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.77,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',2.2e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,8.17,,,,,,quoted,p.523,yes,Schlenk 1938,yes,Goldberg grade C
+ADH385,Keq,K',1.15e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,8.0,,,,,,quoted,p.523,yes,Racker 1950,yes,Goldberg grade B
+ADH385,Keq,K',1.1e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,,,,,quoted,p.523,yes,Theorell & Bonnichsen 1951,yes,Goldberg grade B
+ADH385,Keq,K',7.1e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,8.0,,,,,,quoted,p.523,yes,Theorell & Bonnichsen 1951,yes,Goldberg grade B
+ADH385,Keq,K',1.05e-2,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,9.0,,,,,,quoted,p.523,yes,Theorell & Bonnichsen 1951,yes,Goldberg grade B
+ADH385,Keq,K',9.0e-2,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,10.0,,,,,,quoted,p.523,yes,Theorell & Bonnichsen 1951,yes,Goldberg grade B
+ADH385,Keq,K',1.6e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,30,7.0,,,,,,quoted,p.523,yes,Kaplan 1956,yes,Goldberg grade C
+ADH385,Keq,K',7.95e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',8.40e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',8.07e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',7.95e-2,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,10.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',7.36e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.050 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',8.07e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.096 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.27e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.189 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.25e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.259 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.97e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.376 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.047e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.423 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.184e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.749 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',6.46e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,15,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',8.00e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.77e-5,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.202e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,30,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.445e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,35,7.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',6.42e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,15,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',7.95e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.66e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.175e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,30,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.413e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,35,8.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',6.35e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,15,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',7.94e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',9.72e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.200e-2,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,30,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.454e-2,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,35,9.0,,I 0.1 M,,,,quoted,p.524,yes,Bäcklin 1958,yes,Goldberg grade A
+ADH385,Keq,K',1.44e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,10.6,7.691,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',1.28e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,10.6,7.680,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',1.19e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,10.6,7.673,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',1.87e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,17.35,7.658,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',1.74e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,17.35,7.646,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',2.13e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,20.25,7.635,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',5.42e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,34.6,7.605,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',4.87e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,34.6,7.584,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',4.38e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,34.6,7.571,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',7.34e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,42.8,7.568,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',6.80e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,42.8,7.545,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',6.63e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,42.8,7.528,,I 0.012 M (estimated from buffer),,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A
+ADH385,Keq,K',1.94e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,38,7.0,,I 0.25 M,,,,quoted,p.524,yes,Cornell 1979,yes,Goldberg grade B
+ADH385,Keq,K',2.9e-3,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,9.0,,,,,,quoted,p.524,yes,Cook 1980,yes,Goldberg grade C
+ADH385,Keq,K',3.7e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,37,7.3,,,,,,quoted,p.525,yes,Crabb 1983,yes,Goldberg grade C
+ADH385,Keq,K',2.4e-4,,dimensionless (H+ not included),n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.4,,,,,,quoted,p.525,yes,Bedino & Testore 1987,yes,Goldberg grade C
+ADH385,deltaH,ΔrH'°,29.8,,kJ/mol,n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,7.0,,,,,,quoted,p.524,yes,Bäcklin 1958,yes,"Goldberg grade A; from temperature dependence, I 0.1 M"
+ADH385,deltaH,ΔrH'°,39.6,,kJ/mol,n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,,7.6,,,,,,quoted,p.524,yes,Burton 1974,yes,Goldberg grade A; ignores pH drift with temperature; about 47 when corrected
+ADH385,deltaH,ΔrH'°,49.8,,kJ/mol,n/a (equilibrium),,EtOH-ox,ethanol,NAD+,,25,8.9,,,,,,quoted,p.525,yes,Brattlie 1983,yes,Goldberg grade A; calorimetry

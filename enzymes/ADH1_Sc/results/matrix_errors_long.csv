@@ -1,0 +1,331 @@
+model,dataset,paper,data_type,n_values,n_free_scales,n_scored,error_pct,rms_log10,partial,in_sample
+ADH1_Sc (final),Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,11.45,0.04707,False,1
+ADH1_Sc (final),Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,6.753,0.02838,False,1
+ADH1_Sc (final),Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,9.813,0.04065,False,1
+ADH1_Sc (final),Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,7.447,0.03119,False,1
+ADH1_Sc (final),Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,11.77,0.04832,False,1
+ADH1_Sc (final),Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,6.514,0.02741,False,1
+ADH1_Sc (final),Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,13.55,0.05518,False,2
+ADH1_Sc (final),Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,15.84,0.06386,False,2
+ADH1_Sc (final),Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,7.84,0.03278,False,2
+ADH1_Sc (final),Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,2.614,0.01121,False,2
+ADH1_Sc (final),Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,5.501,0.02326,False,2
+ADH1_Sc (final),Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,10.02,0.04148,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,9.782,0.04053,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,13.02,0.05317,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,7.23,0.03032,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,13.05,0.05329,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,30.81,0.1166,False,2
+ADH1_Sc (final),Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,32.78,0.1231,False,2
+ADH1_Sc (final),Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,54,0.1875,False,1
+ADH1_Sc (final),Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,57.86,0.1983,False,2
+ADH1_Sc (final),Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,22.95,0.08971,False,2
+ADH1_Sc (final),Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,30.78,0.1165,False,2
+ADH1_Sc (final),Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,17,0.06819,False,2
+ADH1_Sc (final),Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,60,0.2041,False,2
+ADH1_Sc (final),Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,41.44,0.1506,False,2
+ADH1_Sc (final),Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,26.94,0.1036,False,2
+ADH1_Sc (final),Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,12.33,0.05048,False,1
+ADH1_Sc (final),Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,13.89,0.05647,False,1
+ADH1_Sc (final),Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,9.187,0.03817,False,1
+ADH1_Sc (final),Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,9.501,0.03942,False,1
+ADH1_Sc (final),Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,29.04,0.1107,False,1
+ADH1_Sc (final),Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,18.94,0.07531,False,1
+ADH1_Sc (final),Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.46,0.088,False,0
+ADH1_Sc_constants_only,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,11.91,0.04886,False,1
+ADH1_Sc_constants_only,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,6.514,0.02741,False,1
+ADH1_Sc_constants_only,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,9.813,0.04065,False,1
+ADH1_Sc_constants_only,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,7.447,0.03119,False,1
+ADH1_Sc_constants_only,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,19.77,0.07834,False,1
+ADH1_Sc_constants_only,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,6.514,0.02741,False,1
+ADH1_Sc_constants_only,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,13.99,0.05685,False,0
+ADH1_Sc_constants_only,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,15.84,0.06386,False,0
+ADH1_Sc_constants_only,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,7.516,0.03147,False,1
+ADH1_Sc_constants_only,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,4.385,0.01864,False,1
+ADH1_Sc_constants_only,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,5.501,0.02326,False,1
+ADH1_Sc_constants_only,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,13,0.05308,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,17.63,0.07053,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,16.43,0.06608,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,13.03,0.05321,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,30.81,0.1166,False,0
+ADH1_Sc_constants_only,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,36.51,0.1352,False,0
+ADH1_Sc_constants_only,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,46.41,0.1656,False,1
+ADH1_Sc_constants_only,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,51.06,0.1791,False,2
+ADH1_Sc_constants_only,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,22.82,0.08925,False,2
+ADH1_Sc_constants_only,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,33.93,0.1269,False,2
+ADH1_Sc_constants_only,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,17,0.06819,False,2
+ADH1_Sc_constants_only,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,60,0.2041,False,2
+ADH1_Sc_constants_only,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,43.43,0.1566,False,2
+ADH1_Sc_constants_only,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,27.1,0.1041,False,2
+ADH1_Sc_constants_only,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,12.33,0.05048,False,1
+ADH1_Sc_constants_only,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,13.89,0.05647,False,1
+ADH1_Sc_constants_only,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,9.187,0.03817,False,1
+ADH1_Sc_constants_only,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,9.501,0.03942,False,1
+ADH1_Sc_constants_only,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,29.04,0.1107,False,1
+ADH1_Sc_constants_only,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,18.94,0.07531,False,1
+ADH1_Sc_constants_only,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.46,0.088,False,0
+Gould & Plapp 1990,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,10.26,0.04242,False,0
+Gould & Plapp 1990,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,30.72,0.1163,False,0
+Gould & Plapp 1990,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,11.42,0.04694,False,0
+Gould & Plapp 1990,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,13.73,0.05586,False,0
+Gould & Plapp 1990,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,46.33,0.1653,False,0
+Gould & Plapp 1990,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,13.42,0.05469,False,0
+Gould & Plapp 1990,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,32.52,0.1223,False,0
+Gould & Plapp 1990,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,34.4,0.1284,False,0
+Gould & Plapp 1990,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,14.11,0.05733,False,0
+Gould & Plapp 1990,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,7.938,0.03317,False,0
+Gould & Plapp 1990,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,5.722,0.02417,False,0
+Gould & Plapp 1990,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,18.14,0.07239,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,32.63,0.1226,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,21.85,0.08582,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,54.74,0.1896,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,50.71,0.1781,False,0
+Gould & Plapp 1990,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,50.79,0.1784,False,0
+Gould & Plapp 1990,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,121.1,0.3445,False,1
+Gould & Plapp 1990,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,111.1,0.3244,False,1
+Gould & Plapp 1990,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,89.47,0.2775,False,1
+Gould & Plapp 1990,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,117.5,0.3375,False,0
+Gould & Plapp 1990,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,183,0.4518,False,0
+Gould & Plapp 1990,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,181.2,0.449,False,0
+Gould & Plapp 1990,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,272.6,0.5712,False,0
+Gould & Plapp 1990,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,113.5,0.3294,False,0
+Gould & Plapp 1990,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,47.62,0.1692,False,0
+Gould & Plapp 1990,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,38.04,0.14,False,0
+Gould & Plapp 1990,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,43.27,0.1562,False,0
+Gould & Plapp 1990,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,47.21,0.1679,False,0
+Gould & Plapp 1990,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,30.95,0.1171,False,0
+Gould & Plapp 1990,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,39.71,0.1452,False,0
+Gould & Plapp 1990,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,18.28,0.0729,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,18.44,0.0735,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,38.99,0.143,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,41.22,0.1499,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,11.79,0.04842,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,59.38,0.2024,False,0
+Dickenson & Dickinson 1975a,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,12.68,0.05184,False,0
+Dickenson & Dickinson 1975a,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,8.455,0.03525,False,0
+Dickenson & Dickinson 1975a,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,16.65,0.06688,False,0
+Dickenson & Dickinson 1975a,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,8.31,0.03467,False,0
+Dickenson & Dickinson 1975a,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,7.72,0.0323,False,0
+Dickenson & Dickinson 1975a,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,12.22,0.05006,False,0
+Dickenson & Dickinson 1975a,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,22.63,0.08858,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,47.4,0.1685,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,14.25,0.05786,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,55.07,0.1905,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,34.39,0.1284,False,0
+Dickenson & Dickinson 1975a,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,34.34,0.1282,False,0
+Dickenson & Dickinson 1975a,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,213,0.4956,False,0
+Dickenson & Dickinson 1975a,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,107.9,0.3178,False,0
+Dickenson & Dickinson 1975a,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,207,0.4872,False,0
+Dickenson & Dickinson 1975a,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,236.1,0.5265,False,0
+Dickenson & Dickinson 1975a,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,235.1,0.5252,False,0
+Dickenson & Dickinson 1975a,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,205,0.4843,False,2
+Dickenson & Dickinson 1975a,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,277.3,0.5767,False,2
+Dickenson & Dickinson 1975a,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,112.7,0.3277,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,91.31,0.2817,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,79.46,0.254,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,86.48,0.2706,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,91.27,0.2816,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,66.94,0.2226,False,0
+Dickenson & Dickinson 1975a,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,68.84,0.2275,False,0
+Dickenson & Dickinson 1975a,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.66,0.0887,False,0
+Leskovac et al. 2002,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,23.97,0.0933,False,0
+Leskovac et al. 2002,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,31.77,0.1198,False,0
+Leskovac et al. 2002,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,34.57,0.129,False,0
+Leskovac et al. 2002,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,22.73,0.08896,False,0
+Leskovac et al. 2002,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,96.35,0.293,False,0
+Leskovac et al. 2002,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,16.71,0.06711,False,0
+Leskovac et al. 2002,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,40.74,0.1484,False,0
+Leskovac et al. 2002,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,16.15,0.06503,False,0
+Leskovac et al. 2002,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,21.94,0.08615,False,0
+Leskovac et al. 2002,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,12.28,0.05029,False,0
+Leskovac et al. 2002,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,9.053,0.03764,False,0
+Leskovac et al. 2002,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,39.5,0.1446,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,33.67,0.126,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,51.75,0.1811,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,47.84,0.1698,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,96.36,0.293,False,0
+Leskovac et al. 2002,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,96.95,0.2944,False,0
+Leskovac et al. 2002,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,194,0.4683,False,0
+Leskovac et al. 2002,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,195.1,0.47,False,0
+Leskovac et al. 2002,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,188.9,0.4607,False,0
+Leskovac et al. 2002,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,376.9,0.6784,False,0
+Leskovac et al. 2002,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,267.6,0.5653,False,0
+Leskovac et al. 2002,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,225.8,0.5129,False,0
+Leskovac et al. 2002,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,344.3,0.6477,False,0
+Leskovac et al. 2002,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,146.5,0.3919,False,0
+Leskovac et al. 2002,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,14.18,0.05758,False,0
+Leskovac et al. 2002,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,16.85,0.06761,False,0
+Leskovac et al. 2002,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,12,0.04924,False,0
+Leskovac et al. 2002,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,11.63,0.04779,False,0
+Leskovac et al. 2002,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,32.07,0.1208,False,0
+Leskovac et al. 2002,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,50.03,0.1762,False,0
+Leskovac et al. 2002,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,79.47,0.254,False,0
+Teusink 2000 family,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,9.236,0.03837,False,0
+Teusink 2000 family,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,30.5,0.1156,False,0
+Teusink 2000 family,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,11.38,0.0468,False,0
+Teusink 2000 family,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,7.187,0.03014,False,0
+Teusink 2000 family,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,36.05,0.1337,False,0
+Teusink 2000 family,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,10.02,0.04147,False,0
+Teusink 2000 family,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,25.92,0.1001,False,0
+Teusink 2000 family,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,41.37,0.1504,False,0
+Teusink 2000 family,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,16.06,0.06468,False,0
+Teusink 2000 family,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,6.246,0.02631,False,0
+Teusink 2000 family,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,4.931,0.0209,False,0
+Teusink 2000 family,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,11.91,0.04888,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,35.76,0.1328,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,31.38,0.1185,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,64.54,0.2163,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,41.13,0.1496,False,0
+Teusink 2000 family,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,41.07,0.1494,False,0
+Teusink 2000 family,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,220.4,0.5057,False,0
+Teusink 2000 family,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,106.3,0.3145,False,0
+Teusink 2000 family,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,150.3,0.3984,False,0
+Teusink 2000 family,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,115.8,0.3341,False,0
+Teusink 2000 family,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,163.2,0.4202,False,0
+Teusink 2000 family,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,175.8,0.4406,False,0
+Teusink 2000 family,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,272,0.5706,False,0
+Teusink 2000 family,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,132.1,0.3658,False,0
+Teusink 2000 family,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,40.35,0.1472,False,0
+Teusink 2000 family,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,31.09,0.1176,False,0
+Teusink 2000 family,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,35.98,0.1335,False,0
+Teusink 2000 family,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,39.82,0.1456,False,0
+Teusink 2000 family,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,25.51,0.09867,False,0
+Teusink 2000 family,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,36.37,0.1347,False,0
+Teusink 2000 family,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.79,0.08917,False,0
+Smallbone 2013,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,10.36,0.0428,False,0
+Smallbone 2013,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,30.5,0.1156,False,0
+Smallbone 2013,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,11.49,0.04723,False,0
+Smallbone 2013,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,27.48,0.1054,False,0
+Smallbone 2013,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,60.63,0.2058,False,0
+Smallbone 2013,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,18.22,0.07267,False,0
+Smallbone 2013,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,25.92,0.1001,False,0
+Smallbone 2013,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,36.74,0.1359,False,0
+Smallbone 2013,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,7.378,0.03091,False,0
+Smallbone 2013,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,5.291,0.02239,False,0
+Smallbone 2013,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,4.696,0.01993,False,0
+Smallbone 2013,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,11.91,0.04888,False,0
+Smallbone 2013,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,41.01,0.1492,False,0
+Smallbone 2013,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,22.64,0.08863,False,0
+Smallbone 2013,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,64.54,0.2163,False,0
+Smallbone 2013,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Smallbone 2013,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,41.13,0.1496,False,0
+Smallbone 2013,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,41.07,0.1494,False,0
+Smallbone 2013,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,178.3,0.4446,False,0
+Smallbone 2013,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,141.6,0.3832,False,0
+Smallbone 2013,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,107.2,0.3164,False,0
+Smallbone 2013,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,115.8,0.3341,False,0
+Smallbone 2013,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,204.3,0.4833,False,0
+Smallbone 2013,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,202.5,0.4808,False,0
+Smallbone 2013,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,24,272,0.5706,False,0
+Smallbone 2013,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,24,130.2,0.3622,False,0
+Smallbone 2013,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,40.35,0.1472,False,0
+Smallbone 2013,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,31.09,0.1176,False,0
+Smallbone 2013,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,35.98,0.1335,False,0
+Smallbone 2013,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,39.82,0.1456,False,0
+Smallbone 2013,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,25.51,0.09867,False,0
+Smallbone 2013,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,36.37,0.1347,False,0
+Smallbone 2013,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.79,0.08917,False,0
+Hynne 2001,Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,69,36.63,0.1356,True,0
+Hynne 2001,Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,0,,,False,0
+Hynne 2001,Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,43.63,0.1573,False,0
+Hynne 2001,Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,9.529,0.03953,False,0
+Hynne 2001,Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,32,121.3,0.3449,True,0
+Hynne 2001,Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,11.28,0.0464,False,0
+Hynne 2001,Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,0,,,False,0
+Hynne 2001,Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,77.76,0.2498,False,0
+Hynne 2001,Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,0,,,False,0
+Hynne 2001,Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,21.71,0.08534,False,0
+Hynne 2001,Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,15.37,0.0621,False,0
+Hynne 2001,Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,0,,,False,0
+Hynne 2001,Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,91.94,0.2832,False,0
+Hynne 2001,Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,0,,,False,0
+Hynne 2001,Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,55.07,0.1905,False,0
+Hynne 2001,Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+Hynne 2001,Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,212.3,0.4945,False,0
+Hynne 2001,Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,216.2,0.4999,False,0
+Hynne 2001,Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,28,163,0.4199,True,0
+Hynne 2001,Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,14,120.1,0.3427,True,0
+Hynne 2001,Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,14,170.8,0.4326,True,0
+Hynne 2001,Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,0,,,False,0
+Hynne 2001,Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,195,0.4698,False,0
+Hynne 2001,Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,24,199.1,0.4758,False,0
+Hynne 2001,Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+Hynne 2001,Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,12,131.2,0.364,True,0
+Hynne 2001,Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,0,,,False,0
+Hynne 2001,Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,0,,,False,0
+Hynne 2001,Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,0,,,False,0
+Hynne 2001,Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,0,,,False,0
+Hynne 2001,Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,0,,,False,0
+Hynne 2001,Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,0,,,False,0
+Hynne 2001,Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,0,,,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,12.12,0.04968,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,7.552,0.03162,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,11.73,0.04816,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,8.071,0.03371,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,9.704,0.04022,False,0
+"ADH1_Sc, paper left out",Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,5.978,0.02522,False,0
+"ADH1_Sc, paper left out",Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,14.95,0.0605,False,0
+"ADH1_Sc, paper left out",Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,15.84,0.06386,False,0
+"ADH1_Sc, paper left out",Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,8.489,0.03538,False,0
+"ADH1_Sc, paper left out",Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,2.819,0.01207,False,0
+"ADH1_Sc, paper left out",Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,6.701,0.02817,False,0
+"ADH1_Sc, paper left out",Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,10.11,0.04184,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,10.23,0.04229,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,38.72,0.1421,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,14.97,0.0606,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,18.72,0.07452,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,30.81,0.1166,False,0
+"ADH1_Sc, paper left out",Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,29.62,0.1127,False,0
+"ADH1_Sc, paper left out",Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,64.8,0.217,False,0
+"ADH1_Sc, paper left out",Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,71.44,0.2341,False,0
+"ADH1_Sc, paper left out",Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,32.58,0.1225,False,0
+"ADH1_Sc, paper left out",Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,45.68,0.1634,False,0
+"ADH1_Sc, paper left out",Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,23.9,0.09307,False,0
+"ADH1_Sc, paper left out",Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc, paper left out",Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc, paper left out",Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc, paper left out",Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,12.33,0.05048,False,1
+"ADH1_Sc, paper left out",Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,13.89,0.05647,False,1
+"ADH1_Sc, paper left out",Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,9.187,0.03817,False,1
+"ADH1_Sc, paper left out",Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,9.501,0.03942,False,1
+"ADH1_Sc, paper left out",Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,29.04,0.1107,False,1
+"ADH1_Sc, paper left out",Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,18.94,0.07531,False,1
+"ADH1_Sc, paper left out",Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.46,0.088,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: pH 7.3 thesis figs,Gould 1988 (thesis),rates,192,6,192,12.32,0.05046,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: NAD+ varied vs pH,Gould 1988 (thesis),rates,294,9,294,7.332,0.03073,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: NADH varied vs pH,Gould 1988 (thesis),rates,258,8,258,11.73,0.04816,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: acetaldehyde varied vs pH,Gould 1988 (thesis),rates,64,8,64,8.071,0.03371,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: pH 9 product inhibition,Gould 1988 (thesis),rates,96,3,96,16.6,0.06669,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 raw: NADH controls (WTV2H),Gould 1988 (thesis),rates,40,4,40,5.978,0.02522,False,0
+"ADH1_Sc_constants_only, paper left out",Dickinson 1973 Fig. 1,Dickinson & Monger 1973,rates,24,1,24,13.99,0.05685,False,0
+"ADH1_Sc_constants_only, paper left out",Dickinson 1973 Fig. 3,Dickinson & Monger 1973,rates,24,1,24,15.84,0.06386,False,0
+"ADH1_Sc_constants_only, paper left out",Wratten 1963 Fig. 1,Wratten & Cleland 1963,rates,22,1,22,8.129,0.03394,False,0
+"ADH1_Sc_constants_only, paper left out",Wratten 1963 Fig. 2,Wratten & Cleland 1963,rates,18,1,18,4.12,0.01753,False,0
+"ADH1_Sc_constants_only, paper left out",Wratten 1963 Fig. 3,Wratten & Cleland 1963,rates,22,1,22,6.701,0.02817,False,0
+"ADH1_Sc_constants_only, paper left out",Abuin 2008 Fig. 2,Abuin et al. 2008,rates,30,1,30,13,0.05308,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 2a,Dickenson & Dickinson 1978,rates,30,1,30,17.63,0.07053,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 7,Dickenson & Dickinson 1978,rates,32,1,32,16.43,0.06608,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 3a,Dickenson & Dickinson 1978,Dalziel coefficients,34,4,34,13.03,0.05321,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 4,Dickenson & Dickinson 1978,Dalziel coefficients,20,4,20,41.8,0.1517,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 5,Dickenson & Dickinson 1978,Dalziel coefficients,25,4,25,30.81,0.1166,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1978 Fig. 6,Dickenson & Dickinson 1978,Dalziel coefficients,10,2,10,36.51,0.1352,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1990 Fig. 1,Gould & Plapp 1990,constants,63,1,63,58.89,0.2011,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 Table 10,Gould 1988 (thesis),constants,28,1,28,67.81,0.2248,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 Table 19,Gould 1988 (thesis),constants,28,1,28,32.45,0.1221,False,0
+"ADH1_Sc_constants_only, paper left out",Plapp 2023 Table S1,Plapp et al. 2023,constants,40,1,40,51.66,0.1809,False,0
+"ADH1_Sc_constants_only, paper left out",Plapp 2024 Table 4S,Plapp 2024,constants,32,1,32,23.9,0.09307,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1975a Table 1,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1975a Table 2,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson 1975a Table 3,Dickenson & Dickinson 1975a,constants,24,1,0,,,False,0
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 1,Bäcklin 1958,equilibrium,12,0,12,12.33,0.05048,False,1
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 2,Bäcklin 1958,equilibrium,10,0,10,13.89,0.05647,False,1
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 3,Bäcklin 1958,equilibrium,9,0,9,9.187,0.03817,False,1
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 4,Bäcklin 1958,equilibrium,9,0,9,9.501,0.03942,False,1
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 5,Bäcklin 1958,equilibrium,8,0,8,29.04,0.1107,False,1
+"ADH1_Sc_constants_only, paper left out",Backlin 1958 Table 6,Bäcklin 1958,equilibrium,15,0,15,18.94,0.07531,False,1
+"ADH1_Sc_constants_only, paper left out",Hayes 1954 Table IV,Hayes & Velick 1954,equilibrium,6,0,6,22.46,0.088,False,0

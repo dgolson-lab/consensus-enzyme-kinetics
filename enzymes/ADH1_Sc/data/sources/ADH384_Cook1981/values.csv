@@ -1,0 +1,5 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH384,pKa,pK of D(V),9.0,0.05,,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,,,,isotope effect falls to 1 above pK,,,fitted,"p.1809, Fig. 2",no,,yes,
+ADH384,pKa,pK of D(V/K),8.8,0.04,,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,,,,isotope effect falls to 1 above pK,,,fitted,"p.1809, Fig. 2",no,,yes,
+ADH384,pKa,pK of V/K acetone,8.76,0.05,,"yeast ADH (commercial, supplier n.s.)",wild type,acetone-red,acetone,,,25,,,,falls above pK,,,fitted,"p.1809, Fig. 2",no,,yes,
+ADH384,Keq,Keq (2-propanol),5.2e-9,1e-9,M,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,,,,,,,measured,p.1808,no,,no,"acetone/2-propanol, H+ included; read from text layer"

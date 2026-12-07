@@ -1,0 +1,33 @@
+// Smallbone et al. (2013) FEBS Lett 587:2832 (MODEL1303260014) and Messiha et al. (2014) (BIOMD0000000503).
+// Re-measured Adh1p kcat_red = 176 s-1 and Kp = 0.4622 mM at pH 6.8; all 7 other constants copied from Ganzhorn (1987).
+model ADH1_Smallbone2013(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+
+  // Parameters (mM, s; exact Smallbone 2013 / Messiha 2014 single-kcat_red form)
+  kcat_red = 176.0;     // s-1 (acetaldehyde reduction)
+  Ka  = 0.17;          // mM (Km NAD+)
+  Kb  = 17.0;          // mM (Km ethanol)
+  Kia = 0.92;         // mM (Ki NAD+)
+  Kp  = 0.4622;          // mM (Km acetaldehyde)
+  Kq  = 0.11;          // mM (Km NADH)
+  Kiq = 0.031;         // mM (Ki NADH)
+  Kip = 1.1;         // mM (Ki acetaldehyde)
+  Kib = 90.0;         // mM (Ki ethanol)
+  Keq = 6.9e-05;         // dimensionless apparent Keq (oxidation = [AcH][NADH]/([EtOH][NAD+]))
+
+  // Implied kcat_ox = kcat_red * (Kia * Kb * Keq) / (Kiq * Kp)
+  kcat_ox := kcat_red * Kia * Kb * Keq / (Kiq * Kp);
+
+  // Positive flux = acetaldehyde reduction (AcH + NADH -> EtOH + NAD+)
+  J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
+    (ADH1 * kcat_red / (Kiq * Kp)) * (Acetaldehyde * NADH - Ethanol * NAD * Keq) / ( \
+      1 + NAD / Kia + Ka * Ethanol / (Kia * Kb) + Kq * Acetaldehyde / (Kiq * Kp) + NADH / Kiq \
+      + Ethanol * NAD / (Kia * Kb) + Kq * Acetaldehyde * NAD / (Kia * Kiq * Kp) \
+      + Ka * Ethanol * NADH / (Kia * Kb * Kiq) + Acetaldehyde * NADH / (Kiq * Kp) \
+      + Ethanol * NAD * Acetaldehyde / (Kia * Kb * Kip) \
+      + Ethanol * Acetaldehyde * NADH / (Kib * Kiq * Kp) \
+    );
+
+  // Default initial concentrations (mM) for smoke testing
+  Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
+end

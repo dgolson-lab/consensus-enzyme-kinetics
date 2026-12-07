@@ -1,0 +1,14 @@
+paper left out,sets,"rates: fold error, constants fit","rates: fold error, rate fit","Km and Ki: fold error, constants fit","Km and Ki: fold error, rate fit"
+Gould 1988,14,1.13,1.13,1.57,1.98
+Gould 1990,2,1.06,1.06,1.41,1.38
+Plapp 2023/24,15,1.25,1.19,1.43,1.67
+
+"pH 7.3, 30 C",constants fit,rate fit
+V1,384,374
+Ka,0.153,0.161
+Kb,26.1,27.4
+Kia,0.635,0.69
+V2,2.46e+03,2.2e+03
+Kq,0.111,0.101
+Kp,1.2,1.02
+Kiq,0.0246,0.03

@@ -1,0 +1,5 @@
+dataset,n_experiments,n_rates,model,rms_err_pct,loo_err_pct,V1,V2,Ka,Kb,Kp,Kq,Kia,Kiq,Kip,Kib,k2_over_V2,k7_over_V1,bounds_met
+Thesis-verified pH 7.3 (in_thesis=yes),6,192,Steady-state rate law (unconstrained),7.73,12.99,360.0,1735.4,0.1419,11.53,0.7023,0.0933,1.0572,0.0235,1.571,156.7,1.545,1.215,Yes
+Thesis-verified pH 7.3 (in_thesis=yes),6,192,Minimal elementary mechanism (k1-k8),7.73,12.63,360.0,1763.4,0.1338,11.17,0.7501,0.1008,1.0888,0.0223,1.884,143.9,1.662,1.084,Yes
+All pH 7.3 blocks (unfiltered archive),17,582,Steady-state rate law (unconstrained),14.86,17.96,360.0,876.2,0.0875,14.48,0.4366,0.0428,0.5094,0.0115,1.119,156.2,2.392,0.658,No
+All pH 7.3 blocks (unfiltered archive),17,582,Minimal elementary mechanism (k1-k8),15.14,17.04,360.0,942.3,0.0969,15.74,0.3639,0.0313,0.4003,0.0127,0.993,259.6,1.578,1.065,Yes

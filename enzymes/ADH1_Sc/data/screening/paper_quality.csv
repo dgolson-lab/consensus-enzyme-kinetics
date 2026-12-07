@@ -1,0 +1,58 @@
+tier,ref_id,paper,laboratory,total_citations,cited_by_other_labs_in_set,of_which_tier_A_or_B,internal_consistency,use_for
+A,ADH010,Dickenson 1975,Hull (Dickinson),77,13,8,"Haldane within 2-fold; printed Table 4 temperature ratios do not recompute, Tables 1-3 do","pH and temperature series, both directions"
+A,ADH026,Dickenson 1977,Hull (Dickinson),32,6,3,Haldane within 2.6-fold; buffers cross-checked,pH 4.9 and 9.9; acetaldehyde hydration and buffer adducts
+A,ADH067,Gould 1990,Iowa (Plapp),51,1,0,Haldane ratio 1.2,reference constants at pH 7.3 in phosphate
+A,ADH351,Plapp 2023,Iowa (Plapp),4,0,0,"with ADH357: Haldane constant within error, pH 6.7-9.2","pH series, ethanol oxidation (supplement)"
+A,ADH357,Plapp 2024,Iowa (Plapp),7,0,0,with ADH351: Haldane constant within error,"pH series, acetaldehyde reduction (supplement); D2O with butanol"
+A,ADH375,Gould 1988,Iowa (Plapp),,0,0,"Haldane within 3-fold (falls with pH); not peer reviewed, but the source of ADH067","full pH series, both directions"
+A,ADH377,Dickenson 1978,Hull (Dickinson),32,9,5,limiting rates recompute,product inhibition; partial inhibition by ethanol
+B,ADH001,Hayes J.E. 1954,other,381,11,6,own Haldane off by up to 3-fold,direct Keq measurement; Km and Ki in the fit
+B,ADH003,Wratten 1963,Wisconsin (Cleland),266,16,12,typically 1.4-fold from the joint fit,evidence for the ordered mechanism; Km and Ki in the fit
+B,ADH008,Dickinson 1973,Hull (Dickinson),142,14,9,Haldane ratio 1.75,"superseded by the ""best values"" in ADH010"
+B,ADH011,Dickenson 1975,Hull (Dickinson),29,11,7,Haldane within 2-fold,butanol and 2-propanol
+B,ADH020,Karlovic 1976,other,18,6,6,typically 1.3-fold from the joint fit at 25 C,direct coenzyme binding against temperature
+B,ADH022,Schopp 1976,other,23,1,0,ethanol constants match ADH010 when albumin is present,ethanol oxidation: Km and Ki in the fit; reports albumin effect
+B,ADH033,Leskovac 1978,Leskovac,5,0,0,not testable,NADH sites per tetramer
+B,ADH034,Leskovac 1978,Leskovac,3,0,0,not testable,NADH sites per tetramer
+B,ADH057,Ganzhorn 1987,Iowa (Plapp),188,2,0,Haldane within 2-fold,isozyme comparison; ADH1 set revised by ADH067
+B,ADH060,Hasinoff 1987,other,21,0,0,Km NADH 1.1-fold from the joint fit,"NADH association, viscosity; Km NADH in the fit"
+B,ADH064,Ganzhorn 1988,Iowa (Plapp),88,1,0,Haldane within 2.2-fold,isotope-effect methods; mutants
+B,ADH111,Rogniaux 2001,other,64,0,0,no kinetics,subunit mass and NAD+ binding
+B,ADH190,Pal 2009,Iowa (Plapp),37,1,0,Haldane ratio 1.3 or better; some Table 4 entries do not recompute,S. carlsbergensis ADH1; what commercial enzyme contains
+B,ADH245,Raj 2014,Iowa (Plapp),246,0,0,no kinetics,structure
+B,ADH264,Plapp 2016,Iowa (Plapp),55,0,0,no kinetics,structure
+B,ADH320,Guntupalli 2021,Iowa (Plapp),16,0,0,no kinetics,structure
+B,ADH373,Mueller-Hill 1964,other,,0,0,no steady-state constants,shows free acetaldehyde is the substrate
+B,ADH374,Dickinson 1978,Hull (Dickinson),28,8,5,NAD+ binding constants disagree internally (270 and 355 uM),"ternary-complex constants, stopped flow"
+B,ADH379,Dickinson 1974,Hull (Dickinson),29,3,3,three methods agree,active sites per tetramer
+B,ADH381,Welsh 1980,Klinman,67,4,4,published pKa does not fit its own Table I,"D2O with aromatic substrates; commercial enzyme, may reflect ADH2"
+B,ADH382,Cook 1981,Wisconsin (Cleland),192,3,3,not testable,isotope theory; 2-propanol
+B,ADH383,Cook 1981,Wisconsin (Cleland),140,9,5,not testable,isotope effects against pH; 2-propanol
+B,ADH384,Cook 1981,Wisconsin (Cleland),113,5,4,not testable,isotope effects against pH; 2-propanol
+B,ADH385,Goldberg 1993,other,,0,0,grades other papers,compilation of equilibrium constants; Keq for the fit
+C,ADH007,Klinman 1972,Klinman,118,8,8,turnover does not reproduce (10-fold); 20% glycerol in every assay,acetaldehyde constants replaced by ADH015
+C,ADH015,Klinman 1975,Klinman,45,10,8,V2 is 4-7 fold below the fit,"only its isotope ratios, and those disagree with others"
+C,ADH018,Dickenson 1976,Hull (Dickinson),13,0,0,Haldane passes,a different enzyme form (grown without zinc)
+C,ADH019,Dove 1976,other,1,0,0,V units unclear; amine buffer at high pH,none
+C,ADH021,Klinman 1976,Klinman,105,7,6,"aromatic substrates, commercial enzyme",none for ADH1 (activity may be ADH2)
+C,ADH035,Wills 1979,other,69,4,2,no kinetics,sequence only
+C,ADH043,Mazid 1982,other,10,0,0,"apparent Km values, one direction, up to 2.3-fold off",none
+C,ADH050,Yamazaki 1984,other,7,0,0,"one direction, 5 C binding",none
+C,ADH053,Murali 1986,other,22,0,0,Vmax has no units,none
+C,ADH062,Suarez 1987,other,10,1,1,assay conditions not stated,none
+C,ADH066,Creaser 1990,other,35,2,1,"printed V/Kb does not recompute; V1 2.7-fold low, Km NAD+ 3.4-fold high",none
+C,ADH071,Fan 1991,Iowa (Plapp),96,1,0,"wild type quoted from others, one misquoted",mutants only
+C,ADH079,Green 1993,Iowa (Plapp),82,1,0,wild type quoted; composites do not recompute,mutants only
+C,ADH097,Leskovac 1998,Leskovac,20,0,0,no ethanol or acetaldehyde constants,other alcohols
+C,ADH099,Fan 1999,Iowa (Plapp),27,1,0,"wild type quoted, one misquoted",mutants only
+C,ADH114,Leskovac 2002,Leskovac,239,0,0,review; its quoted sets disagree with each other,map to primary sources
+C,ADH136,Park 2005,other,14,0,0,mixed isozymes; temperature not stated,pressure effects
+C,ADH162,Abuin 2008,other,10,0,0,temperature not stated; turnover per tetramer read as per site,none
+C,ADH199,Roston 2010,Klinman,82,2,2,conditions in an unread supplement; probably ADH2,none for ADH1
+C,ADH233,Plapp 2013,Iowa (Plapp),21,0,0,wild type quoted; one mutant Keq does not recompute,mutants; methods
+C,ADH242,Laadan 2014,other,10,0,0,"crude lysate, one NADH level",none
+C,ADH299,Kim 2019,Iowa (Plapp),11,0,0,"wild type quoted, Km NADH misquoted",mutant; methods
+C,ADH328,Pal 2021,Iowa (Plapp),7,0,0,wild type quoted,mutant; methods
+C,ADH354,Jacobi 2024,Iowa (Plapp),5,0,0,wild type quoted,mutants only
+C,ADH376,Trivić 1999,Leskovac,18,0,0,hydration constant probably inverted,side reaction with NAD+
+C,ADH380,Nygaard 1955,other,,0,0,Haldane passes; rates more than 10-fold low,none; same pattern as ADH015

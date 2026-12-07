@@ -1,0 +1,196 @@
+// =====================================================================================
+// ADH1_Sc_constants_only.ant -- literature model of yeast alcohol dehydrogenase 1
+// (EC 1.1.1.1; UniProt P00330). Built 2026-12-02 from the papers in literature/ADH/.
+//
+// >>> FOR SIMULATION USE ADH1_Sc.ant. <<< This file is the intermediate step: the core fitted to published
+//   kinetic constants only. ADH1_Sc.ant keeps this core and refits the inhibition terms to published rate
+//   curves. This file is kept as that record, for the single-paper sets below, and because
+//   ADH1_Evelyn_v3.ant was fitted with it. Renamed 2026-12-05 (was ADH1_Sc_Literature_Consensus.ant).
+//
+//   Acetaldehyde + NADH + H+  <->  Ethanol + NAD+
+//
+// Units: mM, s, deg C, kJ/mol.
+//
+// REFERENCES (ref_id = note and value table in literature/ADH/paper_notes/)
+//   [HV54] Hayes & Velick 1954, J Biol Chem 207:225        ADH001   earlier Keq, 13 pM at 26 C
+//   [WC63] Wratten & Cleland 1963, Biochemistry 2:935      ADH003   ordered mechanism
+//   [MW64] Mueller-Hill & Wallenfels 1964, Biochem Z 339:349 ADH373 free aldehyde reacts
+//   [DD75] Dickenson & Dickinson 1975, Biochem J 147:303   ADH010   temperature, 25 C set
+//   [Ga87] Ganzhorn et al. 1987, J Biol Chem 262:3754      ADH057   first complete ADH1 set
+//   [GP90] Gould & Plapp 1990, Biochemistry 29:5463        ADH067   DEFAULT SET
+//   [Pa09] Pal, Park & Plapp 2009, Chem Biol Interact 178:16 ADH190 S. carlsbergensis ADH1
+//   [Pl23] Plapp et al. 2023, Chem Biol Interact           ADH351   wild-type pH dependence
+//   [eQ] eQuilibrator 0.6.0 with the Jee 1989 outlier removed from its training data (correction suggested
+//        to its authors 2026-12-03, not yet released). Keq; see parameter_comparison/compare_keq.py
+//   [Bu74] Burton 1974, Biochem J 143:365                  ADH386   reaction enthalpy. Calorimetry agrees (49.8, Brattlie 1983);
+//        Baecklin 1958 gave 30, which Burton considers wrong. Both are tabulated in:
+//   [Go93] Goldberg et al. 1993, J Phys Chem Ref Data 22:515  ADH385
+//
+// ACTIVE SITES. ADH1 is the concentration of active sites AS EACH SOURCE COUNTED THEM.
+//   [GP90, Ga87, Pa09] titrated sites; 50-90% of subunits titrate.
+//   [DD75] assumed 2 sites per 141 kDa tetramer, so 1 site = 2 subunits.
+//   To enter subunits instead, set site_frac: 0.5 for [DD75], about 0.7 for the others.
+//
+// ACETALDEHYDE is TOTAL acetaldehyde (free + hydrate), as in every source. Only the free
+//   form reacts [MW64]; slow dehydration is not modelled.
+//
+// HALDANE. Kia (NAD+ dissociation) is computed from the other constants and Keq, so every
+//   set reaches the same equilibrium. Kia is the constant the literature agrees on least.
+//
+// KNOWN LIMITS (survey sections 3.7 and 4, conflict 15)
+//   Ethanol inhibits V2 only partly [Dickenson & Dickinson 1978, ADH377]. Only ADH1_Sc_constants_only
+//   includes this; the other sets overestimate inhibition above about 200 mM ethanol.
+//   Temperature was measured only at pH 7.05, so pH and temperature are assumed independent.
+// =====================================================================================
+
+// pH profile: natural cubic spline in log10 (knots pH 6.2, 7.4, 8.8), as a ratio to its value at pH r.
+// Straight lines outside the end knots.
+function ADHlit_c(x)
+  piecewise(x^3, x > 0, 0)
+end
+
+function ADHlit_S(p)
+  ((ADHlit_c(p - 6.2) - ADHlit_c(p - 8.8))/2.6 - (ADHlit_c(p - 7.4) - ADHlit_c(p - 8.8))/1.4)/2.6
+end
+
+function ADHlit_pH(p, r, a1, a2)
+  10^(a1*(p - r) + a2*(ADHlit_S(p) - ADHlit_S(r)))
+end
+
+function ADHlit_arr(E, T_C, Tref_C)
+  exp(E/0.0083145 * (1/(Tref_C + 273.15) - 1/(T_C + 273.15)))
+end
+
+
+// Constants only: sections 1-4 and Kia, with no species or reaction. ADH_Scer uses them for the
+// compiled rate law; ADH1_Sc_Literature_Elementary.ant converts them into elementary rate constants.
+model ADH_Scer_constants()
+  // ---------- conditions ----------
+  pH = 7.3;  T_C = 30;
+
+  // ---------- switches ----------
+  use_pH = 0;           // 1 = scale constants from pH_ref to pH; pH 6.0-9.2 only
+  use_T  = 0;           // 1 = scale constants from T_ref to T_C; 15-43 C [DD75]
+
+  // ---------- 1. constants: [GP90] Table I, recombinant wild type, pH 7.3, 30 C ----------
+  pH_ref = 7.3;  T_ref = 30;
+  V1_0 = 360;           // s-1, ethanol oxidation
+  V2_0 = 1800;          // s-1, acetaldehyde reduction
+  Ka_0 = 0.160;         // Km NAD+
+  Kb_0 = 21;            // Km ethanol
+  Kp_0 = 0.74;          // Km acetaldehyde
+  Kq_0 = 0.094;         // Km NADH
+  Kiq_0 = 0.031;        // NADH dissociation constant
+  Kip = 1.5;            // acetaldehyde inhibition constant
+  Kib = 120;            // ethanol inhibition constant
+  Kib2 = 1e9;           // makes ethanol inhibition partial; off here, see ADH1_Sc_constants_only
+
+  // ---------- 2. equilibrium ----------
+  Keq0 = 1.03e-11;      // M, [AcH][NADH][H+]/([EtOH][NAD+]), 25 C, I 0.25 M [eQ]; reasonable range 7e-12 - 1.3e-11
+  dH_Keq = 47;          // kJ/mol [Bu74]; reasonable range 44 - 50
+  Tx := T_ref + use_T*(T_C - T_ref);
+  Keq := Keq0 * ADHlit_arr(dH_Keq, Tx, 25) / 10^(-pH);   // H+ taken out
+
+  // ---------- 3. pH: ratio of the fitted profile at pH to that at pH_ref ----------
+  pHx := pH_ref + use_pH*(pH - pH_ref);
+  // coefficients: consensus fit, every paper counting equally;
+  // see literature/ADH/parameter_comparison/fit_coefficients.csv
+  fV1  := ADHlit_pH(pHx, pH_ref, 0.2465, -0.1310);    // V1
+  fk1  := ADHlit_pH(pHx, pH_ref, 0.3605, -0.4018);    // V1/Ka
+  fV1b := ADHlit_pH(pHx, pH_ref, 0.5139, -0.2131);    // V1/Kb
+  fV2  := ADHlit_pH(pHx, pH_ref, -0.0848, -0.0989);   // V2
+  fk8  := ADHlit_pH(pHx, pH_ref, -0.0782, -0.4974);   // V2/Kq
+  fV2p := ADHlit_pH(pHx, pH_ref, -0.1095, -0.2070);   // V2/Kp
+  fKiq := ADHlit_pH(pHx, pH_ref, 0.2524, 0.3562);     // Kiq
+
+  // ---------- 4. temperature: fitted here to the measured rows of [DD75] Tables 1-3 ----------
+  E_V1 = 62.7; E_V2 = 49.8; E_Ka = 65.5; E_Kb = 23.9; E_Kp = 63.9; E_Kq = 36.5; E_Kiq = 45.7;
+
+  V1  := V1_0 * fV1 * ADHlit_arr(E_V1*use_T, T_C, T_ref);
+  V2  := V2_0 * fV2 * ADHlit_arr(E_V2*use_T, T_C, T_ref);
+  Ka  := Ka_0 * fV1/fk1  * ADHlit_arr(E_Ka*use_T, T_C, T_ref);
+  Kb  := Kb_0 * fV1/fV1b * ADHlit_arr(E_Kb*use_T, T_C, T_ref);
+  Kp  := Kp_0 * fV2/fV2p * ADHlit_arr(E_Kp*use_T, T_C, T_ref);
+  Kq  := Kq_0 * fV2/fk8  * ADHlit_arr(E_Kq*use_T, T_C, T_ref);
+  Kiq := Kiq_0 * fKiq    * ADHlit_arr(E_Kiq*use_T, T_C, T_ref);
+  Kia := V1*Kp*Kiq / (V2*Kb*Keq);                                  // Haldane
+end
+
+
+model ADH_Scer(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+  site_frac = 1;        // active sites per unit of ADH1 (see header)
+
+  // constants from ADH_Scer_constants, under the same names (set them here as before, e.g. A.V1_0)
+  K: ADH_Scer_constants();
+  pH is K.pH; T_C is K.T_C; use_pH is K.use_pH; use_T is K.use_T; pH_ref is K.pH_ref;
+  T_ref is K.T_ref; V1_0 is K.V1_0; V2_0 is K.V2_0; Ka_0 is K.Ka_0; Kb_0 is K.Kb_0; Kp_0 is K.Kp_0;
+  Kq_0 is K.Kq_0; Kiq_0 is K.Kiq_0; Kip is K.Kip; Kib is K.Kib; Kib2 is K.Kib2; Keq0 is K.Keq0;
+  dH_Keq is K.dH_Keq; Tx is K.Tx; Keq is K.Keq; pHx is K.pHx; fV1 is K.fV1; fk1 is K.fk1;
+  fV1b is K.fV1b; fV2 is K.fV2; fk8 is K.fk8; fV2p is K.fV2p; fKiq is K.fKiq; E_V1 is K.E_V1;
+  E_V2 is K.E_V2; E_Ka is K.E_Ka; E_Kb is K.E_Kb; E_Kp is K.E_Kp; E_Kq is K.E_Kq; E_Kiq is K.E_Kiq;
+  V1 is K.V1; V2 is K.V2; Ka is K.Ka; Kb is K.Kb; Kp is K.Kp; Kq is K.Kq; Kiq is K.Kiq;
+  Kia is K.Kia;
+
+  // ---------- 5. rate law: reversible ordered Bi Bi, coenzyme first [WC63, Ga87, GP90] ----------
+  // A = NAD+, B = ethanol, P = acetaldehyde, Q = NADH
+  r := V1/(V2*Keq);
+  d_ox  := Kia*Kb + Kb*NAD + Ka*Ethanol + NAD*Ethanol;
+  d_red := r*(Kq*Acetaldehyde + Kp*NADH + Acetaldehyde*NADH);
+  d_inh := r*Kq*NAD*Acetaldehyde/Kia + Ka*Ethanol*NADH/Kiq;
+  d_tern := NAD*Ethanol*Acetaldehyde/Kip + r*Ethanol*Acetaldehyde*NADH/(Kib*(1 + Ethanol/Kib2));
+  den := d_ox + d_red + d_inh + d_tern;
+  ADH_rxn: Acetaldehyde + NADH -> Ethanol + NAD; ADH1*site_frac*V1*(Acetaldehyde*NADH/Keq - NAD*Ethanol)/den;
+end
+
+
+// ================= one wrapper per source: only that source's constants =================
+
+// [Ga87] Table II. Recombinant ADH1, pH 7.3, 30 C
+model ADH_Scer_Ganzhorn1987(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+  A: ADH_Scer(Acetaldehyde, Ethanol, NADH, NAD, ADH1);
+  A.V1_0 = 340; A.V2_0 = 1700; A.Ka_0 = 0.17; A.Kb_0 = 17; A.Kp_0 = 1.1; A.Kq_0 = 0.11;
+  A.Kiq_0 = 0.031; A.Kip = 1.1; A.Kib = 90;
+end
+
+// [Pa09] Table 3. S. carlsbergensis ADH1, the sequence found in commercial yeast ADH.
+// Kip and Kib not reported: terms switched off (very large constants).
+model ADH_Scarl_Pal2009(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+  A: ADH_Scer(Acetaldehyde, Ethanol, NADH, NAD, ADH1);
+  A.V1_0 = 480; A.V2_0 = 3500; A.Ka_0 = 0.19; A.Kb_0 = 18; A.Kp_0 = 1.08; A.Kq_0 = 0.21;
+  A.Kiq_0 = 0.050; A.Kip = 1e9; A.Kib = 1e9;
+end
+
+// [DD75] "best" 25 C rows, pH 7.05, with that paper's temperature dependence on.
+// Baker's yeast enzyme, 2 sites per tetramer. Kip and Kib not reported: terms off.
+model ADH_Scer_Dickenson1975(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+  A: ADH_Scer(Acetaldehyde, Ethanol, NADH, NAD, ADH1);
+  A.V1_0 = 417; A.V2_0 = 3850; A.Ka_0 = 0.108; A.Kb_0 = 26; A.Kp_0 = 0.84; A.Kq_0 = 0.084;
+  A.Kiq_0 = 0.013; A.Kip = 1e9; A.Kib = 1e9;
+  A.pH = 7.05; A.pH_ref = 7.05; A.T_C = 25; A.T_ref = 25; A.use_T = 1;
+end
+
+// Consensus fit: every paper counts equally, for use away from pH 7.3 and 30 C (pH 6.0-9.2, 15-43 C).
+// Set pH and T_C. Sites counted as titrated by Plapp's laboratory. Fit and ranges:
+// literature/ADH/parameter_comparison/. Ethanol inhibition: Dickenson & Dickinson 1978, pH 7.05, 25 C.
+model ADH1_Sc_constants_only(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
+  species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
+  A: ADH_Scer(Acetaldehyde, Ethanol, NADH, NAD, ADH1);
+  // constants at pH 7.3, 30 C                  reasonable range (95%, from the scatter between papers)
+  A.V1_0 = 384;       // s-1, ethanol oxidation         290 - 500
+  A.V2_0 = 2460;      // s-1, acetaldehyde reduction    1600 - 3700
+  A.Ka_0 = 0.153;     // mM, Km NAD+                    0.076 - 0.31
+  A.Kb_0 = 26.1;      // mM, Km ethanol                 14 - 50
+  A.Kp_0 = 1.2;       // mM, Km acetaldehyde            0.72 - 2
+  A.Kq_0 = 0.111;     // mM, Km NADH                    0.072 - 0.17
+  A.Kiq_0 = 0.0246;   // mM, NADH dissociation          0.014 - 0.044
+                      // mM, Kia (computed)             0.34 - 1.2   NAD+ dissociation, from the Haldane relation
+  A.Kib = 70;         // mM, ethanol inhibition         one paper, no range
+  A.Kib2 = 200;       // mM, makes it partial           one paper, no range
+  A.use_pH = 1; A.use_T = 1;
+  // activation energies, kJ/mol, +/- 17 (95%); one paper, pH 7.05
+  A.E_V1 = 67.0; A.E_V2 = 48.0; A.E_Ka = 69.2; A.E_Kb = 27.3; A.E_Kp = 71.3; A.E_Kq = 41.8; A.E_Kiq = 51.8;
+end

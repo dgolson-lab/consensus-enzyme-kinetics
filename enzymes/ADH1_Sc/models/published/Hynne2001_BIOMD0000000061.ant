@@ -1,0 +1,15 @@
+// Hynne, Dano & Sorensen (2001) Biophys Chem 94:121 — BIOMD0000000061.
+// Irreversible Michaelis-Menten Bi-Bi acetaldehyde reduction (cannot simulate ethanol oxidation or product inhibition).
+
+model ADH1_Hynne2001(Acetaldehyde, Ethanol, NADH, NAD)
+  species Acetaldehyde, Ethanol, NADH, NAD;
+
+  Vmax_red = 1.496705;  // mM/s (= 89.8023 mM/min)
+  Kp = 0.71;            // mM (Km acetaldehyde)
+  Kq = 0.10;            // mM (Km NADH)
+
+  J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
+    Vmax_red * Acetaldehyde * NADH / ((Kq + NADH) * (Kp + Acetaldehyde));
+
+  Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
+end

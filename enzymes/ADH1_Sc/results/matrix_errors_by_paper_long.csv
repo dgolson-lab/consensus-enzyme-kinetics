@@ -1,0 +1,111 @@
+model,paper,n_datasets,n_scored,error_pct,partial,in_sample
+ADH1_Sc (final),Gould 1988 (thesis),8,8,21.27,False,2
+ADH1_Sc (final),Dickinson & Monger 1973,2,2,14.73,False,2
+ADH1_Sc (final),Wratten & Cleland 1963,3,3,5.704,False,2
+ADH1_Sc (final),Abuin et al. 2008,1,1,10.02,False,2
+ADH1_Sc (final),Dickenson & Dickinson 1978,6,6,19.82,False,2
+ADH1_Sc (final),Gould & Plapp 1990,1,1,54,False,1
+ADH1_Sc (final),Plapp et al. 2023,1,1,30.78,False,2
+ADH1_Sc (final),Plapp 2024,1,1,17,False,2
+ADH1_Sc (final),Dickenson & Dickinson 1975a,3,3,43.94,False,2
+ADH1_Sc (final),Bäcklin 1958,6,6,16.6,False,1
+ADH1_Sc (final),Hayes & Velick 1954,1,1,22.46,False,0
+ADH1_Sc_constants_only,Gould 1988 (thesis),8,8,20.55,False,2
+ADH1_Sc_constants_only,Dickinson & Monger 1973,2,2,14.94,False,0
+ADH1_Sc_constants_only,Wratten & Cleland 1963,3,3,5.931,False,1
+ADH1_Sc_constants_only,Abuin et al. 2008,1,1,13,False,0
+ADH1_Sc_constants_only,Dickenson & Dickinson 1978,6,6,27.56,False,0
+ADH1_Sc_constants_only,Gould & Plapp 1990,1,1,46.41,False,1
+ADH1_Sc_constants_only,Plapp et al. 2023,1,1,33.93,False,2
+ADH1_Sc_constants_only,Plapp 2024,1,1,17,False,2
+ADH1_Sc_constants_only,Dickenson & Dickinson 1975a,3,3,44.63,False,2
+ADH1_Sc_constants_only,Bäcklin 1958,6,6,16.6,False,1
+ADH1_Sc_constants_only,Hayes & Velick 1954,1,1,22.46,False,0
+Gould & Plapp 1990,Gould 1988 (thesis),8,8,48.17,False,1
+Gould & Plapp 1990,Dickinson & Monger 1973,2,2,33.47,False,0
+Gould & Plapp 1990,Wratten & Cleland 1963,3,3,9.826,False,0
+Gould & Plapp 1990,Abuin et al. 2008,1,1,18.14,False,0
+Gould & Plapp 1990,Dickenson & Dickinson 1978,6,6,43.02,False,0
+Gould & Plapp 1990,Gould & Plapp 1990,1,1,121.1,False,1
+Gould & Plapp 1990,Plapp et al. 2023,1,1,117.5,False,0
+Gould & Plapp 1990,Plapp 2024,1,1,183,False,0
+Gould & Plapp 1990,Dickenson & Dickinson 1975a,3,3,188.8,False,0
+Gould & Plapp 1990,Bäcklin 1958,6,6,41.36,False,0
+Gould & Plapp 1990,Hayes & Velick 1954,1,1,18.28,False,0
+Dickenson & Dickinson 1975a,Gould 1988 (thesis),8,8,70.83,False,0
+Dickenson & Dickinson 1975a,Dickinson & Monger 1973,2,2,13.1,False,0
+Dickenson & Dickinson 1975a,Wratten & Cleland 1963,3,3,9.596,False,0
+Dickenson & Dickinson 1975a,Abuin et al. 2008,1,1,22.63,False,0
+Dickenson & Dickinson 1975a,Dickenson & Dickinson 1978,6,6,39.23,False,0
+Dickenson & Dickinson 1975a,Gould & Plapp 1990,1,1,213,False,0
+Dickenson & Dickinson 1975a,Plapp et al. 2023,1,1,236.1,False,0
+Dickenson & Dickinson 1975a,Plapp 2024,1,1,235.1,False,0
+Dickenson & Dickinson 1975a,Dickenson & Dickinson 1975a,3,3,198,False,2
+Dickenson & Dickinson 1975a,Bäcklin 1958,6,6,80.91,False,0
+Dickenson & Dickinson 1975a,Hayes & Velick 1954,1,1,22.66,False,0
+Leskovac et al. 2002,Gould 1988 (thesis),8,8,85.01,False,0
+Leskovac et al. 2002,Dickinson & Monger 1973,2,2,30.19,False,0
+Leskovac et al. 2002,Wratten & Cleland 1963,3,3,15.23,False,0
+Leskovac et al. 2002,Abuin et al. 2008,1,1,39.5,False,0
+Leskovac et al. 2002,Dickenson & Dickinson 1978,6,6,63.43,False,0
+Leskovac et al. 2002,Gould & Plapp 1990,1,1,194,False,0
+Leskovac et al. 2002,Plapp et al. 2023,1,1,376.9,False,0
+Leskovac et al. 2002,Plapp 2024,1,1,267.6,False,0
+Leskovac et al. 2002,Dickenson & Dickinson 1975a,3,3,237.2,False,0
+Leskovac et al. 2002,Bäcklin 1958,6,6,25.46,False,0
+Leskovac et al. 2002,Hayes & Velick 1954,1,1,79.47,False,0
+Teusink 2000 family,Gould 1988 (thesis),8,8,55.63,False,0
+Teusink 2000 family,Dickinson & Monger 1973,2,2,34.19,False,0
+Teusink 2000 family,Wratten & Cleland 1963,3,3,10.17,False,0
+Teusink 2000 family,Abuin et al. 2008,1,1,11.91,False,0
+Teusink 2000 family,Dickenson & Dickinson 1978,6,6,43.24,False,0
+Teusink 2000 family,Gould & Plapp 1990,1,1,220.4,False,0
+Teusink 2000 family,Plapp et al. 2023,1,1,115.8,False,0
+Teusink 2000 family,Plapp 2024,1,1,163.2,False,0
+Teusink 2000 family,Dickenson & Dickinson 1975a,3,3,192.9,False,0
+Teusink 2000 family,Bäcklin 1958,6,6,35.09,False,0
+Teusink 2000 family,Hayes & Velick 1954,1,1,22.79,False,0
+Smallbone 2013,Gould 1988 (thesis),8,8,58.84,False,0
+Smallbone 2013,Dickinson & Monger 1973,2,2,31.63,False,0
+Smallbone 2013,Wratten & Cleland 1963,3,3,5.891,False,0
+Smallbone 2013,Abuin et al. 2008,1,1,11.91,False,0
+Smallbone 2013,Dickenson & Dickinson 1978,6,6,42.97,False,0
+Smallbone 2013,Gould & Plapp 1990,1,1,178.3,False,0
+Smallbone 2013,Plapp et al. 2023,1,1,115.8,False,0
+Smallbone 2013,Plapp 2024,1,1,204.3,False,0
+Smallbone 2013,Dickenson & Dickinson 1975a,3,3,201.2,False,0
+Smallbone 2013,Bäcklin 1958,6,6,35.09,False,0
+Smallbone 2013,Hayes & Velick 1954,1,1,22.79,False,0
+Hynne 2001,Gould 1988 (thesis),8,7,81.64,True,0
+Hynne 2001,Dickinson & Monger 1973,2,1,77.76,True,0
+Hynne 2001,Wratten & Cleland 1963,3,2,18.75,True,0
+Hynne 2001,Abuin et al. 2008,1,0,,True,0
+Hynne 2001,Dickenson & Dickinson 1978,6,5,127,True,0
+Hynne 2001,Gould & Plapp 1990,1,1,163,True,0
+Hynne 2001,Plapp et al. 2023,1,0,,True,0
+Hynne 2001,Plapp 2024,1,1,195,False,0
+Hynne 2001,Dickenson & Dickinson 1975a,3,2,165.2,True,0
+Hynne 2001,Bäcklin 1958,6,0,,True,0
+Hynne 2001,Hayes & Velick 1954,1,0,,True,0
+"ADH1_Sc, paper left out",Gould 1988 (thesis),8,8,25.71,False,0
+"ADH1_Sc, paper left out",Dickinson & Monger 1973,2,2,15.4,False,0
+"ADH1_Sc, paper left out",Wratten & Cleland 1963,3,3,6.421,False,0
+"ADH1_Sc, paper left out",Abuin et al. 2008,1,1,10.11,False,0
+"ADH1_Sc, paper left out",Dickenson & Dickinson 1978,6,6,25.29,False,0
+"ADH1_Sc, paper left out",Gould & Plapp 1990,1,1,64.8,False,0
+"ADH1_Sc, paper left out",Plapp et al. 2023,1,1,45.68,False,0
+"ADH1_Sc, paper left out",Plapp 2024,1,1,23.9,False,0
+"ADH1_Sc, paper left out",Dickenson & Dickinson 1975a,3,0,,True,0
+"ADH1_Sc, paper left out",Bäcklin 1958,6,6,16.6,False,1
+"ADH1_Sc, paper left out",Hayes & Velick 1954,1,1,22.46,False,0
+"ADH1_Sc_constants_only, paper left out",Gould 1988 (thesis),8,8,25.43,False,0
+"ADH1_Sc_constants_only, paper left out",Dickinson & Monger 1973,2,2,14.94,False,0
+"ADH1_Sc_constants_only, paper left out",Wratten & Cleland 1963,3,3,6.513,False,0
+"ADH1_Sc_constants_only, paper left out",Abuin et al. 2008,1,1,13,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson & Dickinson 1978,6,6,27.56,False,0
+"ADH1_Sc_constants_only, paper left out",Gould & Plapp 1990,1,1,58.89,False,0
+"ADH1_Sc_constants_only, paper left out",Plapp et al. 2023,1,1,51.66,False,0
+"ADH1_Sc_constants_only, paper left out",Plapp 2024,1,1,23.9,False,0
+"ADH1_Sc_constants_only, paper left out",Dickenson & Dickinson 1975a,3,0,,True,0
+"ADH1_Sc_constants_only, paper left out",Bäcklin 1958,6,6,16.6,False,1
+"ADH1_Sc_constants_only, paper left out",Hayes & Velick 1954,1,1,22.46,False,0

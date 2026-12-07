@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created by libAntimony version v3.1.3 with libSBML version 5.21.1. -->
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
+  <model metaid="ADH1_Sc_constants_only" id="ADH1_Sc_constants_only">
+    <listOfFunctionDefinitions>
+      <functionDefinition id="ADHlit_c">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> x </ci>
+            </bvar>
+            <piecewise>
+              <piece>
+                <apply>
+                  <power/>
+                  <ci> x </ci>
+                  <cn type="integer"> 3 </cn>
+                </apply>
+                <apply>
+                  <gt/>
+                  <ci> x </ci>
+                  <cn type="integer"> 0 </cn>
+                </apply>
+              </piece>
+              <otherwise>
+                <cn type="integer"> 0 </cn>
+              </otherwise>
+            </piecewise>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="ADHlit_S">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> p </ci>
+            </bvar>
+            <apply>
+              <divide/>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <ci> ADHlit_c </ci>
+                      <apply>
+                        <minus/>
+                        <ci> p </ci>
+                        <cn> 6.2 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <ci> ADHlit_c </ci>
+                      <apply>
+                        <minus/>
+                        <ci> p </ci>
+                        <cn> 8.8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <cn> 2.6 </cn>
+                </apply>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <ci> ADHlit_c </ci>
+                      <apply>
+                        <minus/>
+                        <ci> p </ci>
+                        <cn> 7.4 </cn>
+                      </apply>
+                    </apply>
+                    <apply>
+                      <ci> ADHlit_c </ci>
+                      <apply>
+                        <minus/>
+                        <ci> p </ci>
+                        <cn> 8.8 </cn>
+                      </apply>
+                    </apply>
+                  </apply>
+                  <cn> 1.4 </cn>
+                </apply>
+              </apply>
+              <cn> 2.6 </cn>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="ADHlit_pH">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> p </ci>
+            </bvar>
+            <bvar>
+              <ci> r </ci>
+            </bvar>
+            <bvar>
+              <ci> a1 </ci>
+            </bvar>
+            <bvar>
+              <ci> a2 </ci>
+            </bvar>
+            <apply>
+              <power/>
+              <cn type="integer"> 10 </cn>
+              <apply>
+                <plus/>
+                <apply>
+                  <times/>
+                  <ci> a1 </ci>
+                  <apply>
+                    <minus/>
+                    <ci> p </ci>
+                    <ci> r </ci>
+                  </apply>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> a2 </ci>
+                  <apply>
+                    <minus/>
+                    <apply>
+                      <ci> ADHlit_S </ci>
+                      <ci> p </ci>
+                    </apply>
+                    <apply>
+                      <ci> ADHlit_S </ci>
+                      <ci> r </ci>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="ADHlit_arr">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> E </ci>
+            </bvar>
+            <bvar>
+              <ci> T_C </ci>
+            </bvar>
+            <bvar>
+              <ci> Tref_C </ci>
+            </bvar>
+            <apply>
+              <exp/>
+              <apply>
+                <times/>
+                <apply>
+                  <divide/>
+                  <ci> E </ci>
+                  <cn> 0.0083145 </cn>
+                </apply>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> Tref_C </ci>
+                      <cn> 273.15 </cn>
+                    </apply>
+                  </apply>
+                  <apply>
+                    <divide/>
+                    <cn type="integer"> 1 </cn>
+                    <apply>
+                      <plus/>
+                      <ci> T_C </ci>
+                      <cn> 273.15 </cn>
+                    </apply>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+    </listOfFunctionDefinitions>
+    <listOfCompartments>
+      <compartment sboTerm="SBO:0000410" id="default_compartment" spatialDimensions="3" size="1" constant="true"/>
+    </listOfCompartments>
+    <listOfSpecies>
+      <species id="Acetaldehyde" compartment="default_compartment" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="Ethanol" compartment="default_compartment" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="NADH" compartment="default_compartment" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="NAD" compartment="default_compartment" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species id="ADH1" compartment="default_compartment" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+    </listOfSpecies>
+    <listOfParameters>
+      <parameter id="A_site_frac" value="1" constant="true"/>
+      <parameter id="A_pH" value="7.3" constant="true"/>
+      <parameter id="A_T_C" value="30" constant="true"/>
+      <parameter id="A_use_pH" value="1" constant="true"/>
+      <parameter id="A_use_T" value="1" constant="true"/>
+      <parameter id="A_pH_ref" value="7.3" constant="true"/>
+      <parameter id="A_T_ref" value="30" constant="true"/>
+      <parameter id="A_V1_0" value="384" constant="true"/>
+      <parameter id="A_V2_0" value="2460" constant="true"/>
+      <parameter id="A_Ka_0" value="0.153" constant="true"/>
+      <parameter id="A_Kb_0" value="26.1" constant="true"/>
+      <parameter id="A_Kp_0" value="1.2" constant="true"/>
+      <parameter id="A_Kq_0" value="0.111" constant="true"/>
+      <parameter id="A_Kiq_0" value="0.0246" constant="true"/>
+      <parameter id="A_Kip" value="1.5" constant="true"/>
+      <parameter id="A_Kib" value="70" constant="true"/>
+      <parameter id="A_Kib2" value="200" constant="true"/>
+      <parameter id="A_Keq0" value="1.03e-11" constant="true"/>
+      <parameter id="A_dH_Keq" value="47" constant="true"/>
+      <parameter id="A_Tx" constant="false"/>
+      <parameter id="A_Keq" constant="false"/>
+      <parameter id="A_pHx" constant="false"/>
+      <parameter id="A_fV1" constant="false"/>
+      <parameter id="A_fk1" constant="false"/>
+      <parameter id="A_fV1b" constant="false"/>
+      <parameter id="A_fV2" constant="false"/>
+      <parameter id="A_fk8" constant="false"/>
+      <parameter id="A_fV2p" constant="false"/>
+      <parameter id="A_fKiq" constant="false"/>
+      <parameter id="A_E_V1" value="67" constant="true"/>
+      <parameter id="A_E_V2" value="48" constant="true"/>
+      <parameter id="A_E_Ka" value="69.2" constant="true"/>
+      <parameter id="A_E_Kb" value="27.3" constant="true"/>
+      <parameter id="A_E_Kp" value="71.3" constant="true"/>
+      <parameter id="A_E_Kq" value="41.8" constant="true"/>
+      <parameter id="A_E_Kiq" value="51.8" constant="true"/>
+      <parameter id="A_V1" constant="false"/>
+      <parameter id="A_V2" constant="false"/>
+      <parameter id="A_Ka" constant="false"/>
+      <parameter id="A_Kb" constant="false"/>
+      <parameter id="A_Kp" constant="false"/>
+      <parameter id="A_Kq" constant="false"/>
+      <parameter id="A_Kiq" constant="false"/>
+      <parameter id="A_Kia" constant="false"/>
+      <parameter id="A_r" constant="false"/>
+      <parameter id="A_d_ox" constant="false"/>
+      <parameter id="A_d_red" constant="false"/>
+      <parameter id="A_d_inh" constant="false"/>
+      <parameter id="A_d_tern" constant="false"/>
+      <parameter id="A_den" constant="false"/>
+    </listOfParameters>
+    <listOfRules>
+      <assignmentRule variable="A_Tx">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> A_T_ref </ci>
+            <apply>
+              <times/>
+              <ci> A_use_T </ci>
+              <apply>
+                <minus/>
+                <ci> A_T_C </ci>
+                <ci> A_T_ref </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Keq">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> A_Keq0 </ci>
+              <apply>
+                <ci> ADHlit_arr </ci>
+                <ci> A_dH_Keq </ci>
+                <ci> A_Tx </ci>
+                <cn type="integer"> 25 </cn>
+              </apply>
+            </apply>
+            <apply>
+              <power/>
+              <cn type="integer"> 10 </cn>
+              <apply>
+                <minus/>
+                <ci> A_pH </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_pHx">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> A_pH_ref </ci>
+            <apply>
+              <times/>
+              <ci> A_use_pH </ci>
+              <apply>
+                <minus/>
+                <ci> A_pH </ci>
+                <ci> A_pH_ref </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fV1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> 0.2465 </cn>
+            <cn> -0.131 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fk1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> 0.3605 </cn>
+            <cn> -0.4018 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fV1b">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> 0.5139 </cn>
+            <cn> -0.2131 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fV2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> -0.0848 </cn>
+            <cn> -0.0989 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fk8">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> -0.0782 </cn>
+            <cn> -0.4974 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fV2p">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> -0.1095 </cn>
+            <cn> -0.207 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_fKiq">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <ci> ADHlit_pH </ci>
+            <ci> A_pHx </ci>
+            <ci> A_pH_ref </ci>
+            <cn> 0.2524 </cn>
+            <cn> 0.3562 </cn>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_V1">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> A_V1_0 </ci>
+            <ci> A_fV1 </ci>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_V1 </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_V2">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> A_V2_0 </ci>
+            <ci> A_fV2 </ci>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_V2 </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Ka">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_Ka_0 </ci>
+                <ci> A_fV1 </ci>
+              </apply>
+              <ci> A_fk1 </ci>
+            </apply>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_Ka </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Kb">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_Kb_0 </ci>
+                <ci> A_fV1 </ci>
+              </apply>
+              <ci> A_fV1b </ci>
+            </apply>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_Kb </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Kp">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_Kp_0 </ci>
+                <ci> A_fV2 </ci>
+              </apply>
+              <ci> A_fV2p </ci>
+            </apply>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_Kp </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Kq">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_Kq_0 </ci>
+                <ci> A_fV2 </ci>
+              </apply>
+              <ci> A_fk8 </ci>
+            </apply>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_Kq </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Kiq">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> A_Kiq_0 </ci>
+            <ci> A_fKiq </ci>
+            <apply>
+              <ci> ADHlit_arr </ci>
+              <apply>
+                <times/>
+                <ci> A_E_Kiq </ci>
+                <ci> A_use_T </ci>
+              </apply>
+              <ci> A_T_C </ci>
+              <ci> A_T_ref </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_Kia">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <apply>
+              <times/>
+              <ci> A_V1 </ci>
+              <ci> A_Kp </ci>
+              <ci> A_Kiq </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> A_V2 </ci>
+              <ci> A_Kb </ci>
+              <ci> A_Keq </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_r">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <divide/>
+            <ci> A_V1 </ci>
+            <apply>
+              <times/>
+              <ci> A_V2 </ci>
+              <ci> A_Keq </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_d_ox">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <times/>
+              <ci> A_Kia </ci>
+              <ci> A_Kb </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> A_Kb </ci>
+              <ci> NAD </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> A_Ka </ci>
+              <ci> Ethanol </ci>
+            </apply>
+            <apply>
+              <times/>
+              <ci> NAD </ci>
+              <ci> Ethanol </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_d_red">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <times/>
+            <ci> A_r </ci>
+            <apply>
+              <plus/>
+              <apply>
+                <times/>
+                <ci> A_Kq </ci>
+                <ci> Acetaldehyde </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> A_Kp </ci>
+                <ci> NADH </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> Acetaldehyde </ci>
+                <ci> NADH </ci>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_d_inh">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_r </ci>
+                <ci> A_Kq </ci>
+                <ci> NAD </ci>
+                <ci> Acetaldehyde </ci>
+              </apply>
+              <ci> A_Kia </ci>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_Ka </ci>
+                <ci> Ethanol </ci>
+                <ci> NADH </ci>
+              </apply>
+              <ci> A_Kiq </ci>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_d_tern">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> NAD </ci>
+                <ci> Ethanol </ci>
+                <ci> Acetaldehyde </ci>
+              </apply>
+              <ci> A_Kip </ci>
+            </apply>
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> A_r </ci>
+                <ci> Ethanol </ci>
+                <ci> Acetaldehyde </ci>
+                <ci> NADH </ci>
+              </apply>
+              <apply>
+                <times/>
+                <ci> A_Kib </ci>
+                <apply>
+                  <plus/>
+                  <cn type="integer"> 1 </cn>
+                  <apply>
+                    <divide/>
+                    <ci> Ethanol </ci>
+                    <ci> A_Kib2 </ci>
+                  </apply>
+                </apply>
+              </apply>
+            </apply>
+          </apply>
+        </math>
+      </assignmentRule>
+      <assignmentRule variable="A_den">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <apply>
+            <plus/>
+            <ci> A_d_ox </ci>
+            <ci> A_d_red </ci>
+            <ci> A_d_inh </ci>
+            <ci> A_d_tern </ci>
+          </apply>
+        </math>
+      </assignmentRule>
+    </listOfRules>
+    <listOfReactions>
+      <reaction id="A_ADH_rxn" reversible="true">
+        <listOfReactants>
+          <speciesReference species="Acetaldehyde" stoichiometry="1" constant="true"/>
+          <speciesReference species="NADH" stoichiometry="1" constant="true"/>
+        </listOfReactants>
+        <listOfProducts>
+          <speciesReference species="Ethanol" stoichiometry="1" constant="true"/>
+          <speciesReference species="NAD" stoichiometry="1" constant="true"/>
+        </listOfProducts>
+        <listOfModifiers>
+          <modifierSpeciesReference species="Acetaldehyde"/>
+          <modifierSpeciesReference species="NADH"/>
+          <modifierSpeciesReference species="NAD"/>
+          <modifierSpeciesReference species="Ethanol"/>
+          <modifierSpeciesReference species="ADH1"/>
+        </listOfModifiers>
+        <kineticLaw>
+          <math xmlns="http://www.w3.org/1998/Math/MathML">
+            <apply>
+              <divide/>
+              <apply>
+                <times/>
+                <ci> ADH1 </ci>
+                <ci> A_site_frac </ci>
+                <ci> A_V1 </ci>
+                <apply>
+                  <minus/>
+                  <apply>
+                    <divide/>
+                    <apply>
+                      <times/>
+                      <ci> Acetaldehyde </ci>
+                      <ci> NADH </ci>
+                    </apply>
+                    <ci> A_Keq </ci>
+                  </apply>
+                  <apply>
+                    <times/>
+                    <ci> NAD </ci>
+                    <ci> Ethanol </ci>
+                  </apply>
+                </apply>
+              </apply>
+              <ci> A_den </ci>
+            </apply>
+          </math>
+        </kineticLaw>
+      </reaction>
+    </listOfReactions>
+  </model>
+</sbml>

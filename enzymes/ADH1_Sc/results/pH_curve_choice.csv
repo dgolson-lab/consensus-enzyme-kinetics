@@ -1,0 +1,7 @@
+curve,"typical fold error, one pH point left out","typical fold error, pH < 6.3 or > 8.8 left out"
+straight line,1.52,1.75
+quadratic,1.43,1.51
+cubic,1.44,1.99
+"spline, 3 knots (used)",1.43,1.49
+"spline, 4 knots",1.44,1.62
+"spline, 5 knots",1.44,1.76

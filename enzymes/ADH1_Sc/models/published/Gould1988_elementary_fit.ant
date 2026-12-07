@@ -1,0 +1,29 @@
+// Minimal 8-step Ordered Bi-Bi elementary-step mechanism fitted directly to Gould's (1988)
+// 192 thesis-verified pH 7.3, 30 C wild-type initial velocities (6 experiments: Figs. 5A-D, 7A, 9).
+// Source: enzymes/ADH1_Sc/analysis/05_elementary_vs_ss/fit_elementary_vs_ss.py (Manuscript Table 7).
+// Units: mM, s. Satisfies detailed balance (Keq = 2.81e-4 at pH 7.3, 30 C) and all ordered bounds
+// (V1 = 360 s-1, V2 = 1763.4 s-1, Kia = 1.089 mM, Kiq = 0.0223 mM, k2/V2 = 1.66, k7/V1 = 1.08).
+
+model ADH1_Gould1988_elementary(Acetaldehyde, Ethanol, NADH, NAD)
+  species Acetaldehyde, Ethanol, NADH, NAD;
+  species E, EA, E_central, EQ;
+
+  k1 = 2691.12;       // mM-1 s-1 (E + NAD+ -> EA)
+  k2 = 2929.99;       // s-1      (EA -> E + NAD+)
+  k3 = 63.0078;       // mM-1 s-1 (EA + EtOH -> E_central)
+  k4 = 4428.92;       // s-1      (E_central -> EA + EtOH)
+  k5 = 4640.49;       // s-1      (E_central -> EQ + AcH)
+  Keq = 0.00028096;            // dimensionless apparent Keq at pH 7.3, 30 C (ox)
+  k7 = 390.277;       // s-1      (EQ -> E + NADH)
+  k8 = 17496.2;       // mM-1 s-1 (E + NADH -> EQ)
+  k6 := k1 * k3 * k5 * k7 / (k2 * k4 * k8 * Keq);   // mM-1 s-1 (detailed balance)
+
+  R1: E + NAD -> EA;                   k1 * E * NAD - k2 * EA;
+  R2: EA + Ethanol -> E_central;       k3 * EA * Ethanol - k4 * E_central;
+  R3: E_central -> EQ + Acetaldehyde;  k5 * E_central - k6 * EQ * Acetaldehyde;
+  R4: EQ -> E + NADH;                  k7 * EQ - k8 * E * NADH;
+
+  // Default initial concentrations (mM)
+  E = 1e-6; EA = 0; E_central = 0; EQ = 0;
+  Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
+end

@@ -1,0 +1,76 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH375,Km,Ka,0.42,0.037,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,6.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,79,3.3,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.1,0.043,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,6.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.12,0.012,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,6.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.14,0.0062,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,6.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,61,3.0,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.0,0.038,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,6.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.092,0.0047,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,6.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.14,0.009,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,7.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,50,2.4,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.1,0.068,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,7.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.076,0.0041,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,7.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.097,0.0051,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,7.6,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,34,1.1,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.6,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.0,0.027,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,7.6,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.076,0.0044,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,7.6,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.047,0.0055,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,8.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,25,1.7,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.4,0.05,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,8.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.15,0.013,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,8.0,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.16,0.013,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,8.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,20,1.2,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,1.5,0.12,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,8.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.37,0.035,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,8.5,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Ka,0.24,0.018,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,9.2,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kb,18,0.9,mM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,9.2,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kp,2.2,0.23,mM,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,9.2,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Km,Kq,0.69,0.12,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,9.2,,,,,,fitted,"Table 10, p.90",no,,yes,
+ADH375,Keq,Keq (Haldane),10,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.0,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),14,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.5,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),14,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.0,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),11,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.5,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),5.8,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.0,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),6.1,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.5,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,Keq,Keq (Haldane),4.6,,pM,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,9.2,,,,,,calculated,"Table 11, p.94",no,,yes,
+ADH375,ratio_or_derived,v in H2O,0.025,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in D2O,0.057,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,solvent_isotope_effect,H2O/D2O,0.43,,dimensionless,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in H2O,0.0057,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in D2O,0.013,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,solvent_isotope_effect,H2O/D2O,0.43,,dimensionless,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,6.0,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in H2O,0.092,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in D2O,0.195,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,solvent_isotope_effect,H2O/D2O,0.47,,dimensionless,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in H2O,0.0225,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,ratio_or_derived,v in D2O,0.053,,A340/min,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,solvent_isotope_effect,H2O/D2O,0.43,,dimensionless,yeast ADH1 recombinant,wild type,1-butanol-ox,1-butanol-d9,,,n.s. on page,9.1,,,,,,measured,"Table 24, p.179",no,,yes,
+ADH375,kcat,V1,280,5.0,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,330,2.8,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,6.5,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,390,6.5,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,440,2.9,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,7.6,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,480,7.3,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,530,7.5,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,8.5,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V1,490,4.5,s-1,yeast ADH1 recombinant,wild type,EtOH-ox,ethanol,,,n.s. on page,9.2,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,3700,36,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,6.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,2800,31,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,6.5,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,2400,36,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,7.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,1900,13,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,7.6,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,1750,18,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,8.0,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,1650,12,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,8.5,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,kcat,V2,1100,15,s-1,yeast ADH1 recombinant,wild type,AcH-red,acetaldehyde,,,n.s. on page,9.2,,,,,,fitted,"Table 19, pp.138-139",no,,no,read from text layer; Tables 10 and 19 agree
+ADH375,Kia,Kia,1.14,0.093,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,6.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,0.82,0.034,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,6.5,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,0.63,0.025,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,7.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,0.67,0.03,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,7.6,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,1.1,0.07,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,8.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,1.7,0.084,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,8.5,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kia,Kia,2.14,0.14,mM,yeast ADH1 recombinant,wild type,EtOH-ox,NAD+,,,n.s. on page,9.2,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.011,0.0013,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,6.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.018,0.0061,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,6.5,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.025,0.0013,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,7.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.032,0.0017,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,7.6,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.044,0.0053,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,8.0,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.14,0.015,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,8.5,,,,,,fitted,"Table 19, pp.138-139",no,,yes,
+ADH375,Kiq,Kiq,0.29,0.024,mM,yeast ADH1 recombinant,wild type,AcH-red,NADH,,,n.s. on page,9.2,,,,,,fitted,"Table 19, pp.138-139",no,,yes,

@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+tellurium>=2.2
+python-libsbml>=5.20
+# Optional (only needed to re-query eQuilibrator directly in analysis/01_thermodynamics/compare_keq.py):
+# equilibrator-api>=0.6.0

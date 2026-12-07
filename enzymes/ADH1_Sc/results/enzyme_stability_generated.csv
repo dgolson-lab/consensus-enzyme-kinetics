@@ -1,0 +1,56 @@
+ref_id,paper,enzyme,relevance,T_C,pH,conditions,reported,k_per_h,half_life,location
+ADH064,Ganzhorn & Plapp 1988,recombinant ADH1,wild type,54,7.9,"1.2 mg/mL, 50 mM Tris",k = 0.01 per min (read from the figure),0.6,1.16 h,"Fig. 3, p.5448"
+ADH064,Ganzhorn & Plapp 1988,recombinant ADH1,wild type,58,7.9,"1.2 mg/mL, 50 mM Tris",k = 0.022 per min (read from the figure),1.32,32 min,"Fig. 3, p.5448"
+ADH064,Ganzhorn & Plapp 1988,recombinant ADH1,wild type,63,7.9,"1.2 mg/mL, 50 mM Tris",k = 0.1 per min (read from the figure),6,6.9 min,"Fig. 3, p.5448"
+ADH064,Ganzhorn & Plapp 1988,recombinant ADH1,wild type,68,7.9,"1.2 mg/mL, 50 mM Tris",k = 0.41 per min (read from the figure),24.6,1.7 min,"Fig. 3, p.5448"
+ADH064,Ganzhorn & Plapp 1988,recombinant ADH1,wild type,70,7.9,"1.2 mg/mL, 50 mM Tris",k = 0.5 per min (read from the figure),30,1.4 min,"Fig. 3, p.5448"
+ADH376,Trivic 1999,baker's yeast,wild type,45,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",81% left after 2 min (read from the figure),6.32,6.6 min,"Fig. 2A, p.234"
+ADH376,Trivic 1999,baker's yeast,wild type,47,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",68% left after 2 min (read from the figure),11.6,3.6 min,"Fig. 2A, p.234"
+ADH376,Trivic 1999,baker's yeast,wild type,49,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",57% left after 2 min (read from the figure),16.9,2.5 min,"Fig. 2A, p.234"
+ADH376,Trivic 1999,baker's yeast,wild type,50,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",51% left after 2 min (read from the figure),20.2,2.1 min,"Fig. 2A, p.234"
+ADH376,Trivic 1999,baker's yeast,wild type,52,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",32% left after 2 min (read from the figure),34.2,1.2 min,"Fig. 2A, p.234"
+ADH376,Trivic 1999,baker's yeast,wild type,40,8.9,"15.4 uM enzyme, 0.1 M pyrophosphate",no loss in 2 min,,,"Fig. 2A, p.234"
+ADH180,Barzegar 2009,commercial (Sigma),wild type,55,7.5,50 mM phosphate,half-life 6 min,6.93,6 min,p.75
+ADH020,Karlovic 1976,baker's yeast,wild type,4,7.0,"0.1 M phosphate, no stabiliser",loses 5-6% per hour,0.0566,12.3 h,methods
+ADH020,Karlovic 1976,baker's yeast,wild type,room,7.0,"0.1 M phosphate, no stabiliser","loses 10% (per hour, as read); faster at acid or alkaline pH",0.105,6.58 h,methods
+ADH026,Dickenson & Dickinson 1977,baker's yeast,wild type,25,> 8.5,"0.2-0.4 uM, no coenzyme, carbonate + phosphate",k about 0.001 per s; stable for at least 10 min at lower pH,3.6,12 min,methods
+ADH022,Schopp & Aurich 1976,baker's yeast,wild type,n.s.,7.5,"2 nM, 67 mM phosphate, 25 mM ethanol, no stabiliser",62% left after 1 min (read from the figure),,,"Fig. 1, p.16"
+ADH022,Schopp & Aurich 1976,baker's yeast,wild type,n.s.,7.5,"2 nM, 67 mM phosphate, 25 mM ethanol, no stabiliser",43% left after 6 min (read from the figure),,,"Fig. 1, p.16"
+ADH022,Schopp & Aurich 1976,baker's yeast,wild type,n.s.,7.5,"2 nM, 67 mM phosphate, 25 mM ethanol, no stabiliser",34% left after 20 min (read from the figure),,,"Fig. 1, p.16"
+ADH022,Schopp & Aurich 1976,baker's yeast,wild type,n.s.,7.5,"2 nM, 67 mM phosphate, 25 mM ethanol, no stabiliser",31% left after 40 min (read from the figure),,,"Fig. 1, p.16"
+ADH022,Schopp & Aurich 1976,baker's yeast,wild type,n.s.,7.5,"same, with 0.05% albumin or 0.5 mM glutathione",68% left after 40 min (read from the figure),,,"Fig. 1, p.16"
+ADH003,Wratten & Cleland 1963,commercial,wild type,0,7,0.1% albumin,stable for at least 40 min,,,methods
+ADH003,Wratten & Cleland 1963,commercial,wild type,frozen,7,"1 mg/mL, 1 mM EDTA, 5 mM phosphate",no loss in several months,,,methods
+ADH066,Creaser 1990,recombinant ADH1,wild type,4,7.3,"phosphate, 40 mM KCl, 0.25 mM EDTA, 0.2 mM dithiothreitol",no loss in 24 h; several months at -20 C,,,p.524
+ADH001,Hayes & Velick 1954,baker's yeast,wild type,n.s.,n.s.,dialysis,"inactive form: 6% after 4 h, 14-25% after 16-20 h, up to 60% after several days",,,"Table I, p.228"
+ADH245,Raj 2014 (quoting De Bolle 1995),ADH1,wild type,59,7.0,-,temperature for 50% loss: 59 C; 38 C after 10 mM dithiothreitol,,,p.5796
+ADH389,De Bolle 1995,recombinant ADH1,wild type,58,7.0,"10 ug/mL, 50 mM MOPS, 20 min",temperature for 50% loss in 20 min: 58 C (read from the figure),,,"Fig. 2B, p.217"
+ADH389,De Bolle 1995,"recombinant ADH1, reduced",reduced enzyme,38,7.0,"same, with 10 mM dithiothreitol",temperature for 50% loss in 20 min: 38 C (read from the figure),,,"Fig. 2B, p.217"
+ADH389,De Bolle 1995,recombinant ADH2,ADH2,69,7.0,"same, with 10 mM dithiothreitol",temperature for 50% loss in 20 min: 69 C (read from the figure),,,"Fig. 2B, p.217"
+ADH389,De Bolle 1995,recombinant ADH1,wild type,56,7.3,"crude extract, 83 mM phosphate, 40 mM KCl",26% left after 10 min; about 1% with dithiothreitol (read from the figure),8.08,5.1 min,"Fig. 2A, p.217"
+ADH389,De Bolle 1995,ADH1/ADH2 chimera,chimera,n/a,7.0,50 mM sodium phosphate vs 50 mM MOPS,temperature for 50% loss 9 C higher in phosphate,,,p.217
+ADH389,De Bolle 1995,recombinant ADH1,dissociation,37,7.0,"0.1 mg/mL, 50 mM MOPS, 30 min",stays mostly tetramer; mostly monomer with dithiothreitol (gel filtration; activity not measured),,,"Fig. 3, p.217"
+ADH018,Dickenson & Dickinson 1976,"baker's yeast, dilute",zinc-deficient enzyme,25,7.05,1 mg albumin per assay,dilutions lose at most 15% in 1 h (zinc-deficient enzyme),0.163,4.27 h,p.311
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, no addition (crude extract)",55% left after 8 h,0.0747,9.28 h,p.312
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, 0.1% mercaptoethanol (crude extract)",30% left after 8 h,0.15,4.61 h,p.312
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, 3 mM EDTA (crude extract)",3% left after 8 h,0.438,1.58 h,p.312
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, no addition (purified)",40% left after 16 h,0.0573,12.1 h,p.312
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, 3 mM EDTA (purified)",15% left after 16 h,0.119,5.85 h,p.312
+ADH018,Dickenson & Dickinson 1976,baker's yeast grown without zinc,zinc-deficient enzyme,4,7.0,"45 mM phosphate, no air, 120 uM ADP-ribose (purified)",90% left after 16 h,0.00659,105 h,p.312
+ADH351,Plapp 2023,H48E mutant,mutant,30,5,"0.1 mg/mL, 1 mg/mL albumin, no substrates",half-life 1 h,0.693,1 h,section 2.4
+ADH351,Plapp 2023,H48E mutant,mutant,30,10.5,"0.1 mg/mL, 1 mg/mL albumin, no substrates",half-life 50 h,0.0139,50 h,section 2.4
+ADH299,Kim & Plapp 2019,C153D mutant,mutant,n.s.,8.0,"50 mM Tris, 1 mM EDTA",half-life under 35 min,,,p.174
+ADH093,De Bolle 1997,"recombinant ADH1, reduced",reduced enzyme,45,7.0,"10 ug/mL, 50 mM MOPS, 10 mM dithiothreitol",k = 0.0471 per min (log10),6.51,6.4 min,"Table 1, p.410"
+ADH093,De Bolle 1997,"recombinant ADH1, reduced",reduced enzyme,45,7.0,"same, with 5 mM CaCl2",k = 0.0095 per min (log10); MgCl2 works too,1.31,32 min,"Table 1, p.410"
+ADH093,De Bolle 1997,recombinant ADH1,wild type,65,7.0,"10 ug/mL, 50 mM MOPS",k = 0.0362 per min (log10),5,8.3 min,"Table 1, p.410"
+ADH093,De Bolle 1997,recombinant ADH1,with calcium,65,7.0,"same, with 5 mM CaCl2",k = 0.0171 per min (log10),2.36,18 min,"Table 1, p.410"
+ADH134,Ikegaya 2005,commercial (Roche),wild type,60,7.2,"0.4 mg/mL, 20 mM phosphate",k = 0.0891 per min; activation enthalpy 293 kJ/mol; independent of enzyme concentration,5.35,7.8 min,Tables 1 and 4
+ADH174,Miyawaki 2008,commercial (Roche),wild type,50,8.0,"0.6 mg/mL, 50 mM Tris",k = 0.118 per min (read from the figure),7.08,5.9 min,"Fig. 3, p.497"
+ADH174,Miyawaki 2008,commercial (Roche),wild type,55,8.0,"0.6 mg/mL, 50 mM Tris",k = 0.143 per min (read from the figure),8.58,4.8 min,"Fig. 3, p.497"
+ADH174,Miyawaki 2008,commercial (Roche),wild type,60,8.0,"0.6 mg/mL, 50 mM Tris",k = 0.27 per min (read from the figure),16.2,2.6 min,"Fig. 3, p.497"
+ADH174,Miyawaki 2008,commercial (Roche),working enzyme,50,8.0,"WORKING enzyme in a membrane reactor, 3 mg/mL, 5% ethanol, 0.05 mM NAD+",all conversion lost within 60 h (excess enzyme hides early loss),,,"Fig. 5, p.498"
+ADH177,Yoshimoto 2008,commercial (Oriental Yeast),concentration and NAD+,45,8.5,"0.01 mg/mL, 50 mM Tris",20% left after 2 h (read from the figure),0.805,52 min,"Fig. 3, p.579"
+ADH177,Yoshimoto 2008,commercial (Oriental Yeast),concentration and NAD+,45,8.5,"2.3 mg/mL, 50 mM Tris",48% left after 2 h (read from the figure),0.367,1.89 h,"Fig. 3, p.579"
+ADH177,Yoshimoto 2008,commercial (Oriental Yeast),concentration and NAD+,45,8.5,"3.3 mg/mL, 50 mM Tris",52% left after 2 h (read from the figure),0.327,2.12 h,"Fig. 3, p.579"
+ADH177,Yoshimoto 2008,commercial (Oriental Yeast),concentration and NAD+,45,8.5,"2.3 mg/mL + 3.9 mM NAD+, 50 mM Tris",70% left after 2 h (read from the figure),0.178,3.89 h,"Fig. 3, p.579"
+ADH388,Miroliaei & Nemat-Gorgani 2001,commercial (Sigma),wild type,50,7.8,50 mM phosphate,sugars (1 M) and bound zinc slow the loss,,,"Fig. 1, p.556"

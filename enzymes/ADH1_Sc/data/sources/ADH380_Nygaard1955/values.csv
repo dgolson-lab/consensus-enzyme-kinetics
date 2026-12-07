@@ -1,0 +1,17 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH380,V/Et,Vf,61,,s-1,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,ethanol,,,23,7.15,phosphate + EDTA,I 0.1,,,"per 150,000 Da tetramer",fitted,"Table 2, p.1303",no,,yes,
+ADH380,V/Et,Vr,491,,s-1,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,acetaldehyde,,,23,7.15,phosphate + EDTA,I 0.1,,,"per 150,000 Da tetramer",fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, DPN",57,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,NAD+,,,23,7.15,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, ethanol",18000,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,ethanol,,,23,7.15,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, DPNH",38,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,NADH,,,23,7.15,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, aldehyde",550,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,acetaldehyde,,,23,7.15,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Kia,K(DPN.alc)/K(ethanol),233,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,NAD+,,,23,7.15,phosphate + EDTA,I 0.1,,,,calculated,"Table 2, p.1303",no,,yes,calculated here
+ADH380,Kiq,K(DPNH.ald)/K(aldehyde),10,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,NADH,,,23,7.15,phosphate + EDTA,I 0.1,,,,calculated,"Table 2, p.1303",no,,yes,calculated here
+ADH380,V/Et,Vf,38,,s-1,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,ethanol,,,23,6.0,phosphate + EDTA,I 0.1,,,"per 150,000 Da tetramer",fitted,"Table 2, p.1303",no,,yes,
+ADH380,V/Et,Vr,380,,s-1,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,acetaldehyde,,,23,6.0,phosphate + EDTA,I 0.1,,,"per 150,000 Da tetramer",fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, DPN",160,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,NAD+,,,23,6.0,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, ethanol",100000,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,ethanol,,,23,6.0,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, DPNH",24,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,NADH,,,23,6.0,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Km,"K'm, aldehyde",300,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,acetaldehyde,,,23,6.0,phosphate + EDTA,I 0.1,,,,fitted,"Table 2, p.1303",no,,yes,
+ADH380,Kia,K(DPN.alc)/K(ethanol),160,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,EtOH-ox,NAD+,,,23,6.0,phosphate + EDTA,I 0.1,,,,calculated,"Table 2, p.1303",no,,yes,calculated here
+ADH380,Kiq,K(DPNH.ald)/K(aldehyde),4.3,,uM,"yeast ADH (commercial, Boehringer Mannheim)",wild type,AcH-red,NADH,,,23,6.0,phosphate + EDTA,I 0.1,,,,calculated,"Table 2, p.1303",no,,yes,calculated here

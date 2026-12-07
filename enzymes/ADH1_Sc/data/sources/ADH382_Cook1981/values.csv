@@ -1,0 +1,10 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH382,kcat,V/Et,44,,s-1,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,,,,fitted,p.1794,no,,yes,
+ADH382,Km,K DPN,1.12,0.22,mM,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,,,,fitted,p.1794,no,,yes,
+ADH382,Kia,Ki DPN,0.75,0.12,mM,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,,,,fitted,p.1794,no,,yes,
+ADH382,Km,K 2-propanol,38.5,7.6,mM,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,,,,fitted,p.1794,no,,yes,
+ADH382,Kib,Ki 2-propanol,25.8,4.1,mM,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,,,,fitted,p.1794,no,,yes,
+ADH382,isotope_effect,D(V/K 2-propanol),2.22,0.04,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,"2-propanol-2-d; best fit (eq 3, log form)",,,fitted,"Table I, p.1794",no,,yes,
+ADH382,isotope_effect,D(V),2.11,0.38,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,"2-propanol-2-d; best fit (eq 3, log form)",,,fitted,"Table I, p.1794",no,,yes,
+ADH382,isotope_effect,D(V/K DPN),1.91,0.05,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,100 mM Tris-HCl,,"2-propanol-2-d; best fit (eq 3, log form)",,,fitted,"Table I, p.1794",no,,yes,
+ADH382,isotope_effect,D(Eq.P.) at zero acetone,3.16,0.02,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8.2,100 mM Tris-HCl,,,,,fitted,"p.1794, Fig. 1",no,,yes,

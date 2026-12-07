@@ -1,0 +1,52 @@
+Dual License: MIT (Code) and CC BY 4.0 (Curated Data, Models, and Documentation)
+
+================================================================================
+1. SOFTWARE / CODE — MIT License
+================================================================================
+Applies to all Python scripts, analysis pipelines, and code in this repository.
+
+Copyright (c) 2026 Daniel G. Olson and Bryce V. Plapp
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. CURATED DATASETS, KINETIC MODELS, AND DOCUMENTATION — CC BY 4.0
+================================================================================
+Applies to all curated factual CSV/JSON datasets, Antimony (.ant) and SBML (.xml)
+kinetic models, newly generated figures, and documentation in this repository
+(excluding third-party verification overlays noted in Section 3 below).
+
+This material is licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0). You are free to share (copy and redistribute
+in any medium or format) and adapt (remix, transform, and build upon the
+material for any purpose, even commercially), provided you give appropriate
+credit, provide a link to the license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+================================================================================
+3. THIRD-PARTY VERIFICATION OVERLAYS — EXCLUDED FROM CC BY 4.0
+================================================================================
+Files inside `data/sources/*/overlays/` plot our digitized data points directly
+onto cropped figure panels from published articles and theses solely to permit
+scholarly verification of data extraction accuracy. The underlying original
+figure panels remain the copyright of their respective authors/publishers and
+are NOT covered by the CC BY 4.0 license above. Permission for public
+redistribution of these third-party figure crops is pending publisher
+confirmation prior to public release.

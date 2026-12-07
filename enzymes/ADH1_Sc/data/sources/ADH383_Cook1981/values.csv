@@ -1,0 +1,13 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH383,isotope_effect,D(V),3.51,0.24,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,6.0,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,isotope_effect,D(V/K),3.99,0.30,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,6.0,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,isotope_effect,D(Eq.P.),3.77,0.07,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,6.0,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,isotope_effect,D(V),2.96,0.17,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8.2,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,isotope_effect,D(V/K),2.72,0.29,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8.2,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,isotope_effect,D(Eq.P.),3.16,0.06,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8.2,,,2-propanol-2-d,,,fitted,"Table II, p.1800",no,,yes,
+ADH383,pKa,pK of V,7.6,0.03,,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,,,,falls below pK,,,fitted,"Fig. 1, p.1800",no,,yes,
+ADH383,pKa,pK of V/K,7.6,0.04,,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,,,,falls below pK,,,fitted,"Fig. 1, p.1800",no,,yes,
+ADH383,isotope_effect,T(V/K),5.28,,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,,,2-propanol-2-t,,,fitted,p.1800,no,,yes,
+ADH383,isotope_effect,T(V/K),5.28,,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,,,2-propanol-2-t,,,fitted,p.1800,no,,yes,
+ADH383,isotope_effect,T(V/K),4.85,,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,,,2-propanol-2-t,,,fitted,p.1800,no,,yes,
+ADH383,isotope_effect,"intrinsic Dk (upper limit, preferred by authors)",5.70,0.60,ratio,"yeast ADH (commercial, supplier n.s.)",wild type,2-propanol-ox,2-propanol,,,25,8,,,,,,calculated,"Table III, p.1801",no,,no,read from text layer

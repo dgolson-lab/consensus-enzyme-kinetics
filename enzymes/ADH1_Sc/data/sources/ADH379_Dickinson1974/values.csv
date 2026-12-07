@@ -1,0 +1,6 @@
+ref_id,quantity,symbol_in_paper,value,error,units,enzyme,wt_or_mutant,direction,substrate,cosubstrate,cosubstrate_conc,T_C,pH,buffer,ionic_strength_or_salts,limb_or_condition,mechanism_fitted,turnover_convention,derivation,location,secondary,cited_source,confirmed_on_page_image,notes
+ADH379,ratio_or_derived,NADH sites per molecule (141 kDa),2.05,,sites,"yeast ADH (baker's yeast, purified in-house)",wild type,n/a (binding),NADH,,,25,7.0,phosphate,I 0.1,gel filtration,,,fitted,"p.34, Fig. 4",no,,no,read from text layer
+ADH379,Kd,Kd NADH,11.5,,uM,"yeast ADH (baker's yeast, purified in-house)",wild type,n/a (binding),NADH,,,25,7.0,phosphate,I 0.1,gel filtration,,,fitted,p.34,no,,no,read from text layer
+ADH379,ratio_or_derived,essential thiols per molecule (iodoacetate),~2 (1.7-2.3),,groups,"yeast ADH (baker's yeast, purified in-house)",wild type,n/a (structural),,,,0,7.0,phosphate,I 0.1,95% activity loss,,,fitted,"p.33, Fig. 2",no,,no,read from text layer
+ADH379,ratio_or_derived,zinc per molecule (141 kDa),4.3-5.0,,g-atoms,"yeast ADH (baker's yeast, purified in-house)",wild type,n/a (structural),,,,,7.0,phosphate,I 0.1,,,,fitted,p.35,no,,no,read from text layer
+ADH379,specific_activity,specific activity,360,,U/mg,"yeast ADH (baker's yeast, purified in-house)",wild type,n/a (structural),,,,,7.0,phosphate,I 0.1,,,,fitted,p.31,no,,no,read from text layer

@@ -1,0 +1,47 @@
+group,experiment,family,direction,varied,product_added,pH,T_C,rates,outside_pH_range,repeat_scatter,Consensus: error,Consensus: f_varied,Consensus: f_product,Consensus: error after factors,Consensus: absolute measured/predicted,Consensus without Gould data: error,Consensus without Gould data: f_varied,Consensus without Gould data: f_product,Consensus without Gould data: error after factors,Consensus without Gould data: absolute measured/predicted
+Gould 1988 raw (rmg.std),KAADH1,KAADH,EtOH-ox,NAD,NADH,7.300,30.000,32,,1.038,1.065,0.873,0.826,1.057,0.979,1.082,0.912,0.754,1.057,1.058
+Gould 1988 raw (rmg.std),KBADH1,KBADH,EtOH-ox,ethanol,acetaldehyde,7.300,30.000,32,,1.019,1.069,1.458,1.323,1.034,,1.051,1.262,1.152,1.035,
+Gould 1988 raw (rmg.std),KQKIA9H1,KQKIA,AcH-red,NADH,NAD,9.000,30.000,32,,1.048,1.076,1.338,0.776,1.049,,1.076,1.384,0.786,1.049,
+Gould 1988 raw (rmg.std),KPKIB9H1,KPKIB,AcH-red,acetaldehyde,ethanol,9.000,30.000,32,,1.059,1.310,1.647,2.739,1.081,,1.242,1.742,2.307,1.081,
+Gould 1988 raw (rmg.std),KBKIP9H1,KBKIP,EtOH-ox,ethanol,acetaldehyde,9.000,30.000,32,,1.020,1.046,1.300,0.796,1.018,,1.048,1.179,0.694,1.019,
+Gould 1988 raw (rmg.std),KBKIP9BH1,KBKIP,EtOH-ox,ethanol,acetaldehyde,9.000,30.000,32,,1.060,1.188,0.621,0.479,1.070,,1.228,0.535,0.443,1.076,
+Gould 1988 raw (rmg.std),KAKIQ9H1,KAKIQ,EtOH-ox,NAD,NADH,9.000,30.000,32,,1.038,1.065,0.819,1.381,1.036,,1.059,0.935,1.502,1.036,
+Gould 1988 raw (rmg.std),ETHSATH1,ETHSAT,EtOH-ox,ethanol,,7.300,30.000,27,,1.016,1.242,1.937,,1.057,1.276,1.199,1.720,,1.057,1.253
+Gould 1988 raw (rmg.std),KAKIQ70,KAKIQ,EtOH-ox,NAD,NADH,7.000,30.000,33,,1.030,1.071,0.931,0.748,1.033,,1.090,0.897,0.673,1.033,
+Gould 1988 raw (rmg.std),KAKIQ65,KAKIQ,EtOH-ox,NAD,NADH,6.500,30.000,33,,1.027,1.055,0.840,0.755,1.027,,1.052,0.708,0.671,1.027,
+Gould 1988 raw (rmg.std),KAKIQ60,KAKIQ,EtOH-ox,NAD,NADH,6.000,30.000,32,,1.046,1.113,0.917,1.089,1.101,,1.133,0.682,0.960,1.101,
+Gould 1988 raw (rmg.std),KAKIQ75,KAKIQ,EtOH-ox,NAD,NADH,7.500,30.000,32,,1.017,1.034,1.142,0.956,1.016,,1.059,1.224,0.883,1.016,
+Gould 1988 raw (rmg.std),KAKIQ80,KAKIQ,EtOH-ox,NAD,NADH,8.000,30.000,32,,1.035,1.055,1.432,1.495,1.047,,1.058,1.613,1.446,1.047,
+Gould 1988 raw (rmg.std),KAKIQ85,KAKIQ,EtOH-ox,NAD,NADH,8.500,30.000,33,,1.040,1.045,1.023,1.046,1.044,,1.047,1.163,1.070,1.044,
+Gould 1988 raw (rmg.std),KAKIQ92P,KAKIQ,EtOH-ox,NAD,NADH,9.200,30.000,34,,1.044,1.071,1.144,1.666,1.045,,1.075,1.286,1.858,1.045,
+Gould 1988 raw (rmg.std),KAKIQ92C,KAKIQ,EtOH-ox,NAD,NADH,9.200,30.000,33,,1.026,1.062,0.960,1.310,1.046,,1.061,1.079,1.461,1.046,
+Gould 1988 raw (rmg.std),KQKIA65,KQKIA,AcH-red,NADH,NAD,6.500,30.000,32,,1.032,1.076,1.004,0.758,1.038,,1.105,1.004,0.665,1.038,
+Gould 1988 raw (rmg.std),KQKIA7,KQKIA,AcH-red,NADH,NAD,7.000,30.000,33,,1.043,1.069,1.386,0.994,1.038,,1.101,1.485,0.901,1.038,
+Gould 1988 raw (rmg.std),KQKIA75,KQKIA,AcH-red,NADH,NAD,7.500,30.000,33,,1.067,1.094,1.504,0.977,1.053,,1.126,1.668,0.913,1.053,
+Gould 1988 raw (rmg.std),KQKIA8,KQKIA,AcH-red,NADH,NAD,8.000,30.000,32,,1.071,1.151,1.490,0.742,1.078,,1.169,1.637,0.713,1.078,
+Gould 1988 raw (rmg.std),KQKIA85,KQKIA,AcH-red,NADH,NAD,8.500,30.000,32,,1.053,1.104,0.876,0.676,1.049,,1.111,0.933,0.667,1.049,
+Gould 1988 raw (rmg.std),KQKIA92,KQKIA,AcH-red,NADH,NAD,9.200,30.000,32,,1.062,1.074,1.279,0.903,1.065,,1.073,1.312,0.925,1.065,
+Gould 1988 raw (rmg.std),KQKIA6,KQKIA,AcH-red,NADH,NAD,6.000,30.000,32,,1.051,1.131,0.928,0.622,1.064,,1.156,0.852,0.528,1.064,
+Gould 1988 raw (rmg.std),KP6,KP,AcH-red,acetaldehyde,,6.000,30.000,8,,1.012,1.047,1.128,,1.030,,1.064,1.205,,1.030,
+Gould 1988 raw (rmg.std),KP65,KP,AcH-red,acetaldehyde,,6.500,30.000,8,,1.020,1.019,1.038,,1.016,,1.036,1.128,,1.016,
+Gould 1988 raw (rmg.std),KP7,KP,AcH-red,acetaldehyde,,7.000,30.000,8,,1.035,1.089,0.794,,1.053,,1.071,0.870,,1.053,
+Gould 1988 raw (rmg.std),KP8,KP,AcH-red,acetaldehyde,,8.000,30.000,8,,1.018,1.037,1.081,,1.028,,1.045,1.129,,1.028,
+Gould 1988 raw (rmg.std),KP75,KP,AcH-red,acetaldehyde,,7.500,30.000,8,,1.023,1.030,1.083,,1.018,,1.048,1.170,,1.018,
+Gould 1988 raw (rmg.std),KP85,KP,AcH-red,acetaldehyde,,8.500,30.000,8,,1.048,1.057,1.168,,1.039,,1.062,1.192,,1.039,
+Gould 1988 raw (rmg.std),KP92C,KP,AcH-red,acetaldehyde,,9.200,30.000,8,,1.048,1.090,1.224,,1.066,,1.101,1.296,,1.066,
+Gould 1988 raw (rmg.std),KP92P,KP,AcH-red,acetaldehyde,,9.200,30.000,8,,1.044,1.173,1.553,,1.101,,1.188,1.645,,1.101,
+Gould 1988 raw (rmg.std),WTV2H92,WTV2H,AcH-red,acetaldehyde,,9.200,30.000,10,,1.041,1.084,0.648,,1.033,,1.075,0.688,,1.033,
+Gould 1988 raw (rmg.std),WTV2H6,WTV2H,AcH-red,acetaldehyde,,6.000,30.000,10,,1.057,1.095,0.783,,1.078,,1.089,0.839,,1.078,
+Gould 1988 raw (rmg.std),WTV2H7,WTV2H,AcH-red,acetaldehyde,,7.200,30.000,10,,1.029,1.044,0.765,,1.021,,1.035,0.825,,1.021,
+Gould 1988 raw (rmg.std),WTV2H8,WTV2H,AcH-red,acetaldehyde,,8.000,30.000,10,,1.030,1.032,0.960,,1.032,,1.032,1.002,,1.032,
+Gould 1988 raw (rmg.std),KBKIQ,KBKIQ,EtOH-ox,ethanol,NADH,7.300,30.000,32,,1.032,1.098,0.439,0.863,1.026,0.939,1.109,0.384,0.788,1.026,0.964
+Gould 1988 raw (rmg.std),KPADH1C,KPADH,AcH-red,acetaldehyde,ethanol,7.300,30.000,32,,1.020,1.049,1.303,1.183,1.030,0.844,1.070,1.566,1.006,1.031,0.825
+Gould 1988 raw (rmg.std),KQADH1C,KQADH,AcH-red,NADH,NAD,7.300,30.000,37,,1.049,1.143,1.297,0.645,1.047,1.088,1.180,1.436,0.595,1.047,1.019
+Dickinson & Monger 1973,Dickinson1973 Fig. 1,Dickinson & Monger 1973,EtOH-ox,ethanol,none,7.050,25.000,24,,,1.140,1.449,,1.079,1.025,1.099,1.235,,1.076,1.075
+Dickinson & Monger 1973,Dickinson1973 Fig. 3,Dickinson & Monger 1973,AcH-red,acetaldehyde,none,7.050,25.000,24,,,1.162,1.062,,1.157,0.864,1.164,1.073,,1.158,0.844
+Wratten & Cleland 1963,Wratten1963 Fig. 1,Wratten & Cleland 1963,EtOH-ox,ethanol,acetaldehyde,7.150,25.000,22,,1.028,1.075,1.526,1.300,1.040,,1.059,1.319,1.165,1.040,
+Wratten & Cleland 1963,Wratten1963 Fig. 2,Wratten & Cleland 1963,AcH-red,acetaldehyde,ethanol,7.150,25.000,18,,1.022,1.044,1.198,1.314,1.022,,1.038,1.385,1.170,1.024,
+Wratten & Cleland 1963,Wratten1963 Fig. 3,Wratten & Cleland 1963,AcH-red,NADH,NAD,7.150,25.000,22,,1.023,1.057,0.762,0.634,1.028,,1.076,0.846,0.583,1.028,
+Abuin 2008,Abuin2008 Fig. 2,Abuin 2008,EtOH-ox,NAD,none,8.100,25.000,30,,,1.130,0.677,,1.077,,1.105,0.702,,1.047,
+Dickenson & Dickinson 1978,Dickenson1978 Fig. 2a,Dickenson & Dickinson 1978,AcH-red,acetaldehyde,ethanol,8.000,25.000,30,,,1.184,1.239,2.275,1.120,0.772,1.154,1.666,2.117,1.115,0.760
+Dickenson & Dickinson 1978,Dickenson1978 Fig. 7,Dickenson & Dickinson 1978,EtOH-ox,ethanol,acetaldehyde,7.050,25.000,32,,,1.167,0.527,0.689,1.093,0.889,1.228,0.437,0.568,1.105,0.990

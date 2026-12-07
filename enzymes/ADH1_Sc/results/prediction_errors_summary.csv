@@ -1,0 +1,6 @@
+group,pH,experiments,rates,repeat_scatter,Consensus: error,Consensus without Gould data: error,Consensus: error after factors,Consensus without Gould data: error after factors
+Gould 1988 raw (rmg.std),pH 6.0-9.2,38,944,1.041,1.103,1.107,1.051,1.051
+Dickinson & Monger 1973,pH 6.0-9.2,2,48,,1.152,1.135,1.123,1.123
+Wratten & Cleland 1963,pH 6.0-9.2,3,62,1.025,1.060,1.060,1.031,1.031
+Abuin 2008,pH 6.0-9.2,1,30,,1.130,1.105,1.077,1.047
+Dickenson & Dickinson 1978,pH 6.0-9.2,2,62,,1.176,1.194,1.108,1.110
