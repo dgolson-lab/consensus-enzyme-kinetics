@@ -552,15 +552,16 @@ def table_figure(rows, mat, flags, part, numcols, cols, title, subtitle, note, f
     from matplotlib.patches import Rectangle
     from matplotlib.ticker import NullLocator
     import textwrap
-    plt.rcParams.update({'font.size': 7, 'font.family': 'DejaVu Sans'})
+    plt.rcParams.update({'font.size': 10.5, 'font.family': 'DejaVu Sans'})
     cmap = mc.LinearSegmentedColormap.from_list('seqblue', SEQ)
     norm = mc.LogNorm(vmin=5, vmax=1000, clip=True)
     head = {'ADH1_Sc (final)': 'ADH1_Sc (final)', 'ADH1_Sc, paper left out': '  paper left out',
             'ADH1_Sc_constants_only': 'ADH1_Sc_constants_only', 'ADH1_Sc_constants_only, paper left out': '  paper left out'}
     nr, nc, nn = len(rows), len(cols), len(numcols)
-    labw, cw, rh, nw = 2.75, 0.42, 0.175, 0.38          # inches: label column, model column, row, numeric column
-    W = labw + nn*nw + nc*cw + 0.25
-    top_in, bot_in = 1.8, 1.15
+    labw, cw, rh, nw = 3.85, 0.56, 0.245, 0.52          # inches: scaled for ~1.5x larger legible labels
+    W = labw + nn*nw + nc*cw + 0.40
+    top_in = 2.45
+    bot_in = 1.40 if note else 0.92
     H = top_in + nr*rh + bot_in
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([(labw + nn*nw)/W, bot_in/H, nc*cw/W, nr*rh/H])
@@ -571,7 +572,7 @@ def table_figure(rows, mat, flags, part, numcols, cols, title, subtitle, note, f
 
     def label(i, txt, indent, bold):
         ax.annotate(txt, xy=(0, i), xycoords=('figure fraction', 'data'), xytext=(indent, 0), textcoords='offset points',
-                    ha='left', va='center', fontsize=7 if bold else 6.8, fontweight='bold' if bold else 'normal', color='#222222')
+                    ha='left', va='center', fontsize=10.5 if bold else 10.0, fontweight='bold' if bold else 'normal', color='#222222')
 
     def rule(y, lw):
         ax.plot([-.5, nc - .5], [y, y], color='#444444', lw=lw, clip_on=False)
@@ -583,54 +584,56 @@ def table_figure(rows, mat, flags, part, numcols, cols, title, subtitle, note, f
         if kind == 'blank':
             continue
         if kind == 'group':
-            rule(i + .5, 0.6); label(i, r[1], 4, True); continue
+            rule(i + .5, 0.8); label(i, r[1], 5, True); continue
         if kind == 'data':
             key = r[1]
-            label(i, r[2], 12 if grouped else 4, False)
+            label(i, r[2], 15 if grouped else 5, False)
             for k, (_, nv) in enumerate(numcols):
-                axn.text(k + 0.85, i, f'{int(nv[key]):d}', ha='right', va='center', fontsize=6.8, color='#222222')
+                axn.text(k + 0.85, i, f'{int(nv[key]):d}', ha='right', va='center', fontsize=10.0, color='#222222')
             vals = mat.loc[key, cols]
         else:
-            rule(i - .5, 0.8); label(i, r[1], 4, True)
+            rule(i - .5, 1.0); label(i, r[1], 5, True)
             for k, v in enumerate(r[3]):
-                axn.text(k + 0.85, i, f'{int(v):d}', ha='right', va='center', fontsize=6.8, fontweight='bold')
+                axn.text(k + 0.85, i, f'{int(v):d}', ha='right', va='center', fontsize=10.0, fontweight='bold')
             vals = r[2]
         for j, c in enumerate(cols):
             v = vals[c]
             if np.isnan(v):
-                ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fc='#eeeeee', ec='white', lw=1.2))
-                ax.text(j, i, 'n/a', ha='center', va='center', fontsize=5.8, color='#888888'); continue
-            ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fc=cmap(norm(v)), ec='white', lw=1.2))
+                ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fc='#eeeeee', ec='white', lw=1.4))
+                ax.text(j, i, 'n/a', ha='center', va='center', fontsize=8.5, color='#888888'); continue
+            ax.add_patch(Rectangle((j - .5, i - .5), 1, 1, fc=cmap(norm(v)), ec='white', lw=1.4))
             s = f'{v:.0f}' if v < 999.5 else f'{v/1000:.0f}k'
             if (kind == 'data' and part.loc[key, c]) or (kind == 'rms' and c == 'Hynne 2001'):
                 s += '†'
-            ax.text(j, i, s, ha='center', va='center', fontsize=6.6, color='white' if norm(v) > 0.55 else '#222222',
+            ax.text(j, i, s, ha='center', va='center', fontsize=9.6, color='white' if norm(v) > 0.55 else '#222222',
                     fontweight='bold' if kind == 'rms' else 'normal')
             if kind == 'data' and flags.loc[key, c]:
                 fl = flags.loc[key, c]
-                ax.add_patch(Rectangle((j - .45, i - .45), .9, .9, fill=False, ec='#d62728', lw=1.5 if fl == 2 else 1.0,
+                ax.add_patch(Rectangle((j - .45, i - .45), .9, .9, fill=False, ec='#d62728', lw=1.8 if fl == 2 else 1.3,
                                        ls='-' if fl == 2 else (0, (2, 1.2)), zorder=6))
     for j, c in enumerate(cols):
-        ax.text(j, -0.9, head.get(c, c), rotation=60, ha='left', va='bottom', fontsize=7, rotation_mode='anchor',
+        ax.text(j, -0.9, head.get(c, c), rotation=58, ha='left', va='bottom', fontsize=10.5, rotation_mode='anchor',
                 fontstyle='italic' if c in LOPO.values() else 'normal')
     for k, (h, _) in enumerate(numcols):
-        axn.text(k + 0.85, -0.9, h, ha='right', va='bottom', fontsize=7, fontweight='bold')
-    fig.text(0.006, 1 - 0.12/H, title, fontsize=9.5, fontweight='bold', va='top')
-    fig.text(0.006, 1 - 0.32/H, subtitle, fontsize=7, color='#444444', va='top')
-    cax = fig.add_axes([0.15/W, 0.72/H, 2.4/W, 0.09/H])
+        axn.text(k + 0.85, -0.9, h, ha='right', va='bottom', fontsize=10.5, fontweight='bold')
+    fig.text(0.008, 1 - 0.14/H, title, fontsize=14.0, fontweight='bold', va='top')
+    fig.text(0.008, 1 - 0.42/H, subtitle, fontsize=10.5, color='#444444', va='top')
+    cb_y = (0.78 if note else 0.44) / H
+    cax = fig.add_axes([0.18/W, cb_y, 3.1/W, 0.12/H])
     cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation='horizontal')
     cb.set_ticks([10, 30, 100, 300, 1000]); cb.set_ticklabels(['10', '30', '100', '300', '≥1000'])
     cb.ax.xaxis.set_minor_locator(NullLocator())
-    cb.ax.tick_params(labelsize=6, length=2); cb.outline.set_visible(False)
-    cb.set_label('error (%)', fontsize=6.5, labelpad=1)
-    lx = (0.15 + 2.4 + 0.5)/W                            # legend for the in-sample outlines, beside the colour bar
-    for k, (lw, ls, txt) in enumerate(((1.5, '-', 'model fitted to these data'),
-                                       (1.0, (0, (2, 1.2)), 'model fitted to constants derived from these data'))):
-        y0 = (0.86 - 0.2*k)/H
-        lax = fig.add_axes([lx, y0 - 0.075/H, 0.3/W, 0.15/H]); lax.set_xlim(0, 1); lax.set_ylim(0, 1); lax.axis('off')
+    cb.ax.tick_params(labelsize=9.0, length=3); cb.outline.set_visible(False)
+    cb.set_label('error (%)', fontsize=9.8, labelpad=2)
+    lx = (0.18 + 3.1 + 0.55)/W                           # legend for the in-sample outlines, beside the colour bar
+    for k, (lw, ls, txt) in enumerate(((1.8, '-', 'model fitted to these data'),
+                                       (1.3, (0, (2, 1.2)), 'model fitted to constants derived from these data'))):
+        y0 = ((0.95 if note else 0.60) - 0.28*k)/H
+        lax = fig.add_axes([lx, y0 - 0.095/H, 0.38/W, 0.19/H]); lax.set_xlim(0, 1); lax.set_ylim(0, 1); lax.axis('off')
         lax.add_patch(Rectangle((0.03, 0.05), 0.94, 0.9, fc='#cce3fd', ec='#d62728', lw=lw, ls=ls))
-        fig.text(lx + 0.36/W, y0, txt, fontsize=6.3, va='center', color='#222222')
-    fig.text(0.006, 0.08/H, textwrap.fill(note, int(W*21)), fontsize=5.8, color='#555555', va='bottom')
+        fig.text(lx + 0.45/W, y0, txt, fontsize=9.5, va='center', color='#222222')
+    if note:
+        fig.text(0.008, 0.08/H, textwrap.fill(note, int(W*16)), fontsize=8.5, color='#555555', va='bottom')
     fig.savefig(_P.FIGURES_DIR / (fname + '.png'), dpi=300, facecolor='white')
     fig.savefig(_P.FIGURES_DIR / (fname + '.pdf'), facecolor='white')
     plt.close(fig)
@@ -659,7 +662,7 @@ def fig1_grouped(long):
     table_figure(rows, mat, flags, part, [('n', nval)], cols,
                  'Yeast ADH1 kinetic models against every extracted literature dataset',
                  'Typical fold error, %. Datasets grouped by paper (oldest first), then in figure and table order.',
-                 'n: data points (rates, Dalziel coefficients, constants or Keq values). ' + NOTE_COMMON,
+                 '',
                  'fig1_matrix_by_dataset')
     ds_rows = [d for g in papers for d in order[g]]
     out = pd.DataFrame([dict(paper=paper[d], year=YEAR[paper[d]], dataset=d, data_type=long.loc[long.dataset == d, 'data_type'].iloc[0],

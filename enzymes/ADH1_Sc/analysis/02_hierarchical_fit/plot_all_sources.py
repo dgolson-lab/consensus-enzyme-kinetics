@@ -62,38 +62,38 @@ with open(_P.RESULTS_DIR / 'all_sources.csv', 'w', newline='', encoding='utf-8')
 
 COL = {'A': '#257de0', 'B': '#00b894', 'C': '#8a8a8a'}; MK = {'A': 'o', 'B': 's', 'C': '^'}; KL = '#f47230'
 TXT = {'A': 'A: constants and rates used', 'B': 'B: some Km and Ki used', 'C': 'C: not used'}
-plt.rcParams.update({'font.size': 9, 'axes.edgecolor': '#bbbbbb', 'text.color': '#191919', 'xtick.color': '#666666', 'ytick.color': '#191919', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.axisbelow': True})
+plt.rcParams.update({'font.size': 13.5, 'axes.edgecolor': '#bbbbbb', 'text.color': '#191919', 'xtick.color': '#444444', 'ytick.color': '#191919', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.axisbelow': True})
 rng = {}
 for r, k in zip(csv.DictReader(open(_P.RESULTS_DIR / 'parameter_ranges.csv', encoding='utf-8')), CON): rng[k] = (float(r['low']), float(r['high']), float(r['fitted']))
-def ticks(axis): axis.set_major_locator(LogLocator(subs=(1, 3))); axis.set_minor_locator(NullLocator()); axis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}'))
+def ticks(axis): axis.set_major_locator(LogLocator(subs=(1, 3))); axis.set_minor_locator(NullLocator()); axis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:g}k' if v >= 1000 else f'{v:g}'))
 def style(r): k = r['source'] == 'Klinman 1975'; return dict(color=KL if k else COL[r['tier']], marker='D' if k else MK[r['tier']])
-def legend(fig, y):
-    h = [plt.Line2D([], [], ls='', ms=8, mec='white', color=COL[t], marker=MK[t], label=TXT[t]) for t in 'ABC'] + [plt.Line2D([], [], ls='', ms=8, mec='white', color=KL, marker='D', label='Klinman 1975 (C, outlier)')]
-    return fig.legend(handles=h + EXTRA_H, loc='upper left', bbox_to_anchor=(.01, y), ncol=7, frameon=False, fontsize=10)
+def legend(fig, y, ncol=4, fs=13.5):
+    h = [plt.Line2D([], [], ls='', ms=11, mec='white', color=COL[t], marker=MK[t], label=TXT[t]) for t in 'ABC'] + [plt.Line2D([], [], ls='', ms=11, mec='white', color=KL, marker='D', label='Klinman 1975 (C, outlier)')]
+    return fig.legend(handles=h + EXTRA_H, loc='upper left', bbox_to_anchor=(.01, y), ncol=ncol, frameon=False, fontsize=fs)
 
-# ---- fig 5: one row per source ----
+# ---- fig 7: one row per source ----
 src = {}
 for r in rows:
     if r['at_pH7p3_30C'] != '' or r['source'] == 'Suarez 1987': src.setdefault(r['source'], r)
 order = sorted(src, key=lambda s: (src[s]['tier'], int(''.join(c for c in s if c.isdigit())[:4]), s)); y = {s: -i - 'ABC'.index(src[s]['tier'])*.8 for i, s in enumerate(order)}
-EXTRA_H = [plt.Line2D([], [], color='#191919', lw=1.6, label='consensus fit'), plt.Rectangle((0, 0), 1, 1, color='#191919', alpha=.10, lw=0, label='95% range'), plt.Line2D([], [], ls='', marker='^', mfc='white', mec='#8a8a8a', ms=8, label='conditions not fully stated')]
-fig, axs = plt.subplots(1, 8, figsize=(19, .34*len(order) + 2.6), sharey=True)
+EXTRA_H = [plt.Line2D([], [], color='#191919', lw=2.2, label='consensus fit'), plt.Rectangle((0, 0), 1, 1, color='#191919', alpha=.12, lw=0, label='95% range'), plt.Line2D([], [], ls='', marker='^', mfc='white', mec='#8a8a8a', ms=11, mew=1.8, label='conditions not fully stated')]
+fig, axs = plt.subplots(1, 8, figsize=(21.5, .44*len(order) + 3.8), sharey=True)
 for ax, k in zip(axs, NAME):
-    lo, hi, mid = rng[k]; ax.axvspan(lo, hi, color='#191919', alpha=.10, lw=0); ax.axvline(mid, color='#191919', lw=1.6)
+    lo, hi, mid = rng[k]; ax.axvspan(lo, hi, color='#191919', alpha=.10, lw=0); ax.axvline(mid, color='#191919', lw=2.0)
     for r in rows:
         if r['constant'] != k or r['source'] not in y: continue
         v = r['at_pH7p3_30C']; st = style(r); hollow = r['T_C'] == ''
         if v == '':
             if r['source'] != 'Suarez 1987': continue
             v = r['published']
-        ax.plot(v, y[r['source']], st['marker'], ms=8, mfc='white' if hollow else st['color'], mec=st['color'] if hollow else 'white', mew=1.4 if hollow else .9, zorder=3)
-    ax.set_xscale('log'); a, b = ax.get_xlim(); c, s = np.sqrt(a*b), max(b/a, 15)**.5; ax.set_xlim(c/s, c*s); ticks(ax.xaxis); ax.set_title(NAME[k], fontsize=10); ax.tick_params(axis='y', length=0)
-    for s_ in order: ax.axhline(y[s_], color='#ededed', lw=.8, zorder=0)
+        ax.plot(v, y[r['source']], st['marker'], ms=10.5, mfc='white' if hollow else st['color'], mec=st['color'] if hollow else 'white', mew=1.8 if hollow else 1.0, zorder=3)
+    ax.set_xscale('log'); a, b = ax.get_xlim(); c, s = np.sqrt(a*b), max(b/a, 15)**.5; ax.set_xlim(c/s, c*s); ticks(ax.xaxis); ax.set_title(NAME[k], fontsize=13.5, pad=8); ax.tick_params(axis='y', length=0, labelsize=13.5); ax.tick_params(axis='x', labelsize=12.0)
+    for s_ in order: ax.axhline(y[s_], color='#ededed', lw=.9, zorder=0)
 axs[0].set_yticks([y[s] for s in order], order); axs[0].set_ylim(min(y.values()) - .7, .7)
-fig.suptitle('Yeast ADH1 constants from every source, moved to pH 7.3 and 30 °C', x=.01, ha='left', fontsize=14, fontweight='bold'); legend(fig, 1 - .62/fig.get_figheight())
-fig.tight_layout(rect=(0, 0, 1, 1 - .95/fig.get_figheight())); fig.savefig(_P.FIGURES_DIR / 'fig7_all_sources.png', dpi=130, facecolor='white'); plt.close(fig)
+fig.suptitle('Yeast ADH1 constants from every source, moved to pH 7.3 and 30 °C', x=.01, ha='left', fontsize=18.5, fontweight='bold'); legend(fig, 1 - .62/fig.get_figheight(), ncol=4, fs=13.5)
+fig.tight_layout(rect=(0, 0, 1, 1 - 1.38/fig.get_figheight())); fig.savefig(_P.FIGURES_DIR / 'fig7_all_sources.png', dpi=220, facecolor='white'); plt.close(fig)
 
-# ---- fig 6: as published, against pH, 20-31 C ----
+# ---- fig S3: as published, against pH, 20-31 C ----
 EXTRA_H = []
 fig, axs = plt.subplots(2, 4, figsize=(16, 8.2))
 for ax, k in zip(axs.flat, ('V1', 'Ka', 'Kb', 'Kia', 'V2', 'Kq', 'Kp', 'Kiq')):
@@ -101,9 +101,9 @@ for ax, k in zip(axs.flat, ('V1', 'Ka', 'Kb', 'Kia', 'V2', 'Kq', 'Kp', 'Kiq')):
         for r in rows:
             if r['constant'] == k and r['tier'] == t and r['pH'] != '' and (r['T_C'] == '' or 20 <= r['T_C'] <= 31):
                 st = style(r); ax.plot(r['pH'], r['published'], st['marker'], color=st['color'], ms=7.5, mec='white', mew=.9, zorder=4 if st['color'] == KL else 'CBA'.index(t) + 1)
-    ax.set_yscale('log'); ticks(ax.yaxis); ax.grid(color='#ededed', lw=.8); ax.set_title(NAME[k].replace('\n', ' '), fontsize=10, loc='left'); ax.set_xlabel('pH')
-fig.suptitle('The same constants as published, against pH (20–31 °C)', x=.01, ha='left', fontsize=14, fontweight='bold'); legend(fig, .955)
-fig.tight_layout(rect=(0, 0, 1, .925)); fig.savefig(_P.FIGURES_DIR / 'figS3_all_sources_vs_pH.png', dpi=130, facecolor='white')
+    ax.set_yscale('log'); ticks(ax.yaxis); ax.grid(color='#ededed', lw=.8); ax.set_title(NAME[k].replace('\n', ' '), fontsize=11, loc='left'); ax.set_xlabel('pH', fontsize=11); ax.tick_params(labelsize=10)
+fig.suptitle('The same constants as published, against pH (20–31 °C)', x=.01, ha='left', fontsize=15, fontweight='bold'); legend(fig, .955, ncol=4, fs=11)
+fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(_P.FIGURES_DIR / 'figS3_all_sources_vs_pH.png', dpi=150, facecolor='white')
 
 print(len(rows), 'values;', len({r['ref_id'] for r in rows}), 'sources;', len(order), 'rows plotted')
 print('no wild-type ethanol/acetaldehyde constants of their own:', ', '.join(sorted(set(tier) - {r['ref_id'] for r in rows})))

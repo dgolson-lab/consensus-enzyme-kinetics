@@ -9,16 +9,16 @@
 //
 // HOW IT WAS BUILT
 //   1. ADH1_Sc_constants_only.ant: the core constants and their pH and temperature dependence, fitted to
-//      the published kinetic constants (literature/ADH/parameter_comparison).
+//      the published kinetic constants (analysis/02_hierarchical_fit/analyse.py).
 //   2. This file: the same core, with the inhibition terms refitted to digitized published rate curves.
-//   The values shared with ADH1_Sc_constants_only.ant are COPIES; literature/ADH/model_refit/
-//   check_model_files.py confirms they still match. If the core is ever changed, refit the inhibition
-//   terms (model_refit/fit_inhibition.py) before copying the new core here.
+//   The values shared with ADH1_Sc_constants_only.ant are COPIES; models/verify_models.py confirms they
+//   still match. If the core is ever changed, refit the inhibition terms (analysis/06_global_refit/
+//   fit_inhibition.py) before copying the new core here.
 //
 // WHAT CHANGED FROM ADH1_Sc_constants_only.ant
 //   The core constants, pH profiles, activation energies, Keq and reaction enthalpy are the same.
-//   Only the inhibition terms differ (model M4 of literature/ADH/model_refit/fit_inhibition.py, values from
-//   inhibition_fit.json, key "consensus|M4"):
+//   Only the inhibition terms differ (model M4 of analysis/06_global_refit/fit_inhibition.py, values from
+//   results/inhibition_fit.json, key "consensus|M4"):
 //                                             constants_only   ADH1_Sc
 //     Kib   ethanol inhibition, pH 7.3        70 mM          49.6 mM
 //     kb1   pH slope of log10 Kib             0              -0.143 per pH unit (76 mM at pH 6, 28 mM at pH 9)
@@ -30,7 +30,7 @@
 //   inhibition above about 1 M ethanol, and the ethanol dependence of phi1' in Dickenson & Dickinson 1978.
 //   None of the inhibition terms changes the numerator, so the Haldane relation and Keq are unchanged.
 //
-// FIT DATA (literature/ADH/refit_data; method: literature/ADH/data_extraction_and_fitting_methods.md)
+// FIT DATA (data/sources/*/digitized/; method: templates/EXTRACTION_TEMPLATE.md & Supplementary Methods S1)
 //   Rates digitized from Wratten & Cleland 1963 Figs 1-3; Dickinson & Monger 1973 Figs 1, 3; Dickenson &
 //   Dickinson 1978 Figs 2a, 3a, 4-7; Abuin et al. 2008 Fig. 2. Each panel had a free scale, so only shapes
 //   were fitted. Error: 15.6% (constants_only 20.5%); leaving one paper out, 15.6% (constants_only 16.8%).

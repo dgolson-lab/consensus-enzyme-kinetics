@@ -1,6 +1,6 @@
 // =====================================================================================
 // ADH1_Sc_constants_only.ant -- literature model of yeast alcohol dehydrogenase 1
-// (EC 1.1.1.1; UniProt P00330). Built 2026-12-02 from the papers in literature/ADH/.
+// (EC 1.1.1.1; UniProt P00330). Built from the curated sources in data/sources/.
 //
 // >>> FOR SIMULATION USE ADH1_Sc.ant. <<< This file is the intermediate step: the core fitted to published
 //   kinetic constants only. ADH1_Sc.ant keeps this core and refits the inhibition terms to published rate
@@ -11,7 +11,7 @@
 //
 // Units: mM, s, deg C, kJ/mol.
 //
-// REFERENCES (ref_id = note and value table in literature/ADH/paper_notes/)
+// REFERENCES (ref_id = per-source folder in data/sources/<ref_id>_<FirstAuthor><Year>/)
 //   [HV54] Hayes & Velick 1954, J Biol Chem 207:225        ADH001   earlier Keq, 13 pM at 26 C
 //   [WC63] Wratten & Cleland 1963, Biochemistry 2:935      ADH003   ordered mechanism
 //   [MW64] Mueller-Hill & Wallenfels 1964, Biochem Z 339:349 ADH373 free aldehyde reacts
