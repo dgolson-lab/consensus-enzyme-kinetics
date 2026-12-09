@@ -1,4 +1,7 @@
-"""Fit, per-study comparison, checks on papers left out of the fit, and figures.  Run build_constants.py first."""
+"""Fit, per-study comparison, checks on papers left out of the fit, and figures.
+
+Uses the curated constants table in data/summary/constants.csv as the primary entry point.
+"""
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))

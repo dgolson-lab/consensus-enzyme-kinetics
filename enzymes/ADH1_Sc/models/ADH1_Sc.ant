@@ -979,7 +979,7 @@ ADH1_Leskovac2002_elementary is "Yeast ADH1 Elementary-Step Model (Leskovac et a
 // Minimal 8-step Ordered Bi-Bi elementary-step model fitted directly to Gould (1988) [Go88]
 // 192 thesis-verified wild-type initial velocities at pH 7.3, 30 deg C (Figs. 5A-D, 7A, 9).
 // Source: analysis/05_elementary_vs_ss/fit_elementary_vs_ss.py. Satisfies detailed balance
-// (Keq = 2.81e-4) and ordered bounds (V1=360, V2=1763.4 s^-1, Kia=1.089, Kiq=0.0223 mM).
+// (Keq = 2.81e-4) and ordered bounds (V1=360, V2=1816.0 s^-1, Kia=1.091, Kiq=0.0217 mM).
 model ADH1_Gould1988_elementary(Acetaldehyde, Ethanol, NADH, NAD)
   unit substance = 1e-3 mole; unit volume = litre; unit time_unit = second; unit extent = 1e-3 mole;
   unit mM = 1e-3 mole / litre; unit per_s = 1 / second; unit per_mM_per_s = litre / (1e-3 mole * second);
@@ -988,10 +988,10 @@ model ADH1_Gould1988_elementary(Acetaldehyde, Ethanol, NADH, NAD)
   species E, EA, E_central, EQ;
   ADH1_species_defs(Acetaldehyde, Ethanol, NADH, NAD);
 
-  k1  = 2691.12 per_mM_per_s;  k2 = 2929.99 per_s;
-  k3  = 63.0078 per_mM_per_s;  k4 = 4428.92 per_s;
-  k5  = 4640.49 per_s;         Keq = 0.00028096 dimensionless;
-  k7  = 390.277 per_s;         k8 = 17496.2 per_mM_per_s;
+  k1  = 2792.21 per_mM_per_s;  k2 = 3045.95 per_s;
+  k3  = 56.9325 per_mM_per_s;  k4 = 4497.13 per_s;
+  k5  = 5403.75 per_s;         Keq = 0.00028096 dimensionless;
+  k7  = 385.700 per_s;         k8 = 17772.8 per_mM_per_s;
   k6  := k1 * k3 * k5 * k7 / (k2 * k4 * k8 * Keq);  k6 has per_mM_per_s;
 
   R1: E + NAD -> EA;                   k1 * E * NAD - k2 * EA;

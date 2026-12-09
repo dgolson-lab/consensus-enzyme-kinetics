@@ -65,8 +65,8 @@ def elem_to_ss(k1: float, k2: float, k3: float, k4: float, k5: float, k7: float,
     Kq = V2 / k8
     Kia = k2 / k1
     Kiq = k7 / k8
-    Kib = Kb * k5 / V1
-    Kip = Kp * k4 / V2
+    Kib = (k2 + k4) / k3
+    Kip = (k5 + k7) / k6
     return dict(
         V1=V1, V2=V2, Ka=Ka, Kb=Kb, Kp=Kp, Kq=Kq, Kia=Kia, Kiq=Kiq,
         Kip=Kip, Kib=Kib, Kib2=1e9, Keq=KEQ,
