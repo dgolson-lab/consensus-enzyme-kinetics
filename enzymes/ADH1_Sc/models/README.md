@@ -23,7 +23,7 @@ Run `python verify_models.py` to validate all 15 Antimony models, modular import
 - **Section 6B — Public-Repository (BioModels) Yeast Glycolysis Models (7):**
   - `ADH1_Teusink2000` (`BIOMD0000000064`), `ADH1_Pritchard2002` (`BIOMD0000000172`), `ADH1_Conant2007` (`BIOMD0000000176`), `ADH1_Bruck2008` (`MODEL1011010000`), `ADH1_vanEunen2012` (`MODEL1403250001`), `ADH1_Smallbone2013` (`MODEL1303260014` / `BIOMD0000000503`), `ADH1_Hynne2001` (`BIOMD0000000061`)
 - **Section 6C — Elementary-Step Mechanistic Models (2):**
-  - `ADH1_Leskovac2002_elementary` (Table 4 KINSIM/FITSIM constants), `ADH1_Gould1988_elementary` (minimal 8-step Ordered Bi-Bi fit to Gould's 192 thesis-verified pH 7.3 rates; Table 7)
+  - `ADH1_Leskovac2002_elementary` (Leskovac et al. 2002 Table 4 KINSIM/FITSIM constants), `ADH1_Gould1988_elementary` (minimal 8-step Ordered Bi-Bi fit to Gould 1988 192 thesis-verified pH 7.3 rates)
 
 ## Quick Start
 

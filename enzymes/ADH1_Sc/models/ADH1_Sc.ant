@@ -2,15 +2,15 @@
 // ADH1_Sc.ant -- Consensus and Literature Kinetic Models for Yeast Alcohol
 // Dehydrogenase 1 (Saccharomyces cerevisiae ADH1; EC 1.1.1.1; UniProt P00330)
 //
-//   Reaction (positive flux = acetaldehyde reduction):
-//     Acetaldehyde + NADH + H+  <->  Ethanol + NAD+
+// REACTION (positive flux = acetaldehyde reduction)
+//   Acetaldehyde + NADH + H+  <->  Ethanol + NAD+
 //
-//   Units throughout:
-//     Concentrations : mM
-//     Time           : s
-//     Rates          : mM s^-1 (or s^-1 per mM active sites)
-//     Temperature    : deg C (converted to K internally via + 273.15)
-//     Energies       : kJ mol^-1 (R = 0.0083145 kJ mol^-1 K^-1)
+// UNITS
+//   Concentrations : mM
+//   Time           : s
+//   Rates          : mM s^-1 (or s^-1 per mM active sites)
+//   Temperature    : deg C (converted to K internally via + 273.15)
+//   Energies       : kJ mol^-1 (R = 0.0083145 kJ mol^-1 K^-1)
 //
 // PROVENANCE & ARCHIVAL IDENTIFIERS (self-contained standalone model file)
 //   Manuscript     : Olson (2026), "A consensus kinetic model for yeast ADH1"
@@ -25,9 +25,12 @@
 //   1. Default primary consensus model (ADH1_Sc, marked with '*' below):
 //        import tellurium as te
 //        r = te.loada("ADH1_Sc.ant")          # loads ADH1_Sc (model M4) by default
-//        r.pH = 7.0                           # set pH  
-//        r.T_C = 25.0                         # set temperature
-//        r.ADH1 = (0.01 / 147.0) * 4 * 0.72   # or call ADH1_mg_per_mL_to_mM_sites
+//        r.pH = 7.0                           # set assay pH
+//        r.T_C = 25.0                         # set assay temperature (deg C)
+//        # Convert 0.01 mg/mL protein to mM active sites using the model's named constants:
+//        r.ADH1 = (0.01 / r.MW_tetramer_kDa) * r.sites_per_tetramer * r.default_occupancy
+//        # Read the consensus kinetic parameters at (pH, T_C):
+//        print(r.V1, r.V2, r.Ka, r.Kb, r.Kp, r.Kq, r.Kiq, r.Kia, r.Kib, r.Keq)
 //        res = r.simulate(0, 60, 100)
 //
 //   2. Loading any specific model from this file (e.g., ADH1_Sc_constants_only or a
@@ -43,19 +46,21 @@
 //        model *my_pathway
 //          species AcH, EtOH, NADH, NAD, E_adh;
 //          ADH: ADH1_Sc(AcH, EtOH, NADH, NAD, E_adh);
-//          ADH.pH = 7.0; ADH.T_C = 30.0;
-//          E_adh = ADH1_mg_per_mL_to_mM_sites(0.01, 0.72);
+//          ADH.pH = 7.0;
+//          ADH.T_C = 30.0;
+//          E_adh = ADH1_mg_per_mL_to_mM_sites_default(0.01);  // 0.01 mg/mL, default occupancy
 //        end
 //
 // MODELING CONVENTIONS & VALIDITY DOMAIN
 //   1. Active-site convention: Turnover numbers (V1, V2) are expressed per catalytically
 //      active site (s^-1), aligned to the NAD+/pyrazole titration convention of the
 //      University of Iowa laboratory. To convert total purified ADH1 protein mass
-//      concentration (mg/mL) to active-site concentration (mM), use the helper function
-//      ADH1_mg_per_mL_to_mM_sites(mg_per_mL, occupancy):
-//        mg/mL -> tetramer (147 kDa) -> 4 subunits/tetramer -> x occupancy fraction.
+//      concentration (mg/mL) to active-site concentration (mM), use the Section 4 helper
+//      functions ADH1_mg_per_mL_to_mM_sites_default(mg_per_mL) (using default occupancy)
+//      or ADH1_mg_per_mL_to_mM_sites(mg_per_mL, occupancy):
+//        mg/mL -> tetramer (MW_tetramer_kDa) -> sites_per_tetramer -> x occupancy.
 //      Alternatively, set ADH1 in mM subunits and set site_frac to the occupancy fraction
-//      (typical titrated preparations: 0.50-0.90, median ~0.72).
+//      (typical titrated preparations: 0.50-0.90, default 0.72).
 //   2. Total acetaldehyde basis: Acetaldehyde represents TOTAL aqueous acetaldehyde
 //      (free carbonyl + gem-diol hydrate), matching all primary assay literature. Only
 //      the unhydrated aldehyde is catalytically active [MW64]; slow dehydration kinetics
@@ -71,10 +76,10 @@
 //      temperature scaling (training datasets span 25-30 deg C); Kib includes pH scaling.
 //
 // FILE ORGANIZATION
-//   Section 1 -- Equilibrium Constant (Keq) & Temperature Scaling Functions
-//   Section 2 -- Shared Rate-Law Functions (Cleland Ordered Bi-Bi & Variants)
-//   Section 3 -- pH Scaling Functions (Natural Cubic Spline on V and V/K Ratios)
-//   Section 4 -- Protein-to-Active-Site Conversion Helper Function
+//   Section 1 -- Equilibrium Constant (Keq) & Temperature Scaling (Default Constants + Functions)
+//   Section 2 -- Shared Rate-Law Functions (Modular Denominator Decomposition & Variants)
+//   Section 3 -- pH Scaling & Default Consensus Parameter Functions (V and V/K Splines)
+//   Section 4 -- Protein-to-Active-Site Conversion Constants & Helper Functions
 //   Section 5 -- Primary Consensus Models (*ADH1_Sc [M4], ADH1_Sc_constants_only [M0])
 //   Section 6 -- Published Literature & Repository Models (13 Comparison Models)
 //                  6A. Single-Paper Steady-State Cleland Models
@@ -140,136 +145,193 @@
 
 
 // =====================================================================================
-// SECTION 1: EQUILIBRIUM CONSTANT (Keq) & TEMPERATURE SCALING FUNCTIONS
+// SECTION 1: EQUILIBRIUM CONSTANT (Keq) & TEMPERATURE SCALING
 // =====================================================================================
+// Default thermodynamic constants are defined as zero-argument Antimony functions so
+// they serve as a single source of truth usable inside both functions and models
+// (SBML FunctionDefinitions cannot read free global variables directly).
+
+function ADH1_R_kJ_mol_K()
+  0.0083145               // universal gas constant R (kJ mol^-1 K^-1)
+end
+
+function ADH1_Keq0_default()
+  1.03e-11                // M (10.3 pM), [AcH][NADH][H+]/([EtOH][NAD+]) at 25 deg C, I=0.25 M [eQ, Go93]
+end
+
+function ADH1_dH_Keq_default()
+  47                      // kJ mol^-1, standard reaction enthalpy [Bu74]
+end
+
+function ADH1_Tref_Keq_C()
+  25                      // deg C, reference temperature for Keq0
+end
 
 // Arrhenius / van 't Hoff temperature scaling factor relative to a reference temperature.
 //   E      : activation energy or standard reaction enthalpy (kJ mol^-1)
 //   T_C    : target temperature (deg C)
 //   Tref_C : reference temperature (deg C)
-//   R      = 0.0083145 kJ mol^-1 K^-1
 // Returns: exp((E / R) * (1 / (Tref_C + 273.15) - 1 / (T_C + 273.15)))
 function ADH1_arr(E, T_C, Tref_C)
-  exp(E / 0.0083145 * (1 / (Tref_C + 273.15) - 1 / (T_C + 273.15)))
+  exp(E / ADH1_R_kJ_mol_K() * (1 / (Tref_C + 273.15) - 1 / (T_C + 273.15)))
 end
 
 // Apparent dimensionless equilibrium constant in the ethanol-oxidation direction:
 //   Keq(pH, T_C) = [Acetaldehyde][NADH] / ([Ethanol][NAD+])
 //                = Keq0 * ADH1_arr(dH_Keq, T_C, 25) / 10^(-pH)
-//   Keq0   : pH-independent equilibrium constant [AcH][NADH][H+]/([EtOH][NAD+]) in M
-//            at 25 deg C, I = 0.25 M (consensus: 1.03e-11 M = 10.3 pM [eQ, Go93])
-//   dH_Keq : standard reaction enthalpy in kJ mol^-1 (consensus: 47 kJ mol^-1 [Bu74])
-//   pH     : assay pH (removes [H+] = 10^(-pH) M)
-//   T_C    : assay temperature (deg C)
 function ADH1_Keq(Keq0, dH_Keq, pH, T_C)
-  Keq0 * ADH1_arr(dH_Keq, T_C, 25) / 10^(-pH)
+  Keq0 * ADH1_arr(dH_Keq, T_C, ADH1_Tref_Keq_C()) / 10^(-pH)
+end
+
+// Convenience wrapper using the consensus default thermodynamic constants (Keq0 = 10.3 pM,
+// dH_Keq = 47 kJ mol^-1): pass only (pH, T_C) to obtain the apparent Keq.
+function ADH1_Keq_default(pH, T_C)
+  ADH1_Keq(ADH1_Keq0_default(), ADH1_dH_Keq_default(), pH, T_C)
 end
 
 
 // =====================================================================================
-// SECTION 2: SHARED RATE-LAW FUNCTIONS
+// SECTION 2: SHARED RATE-LAW FUNCTIONS (MODULAR DENOMINATOR DECOMPOSITION)
 // =====================================================================================
 // Cleland notation used throughout:
 //   A = NAD+, B = Ethanol, P = Acetaldehyde, Q = NADH
 //   V1 = kcat (ethanol oxidation, s^-1), V2 = kcat (acetaldehyde reduction, s^-1)
 //   Ka, Kb, Kp, Kq = Michaelis constants for A, B, P, Q (mM)
 //   Kia, Kiq       = dissociation constants for E*NAD+ and E*NADH (mM)
-//   Kip            = substrate/product inhibition constant for AcH in EAB*P (mM)
-//   Kib, Kib2      = partial ethanol inhibition constants in E*NADH*EtOH / EQBP (mM)
-//   Keb            = dead-end free-enzyme ethanol binding constant for E*EtOH (mM)
+//   Kip            = substrate/product inhibition constant for AcH in E*NAD+*EtOH*AcH (mM)
+//   Kib, Kib2      = ethanol inhibition constants (Kib2 makes inhibition partial, mM)
+//   Keb            = dead-end free-enzyme ethanol dissociation constant for E*EtOH (mM)
 //   r = V1 / (V2 * Keq)  [dimensionless Haldane velocity-equilibrium ratio]
 //
-// Modular denominator decomposition (matches Manuscript Section 4.4 & Table 4):
-//   den = d_ox + d_red + d_inh + d_tern
-//   v   = Et * V1 * (P*Q/Keq - A*B) / den    [positive flux = acetaldehyde reduction]
+// HOW THE MODULAR DENOMINATOR (den) WORKS:
+//   Every reversible steady-state rate law in this file has the form:
+//     v = Et * V1 * (P * Q / Keq - A * B) / den     [positive flux = AcH reduction]
+//   where the denominator `den` is the sum of up to four additive modules:
+//     den = d_ox + d_red + d_inh + d_tern
+//   Each module represents the steady-state concentration of a group of enzyme species
+//   relative to the catalytically active oxidation complex (E*NAD+*EtOH):
+//     - d_ox   (computed by ADH1_d_ox)   : free enzyme E (Kia*Kb + Ka*B), binary E*NAD+
+//                                          (Kb*A), and productive E*NAD+*EtOH (A*B).
+//                                          When dead-end E*EtOH binding (Keb) is active,
+//                                          free-enzyme terms are scaled by f_eb = 1 + B/Keb;
+//                                          otherwise f_eb = 1.
+//     - d_red  (computed by ADH1_d_red)  : reduction-side free-enzyme term (Kq*P, also
+//                                          scaled by f_eb), binary E*NADH (Kp*Q), and
+//                                          productive E*NADH*AcH (P*Q), multiplied by r.
+//     - d_inh  (computed by ADH1_d_inh)  : binary product-inhibition complexes E*NAD+*AcH
+//                                          (r*Kq*A*P/Kia) and E*NADH*EtOH (Ka*B*Q/Kiq).
+//     - d_tern (computed by ADH1_d_tern_partial or ADH1_d_tern_complete):
+//                                          ternary dead-end inhibition complexes via Kip
+//                                          (A*B*P/Kip) and Kib (ethanol inhibition of AcH
+//                                          reduction, either partial via Kib2 or complete).
+//
+//   Using distinct rate-law functions for models with vs. without Keb, Kib2, or d_tern
+//   avoids artificial large-constant placeholders and allows exact side-by-side comparison of
+//   the consensus models and all published steady-state models (including BioModels single-
+//   Vmax and single-kcat_red formulations, which are algebraically identical to
+//   d_ox + d_red + d_inh + d_tern_complete when Vmax_red or kcat_ox is defined by Haldane).
 
-// Oxidation-direction denominator terms (free enzyme E + E*NAD+ + E*NAD+*EtOH).
-// Free-enzyme terms (Kia*Kb + Ka*B) are multiplied by f_eb = (1 + B/Keb) when dead-end
-// E*EtOH binding is active.
+// Module d_ox: oxidation-direction species (free E, E*NAD+, E*NAD+*EtOH).
 function ADH1_d_ox(A, B, Ka, Kb, Kia, f_eb)
   (Kia * Kb + Ka * B) * f_eb + Kb * A + A * B
 end
 
-// Reduction-direction denominator terms (free-enzyme P term + E*NADH + E*NADH*AcH).
-// Free-enzyme term (Kq*P) is multiplied by f_eb = (1 + B/Keb).
+// Module d_red: reduction-direction species (free-E AcH term, E*NADH, E*NADH*AcH).
 function ADH1_d_red(P, Q, Kp, Kq, r, f_eb)
   r * (Kq * P * f_eb + Kp * Q + P * Q)
 end
 
-// Binary product-inhibition cross terms (E*NAD+*AcH and E*NADH*EtOH).
+// Module d_inh: binary product-inhibition cross terms (E*NAD+*AcH and E*NADH*EtOH).
 function ADH1_d_inh(A, B, P, Q, Ka, Kq, Kia, Kiq, r)
   r * Kq * A * P / Kia + Ka * B * Q / Kiq
 end
 
-// Dead-end ternary / partial ethanol inhibition terms (A*B*P/Kip and partial B*P*Q/Kib).
-// Set Kip, Kib, or Kib2 to a very large value (e.g., 1e15) to switch off unused terms.
-function ADH1_d_tern(A, B, P, Q, Kip, Kib, Kib2, r)
+// Module d_tern (partial ethanol inhibition): AcH inhibition (Kip) + partial EtOH
+// inhibition of reduction (Kib, Kib2). Used by ADH1_Sc (M4) and ADH1_Sc_constants_only (M0).
+function ADH1_d_tern_partial(A, B, P, Q, Kip, Kib, Kib2, r)
   A * B * P / Kip + r * B * P * Q / (Kib * (1 + B / Kib2))
 end
 
-// Full reversible Ordered Bi-Bi rate law (coenzyme binds first) with optional partial
-// ethanol inhibition (Kib2) and dead-end E*EtOH binding (Keb).
-// Positive rate = acetaldehyde reduction (AcH + NADH -> EtOH + NAD+).
-// Shared by ADH1_Sc, ADH1_Sc_constants_only, and single-paper Cleland models (Sec. 6A).
-function ADH1_rate_ordered_bibi(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq)
+// Module d_tern (complete ethanol inhibition): AcH inhibition (Kip) + standard complete
+// EtOH inhibition (Kib, no Kib2). Used by Gould1990, Ganzhorn1987, and BioModels models.
+function ADH1_d_tern_complete(A, B, P, Q, Kip, Kib, r)
+  A * B * P / Kip + r * B * P * Q / Kib
+end
+
+// Irreversible reduction-only denominator (Hynne2001): (Kq + Q)*(Kp + P) = Kq*Kp + Kq*P + Kp*Q + P*Q.
+// Shown alongside the modular decomposition for comparison: adds Kq*Kp and omits d_ox, d_inh, d_tern.
+function ADH1_d_red_irrev(P, Q, Kp, Kq)
+  (Kq + Q) * (Kp + P)
+end
+
+// Rate Law 1: Reversible Ordered Bi-Bi with partial EtOH inhibition (Kib2) AND dead-end
+// E*EtOH binding (Keb). Used by the final consensus model ADH1_Sc (M4).
+function ADH1_rate_ordered_bibi_partial_deadend(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq)
   Et * V1 * (AcH * NADH / Keq - NAD * EtOH) / ( \
     ADH1_d_ox(NAD, EtOH, Ka, Kb, Kia, 1 + EtOH / Keb) \
     + ADH1_d_red(AcH, NADH, Kp, Kq, V1 / (V2 * Keq), 1 + EtOH / Keb) \
     + ADH1_d_inh(NAD, EtOH, AcH, NADH, Ka, Kq, Kia, Kiq, V1 / (V2 * Keq)) \
-    + ADH1_d_tern(NAD, EtOH, AcH, NADH, Kip, Kib, Kib2, V1 / (V2 * Keq)) \
+    + ADH1_d_tern_partial(NAD, EtOH, AcH, NADH, Kip, Kib, Kib2, V1 / (V2 * Keq)) \
   )
 end
 
-// BioModels single-Vmax Ordered Bi-Bi form (Teusink 2000 lineage: Teusink2000,
-// Pritchard2002, Conant2007, Bruck2008, vanEunen2012).
-// Vmax_ox (mM s^-1) is the sole velocity parameter; Vmax_red is implied via Haldane:
-//   Vmax_red = Vmax_ox * (Kiq * Kp) / (Kia * Kb * Keq).
-function ADH1_rate_single_vmax_bibi(AcH, EtOH, NADH, NAD, Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq)
-  (Vmax_ox / (Kia * Kb)) * (AcH * NADH / Keq - EtOH * NAD) / ( \
-    1 + NAD / Kia + Ka * EtOH / (Kia * Kb) + Kq * AcH / (Kiq * Kp) + NADH / Kiq \
-    + EtOH * NAD / (Kia * Kb) + Kq * AcH * NAD / (Kia * Kiq * Kp) \
-    + Ka * EtOH * NADH / (Kia * Kb * Kiq) + AcH * NADH / (Kiq * Kp) \
-    + EtOH * NAD * AcH / (Kia * Kb * Kip) \
-    + EtOH * AcH * NADH / (Kib * Kiq * Kp) \
+// Rate Law 2: Reversible Ordered Bi-Bi with partial EtOH inhibition (Kib2) and NO dead-end
+// E*EtOH binding (f_eb = 1). Used by Stage 1 consensus model ADH1_Sc_constants_only (M0).
+function ADH1_rate_ordered_bibi_partial(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keq)
+  Et * V1 * (AcH * NADH / Keq - NAD * EtOH) / ( \
+    ADH1_d_ox(NAD, EtOH, Ka, Kb, Kia, 1) \
+    + ADH1_d_red(AcH, NADH, Kp, Kq, V1 / (V2 * Keq), 1) \
+    + ADH1_d_inh(NAD, EtOH, AcH, NADH, Ka, Kq, Kia, Kiq, V1 / (V2 * Keq)) \
+    + ADH1_d_tern_partial(NAD, EtOH, AcH, NADH, Kip, Kib, Kib2, V1 / (V2 * Keq)) \
   )
 end
 
-// BioModels single-kcat_red Ordered Bi-Bi form (Smallbone 2013 / Messiha 2014).
-// kcat_red (s^-1) and enzyme concentration Et (mM) are specified; kcat_ox is implied via
-// Haldane: kcat_ox = kcat_red * (Kia * Kb * Keq) / (Kiq * Kp).
-function ADH1_rate_single_kcat_red_bibi(AcH, EtOH, NADH, NAD, Et, kcat_red, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq)
-  (Et * kcat_red / (Kiq * Kp)) * (AcH * NADH - EtOH * NAD * Keq) / ( \
-    1 + NAD / Kia + Ka * EtOH / (Kia * Kb) + Kq * AcH / (Kiq * Kp) + NADH / Kiq \
-    + EtOH * NAD / (Kia * Kb) + Kq * AcH * NAD / (Kia * Kiq * Kp) \
-    + Ka * EtOH * NADH / (Kia * Kb * Kiq) + AcH * NADH / (Kiq * Kp) \
-    + EtOH * NAD * AcH / (Kia * Kb * Kip) \
-    + EtOH * AcH * NADH / (Kib * Kiq * Kp) \
+// Rate Law 3: Standard Reversible Ordered Bi-Bi with complete EtOH inhibition (Kip, Kib;
+// no Kib2, no Keb). Shared by Gould1990, Ganzhorn1987, and all reversible BioModels models
+// (Teusink2000, Pritchard2002, Conant2007, Bruck2008, vanEunen2012, Smallbone2013).
+// Note: For BioModels models where enzyme concentration is lumped into Vmax_ox (mM s^-1),
+// pass Et = 1, V1 = Vmax_ox, and V2 = Vmax_red (derived from Haldane).
+function ADH1_rate_ordered_bibi_complete(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq)
+  Et * V1 * (AcH * NADH / Keq - NAD * EtOH) / ( \
+    ADH1_d_ox(NAD, EtOH, Ka, Kb, Kia, 1) \
+    + ADH1_d_red(AcH, NADH, Kp, Kq, V1 / (V2 * Keq), 1) \
+    + ADH1_d_inh(NAD, EtOH, AcH, NADH, Ka, Kq, Kia, Kiq, V1 / (V2 * Keq)) \
+    + ADH1_d_tern_complete(NAD, EtOH, AcH, NADH, Kip, Kib, V1 / (V2 * Keq)) \
   )
 end
 
-// Irreversible Michaelis-Menten Bi-Bi rate law (Hynne et al. 2001).
-// Models acetaldehyde reduction only; cannot simulate ethanol oxidation or product inhibition.
+// Rate Law 4: Reversible Ordered Bi-Bi without ternary inhibition terms (no d_tern:
+// Kip, Kib, Kib2, and Keb absent). Used by Pal2009_Scb and Dickenson1975.
+function ADH1_rate_ordered_bibi_no_tern(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Keq)
+  Et * V1 * (AcH * NADH / Keq - NAD * EtOH) / ( \
+    ADH1_d_ox(NAD, EtOH, Ka, Kb, Kia, 1) \
+    + ADH1_d_red(AcH, NADH, Kp, Kq, V1 / (V2 * Keq), 1) \
+    + ADH1_d_inh(NAD, EtOH, AcH, NADH, Ka, Kq, Kia, Kiq, V1 / (V2 * Keq)) \
+  )
+end
+
+// Rate Law 5: Irreversible Michaelis-Menten Bi-Bi (reduction only; no oxidation or product
+// inhibition). Used by Hynne2001.
 function ADH1_rate_irrev_bibi(AcH, NADH, Vmax_red, Kp, Kq)
-  Vmax_red * AcH * NADH / ((Kq + NADH) * (Kp + AcH))
+  Vmax_red * AcH * NADH / ADH1_d_red_irrev(AcH, NADH, Kp, Kq)
 end
 
 
 // =====================================================================================
-// SECTION 3: pH SCALING FUNCTIONS (NATURAL CUBIC SPLINE ON V AND V/K RATIOS)
+// SECTION 3: pH SCALING & DEFAULT CONSENSUS PARAMETER FUNCTIONS
 // =====================================================================================
 // WHY V/K RATIOS ARE SCALED WITH pH RATHER THAN INDIVIDUAL Km VALUES:
 //   1. Mechanistic interpretability: In Cleland's Ordered Bi-Bi mechanism, V1/Ka (= k1,
 //      bimolecular NAD+ binding) and V2/Kq (= k8, bimolecular NADH binding) reflect the
 //      ionization state of the FREE enzyme (E), while V1/Kb and V2/Kp reflect substrate
-//      capture by the binary coenzyme complexes (E*NAD+ and E*NADH). In contrast,
-//      individual Km parameters (Ka, Kb, Kp, Kq) are composite ratios of rate constants
-//      (Km = V / (V/K)) that blend free-enzyme, binary-complex, and turnover pKa effects,
-//      often yielding non-monotonic pH curves.
+//      capture by the binary coenzyme complexes (E*NAD+ and E*NADH). Individual Km values
+//      (Km = V / (V/K)) mix free-enzyme, binary-complex, and turnover pKa effects and
+//      often exhibit non-monotonic pH curves.
 //   2. Thermodynamic & statistical alignment: The Haldane relationship
 //        Keq = (V1/Kb) / (V2/Kp) * (Kiq/Kia)
 //      is linear in log10(V/K), and primary pH-profile studies [DM73, DD75, Pl23] report
 //      V and V/K directly with lower parameter covariance than Km. We therefore fit
-//      smooth 3-knot natural cubic splines in log10 to seven primary quantities:
+//      3-knot natural cubic splines in log10 to seven primary quantities:
 //        V1, V1/Ka (fk1), V1/Kb (fV1b), V2, V2/Kq (fk8), V2/Kp (fV2p), and Kiq,
 //      and recover each Km by division:
 //        Ka = Ka_0 * (fV1 / fk1),  Kb = Kb_0 * (fV1 / fV1b),
@@ -278,54 +340,128 @@ end
 // SPLINE DEFINITION (knots at pH 6.2, 7.4, 8.8; linear extrapolation outside [6.2, 8.8]):
 //   log10(y(pH) / y(pH_ref)) = a1 * (pH - pH_ref) + a2 * (S(pH) - S(pH_ref))
 
+// Default reference conditions and spline knot positions
+function ADH1_pH_ref_default()   7.3  end   // reference pH for consensus constants
+function ADH1_T_ref_default()    30   end   // reference temperature (deg C) for consensus constants
+function ADH1_pH_knot1()         6.2  end   // lower natural cubic spline knot (pH)
+function ADH1_pH_knot2()         7.4  end   // interior natural cubic spline knot (pH)
+function ADH1_pH_knot3()         8.8  end   // upper natural cubic spline knot (pH)
+
 // Truncated positive cubic basis function: x^3 for x > 0, else 0.
 function ADH1_spline_pos_cube(x)
   piecewise(x^3, x > 0, 0)
 end
 
-// Second basis function S(pH) of a 3-knot natural cubic spline (knots 6.2, 7.4, 8.8).
-// Has zero second derivative at and beyond the boundary knots (6.2 and 8.8), ensuring
-// smooth linear behavior in log10 outside the knot span.
+// Second basis function S(pH) of the 3-knot natural cubic spline (knots 6.2, 7.4, 8.8).
+// Zero second derivative at and beyond the boundary knots ensures smooth linear behavior
+// in log10 outside [6.2, 8.8].
 function ADH1_spline_basis(pH)
-  ((ADH1_spline_pos_cube(pH - 6.2) - ADH1_spline_pos_cube(pH - 8.8)) / 2.6 \
-   - (ADH1_spline_pos_cube(pH - 7.4) - ADH1_spline_pos_cube(pH - 8.8)) / 1.4) / 2.6
+  ((ADH1_spline_pos_cube(pH - ADH1_pH_knot1()) - ADH1_spline_pos_cube(pH - ADH1_pH_knot3())) / (ADH1_pH_knot3() - ADH1_pH_knot1()) \
+   - (ADH1_spline_pos_cube(pH - ADH1_pH_knot2()) - ADH1_spline_pos_cube(pH - ADH1_pH_knot3())) / (ADH1_pH_knot3() - ADH1_pH_knot2())) \
+  / (ADH1_pH_knot3() - ADH1_pH_knot1())
 end
 
-// Multiplicative pH scaling factor: ratio of the fitted log10 profile at pH to pH_ref.
-//   pH     : target assay pH (valid domain 6.0-9.2)
-//   pH_ref : reference pH (7.3 for consensus models)
-//   a1     : linear slope coefficient in log10 per pH unit
-//   a2     : cubic spline curvature coefficient
+// General multiplicative pH scaling factor: ratio of the log10 spline at pH to pH_ref.
 function ADH1_pH_factor(pH, pH_ref, a1, a2)
   10^(a1 * (pH - pH_ref) + a2 * (ADH1_spline_basis(pH) - ADH1_spline_basis(pH_ref)))
 end
 
+// Consensus pH scaling factors with fitted default spline coefficients baked in
+// (input only pH; valid domain pH 6.0-9.2; returns 1.0 at pH = 7.3):
+function ADH1_fV1(pH)   ADH1_pH_factor(pH, ADH1_pH_ref_default(),  0.2465, -0.1310)  end  // V1
+function ADH1_fk1(pH)   ADH1_pH_factor(pH, ADH1_pH_ref_default(),  0.3605, -0.4018)  end  // V1/Ka
+function ADH1_fV1b(pH)  ADH1_pH_factor(pH, ADH1_pH_ref_default(),  0.5139, -0.2131)  end  // V1/Kb
+function ADH1_fV2(pH)   ADH1_pH_factor(pH, ADH1_pH_ref_default(), -0.0848, -0.0989)  end  // V2
+function ADH1_fk8(pH)   ADH1_pH_factor(pH, ADH1_pH_ref_default(), -0.0782, -0.4974)  end  // V2/Kq
+function ADH1_fV2p(pH)  ADH1_pH_factor(pH, ADH1_pH_ref_default(), -0.1095, -0.2070)  end  // V2/Kp
+function ADH1_fKiq(pH)  ADH1_pH_factor(pH, ADH1_pH_ref_default(),  0.2524,  0.3562)  end  // Kiq
+
+// Default consensus core constants at pH_ref = 7.3, T_ref = 30 deg C (single source of truth)
+function ADH1_V1_0_default()   384     end  // s^-1, ethanol oxidation      (95% range: 290 - 500)
+function ADH1_V2_0_default()   2460    end  // s^-1, acetaldehyde reduction (95% range: 1600 - 3700)
+function ADH1_Ka_0_default()   0.153   end  // mM, Km NAD+                  (95% range: 0.076 - 0.31)
+function ADH1_Kb_0_default()   26.1    end  // mM, Km ethanol               (95% range: 14 - 50)
+function ADH1_Kp_0_default()   1.2     end  // mM, Km acetaldehyde          (95% range: 0.72 - 2.0)
+function ADH1_Kq_0_default()   0.111   end  // mM, Km NADH                  (95% range: 0.072 - 0.17)
+function ADH1_Kiq_0_default()  0.0246  end  // mM, NADH dissociation        (95% range: 0.014 - 0.044)
+
+// Default consensus activation energies (kJ mol^-1, +/- 17 kJ mol^-1 95% CI)
+function ADH1_E_V1_default()   67.0    end
+function ADH1_E_V2_default()   48.0    end
+function ADH1_E_Ka_default()   69.2    end
+function ADH1_E_Kb_default()   27.3    end
+function ADH1_E_Kp_default()   71.3    end
+function ADH1_E_Kq_default()   41.8    end
+function ADH1_E_Kiq_default()  51.8    end
+
+// Default final-model (M4) inhibition constants
+function ADH1_Kib_0_M4_default()  49.6    end  // mM, ethanol inhibition at pH 7.3
+function ADH1_kb1_M4_default()   -0.143   end  // log10(Kib) slope per pH unit
+function ADH1_Kib2_M4_default()   181     end  // mM, partial ethanol inhibition
+function ADH1_Kip_M4_default()    5.37    end  // mM, acetaldehyde inhibition
+function ADH1_Keb_M4_default()    874     end  // mM, dead-end E*ethanol binding
+
+// Direct (pH, T_C) parameter evaluators for the final consensus model (M4):
+// Pass any (pH, T_C) in [6.0-9.2, 15-43 deg C] to compute the full kinetic parameter set.
+function ADH1_V1(pH, T_C)   ADH1_V1_0_default()  * ADH1_fV1(pH)                  * ADH1_arr(ADH1_E_V1_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_V2(pH, T_C)   ADH1_V2_0_default()  * ADH1_fV2(pH)                  * ADH1_arr(ADH1_E_V2_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_Ka(pH, T_C)   ADH1_Ka_0_default()  * ADH1_fV1(pH) / ADH1_fk1(pH)   * ADH1_arr(ADH1_E_Ka_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_Kb(pH, T_C)   ADH1_Kb_0_default()  * ADH1_fV1(pH) / ADH1_fV1b(pH)  * ADH1_arr(ADH1_E_Kb_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_Kp(pH, T_C)   ADH1_Kp_0_default()  * ADH1_fV2(pH) / ADH1_fV2p(pH)  * ADH1_arr(ADH1_E_Kp_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_Kq(pH, T_C)   ADH1_Kq_0_default()  * ADH1_fV2(pH) / ADH1_fk8(pH)   * ADH1_arr(ADH1_E_Kq_default(),  T_C, ADH1_T_ref_default())  end
+function ADH1_Kiq(pH, T_C)  ADH1_Kiq_0_default() * ADH1_fKiq(pH)                 * ADH1_arr(ADH1_E_Kiq_default(), T_C, ADH1_T_ref_default())  end
+function ADH1_Kia(pH, T_C)  ADH1_V1(pH, T_C) * ADH1_Kp(pH, T_C) * ADH1_Kiq(pH, T_C) / (ADH1_V2(pH, T_C) * ADH1_Kb(pH, T_C) * ADH1_Keq_default(pH, T_C))  end
+function ADH1_Kib(pH)       ADH1_Kib_0_M4_default() * 10^(ADH1_kb1_M4_default() * (pH - ADH1_pH_ref_default()))  end
+
 
 // =====================================================================================
-// SECTION 4: PROTEIN-TO-ACTIVE-SITE CONVERSION HELPER FUNCTION
+// SECTION 4: PROTEIN-TO-ACTIVE-SITE CONVERSION CONSTANTS & HELPER FUNCTIONS
 // =====================================================================================
-// Converts total purified yeast ADH1 protein concentration (mg/mL) to catalytically
-// active-site concentration (mM), using:
-//   protein (mg/mL) -> tetramer mM (MW = 147.0 kDa; UniProt P00330 + 8 Zn2+)
-//                   -> 4 active sites per tetramer
-//                   -> multiplied by active-site occupancy fraction (0 to 1).
-//
+// Named conversion constants (no hardcoded magic numbers):
+//   protein (mg/mL) -> tetramer mM (MW_tetramer_kDa) -> 4 sites/tetramer -> x occupancy.
 // Dimensional check: (mg/mL) = (g/L); (g/L) / (147,000 g/mol) * 1000 mmol/mol = mg_per_mL / 147.0 mM tetramer.
-//
 // Typical occupancy values:
 //   1.00 = theoretical 4/4 active sites per tetramer
-//   0.72 = typical NAD+/pyrazole-titrated recombinant or purified preparation (range 0.50-0.90)
+//   0.72 = default typical NAD+/pyrazole-titrated preparation (literature range 0.50-0.90)
 //   0.50 = historical 2-sites-per-tetramer convention (e.g., [DD75])
-//
-// Usage example: ADH1 = ADH1_mg_per_mL_to_mM_sites(0.01, 0.72)  // -> 1.96e-4 mM active sites
+
+function ADH1_MW_tetramer_kDa()     147.0  end  // kDa, yeast ADH1 tetramer (UniProt P00330 + 8 Zn2+)
+function ADH1_sites_per_tetramer()  4      end  // subunits (maximum active sites) per tetramer
+function ADH1_default_occupancy()   0.72   end  // default active-site occupancy fraction
+
+// Convert purified protein concentration (mg/mL) to mM active sites with custom occupancy.
 function ADH1_mg_per_mL_to_mM_sites(mg_per_mL, occupancy)
-  (mg_per_mL / 147.0) * 4 * occupancy
+  (mg_per_mL / ADH1_MW_tetramer_kDa()) * ADH1_sites_per_tetramer() * occupancy
+end
+
+// Convenience version using the default active-site occupancy (0.72).
+function ADH1_mg_per_mL_to_mM_sites_default(mg_per_mL)
+  ADH1_mg_per_mL_to_mM_sites(mg_per_mL, ADH1_default_occupancy())
 end
 
 
 // =====================================================================================
-// SECTION 5: PRIMARY CONSENSUS MODELS (RECOMMENDED)
+// SECTION 5: PRIMARY CONSENSUS MODELS (M4 vs. M0)
 // =====================================================================================
+// The consensus model was constructed in two stages:
+//   - M0 (ADH1_Sc_constants_only): Stage 1 constants-only core. Core constants (V1, V2,
+//     Ka, Kb, Kp, Kq, Kiq), pH spline profiles, and Arrhenius activation energies are
+//     fitted hierarchically to published kinetic constant tables only, with Haldane-
+//     enforced equilibrium (Keq) and pre-refit literature inhibition constants (Kib = 70 mM,
+//     Kib2 = 200 mM from [DD78]; Kip = 1.5 mM from [GP90]; no dead-end E*EtOH binding Keb).
+//   - M4 (ADH1_Sc, DEFAULT RECOMMENDED MODEL): Stage 2 final consensus model. Keeps the
+//     EXACT SAME Stage 1 core constants, pH splines, activation energies, and Haldane-
+//     enforced Keq as M0, and refits the five inhibition parameters (Kib_0, pH slope kb1,
+//     Kib2, Kip, and dead-end E*EtOH dissociation constant Keb) globally against digitized
+//     literature rate curves [WC63, DM73, DD78, Ab08]. M4 captures high-ethanol substrate
+//     inhibition (>500 mM EtOH) and pH-dependent ethanol inhibition without altering core
+//     kinetics or equilibrium thermodynamics, reducing RMS error on digitized literature
+//     curves and held-out Gould [Go88] raw rates relative to M0.
+//
+// Parameter switches:
+//   scale_pH = TRUE (1) enables pH scaling from pH_ref to pH; set FALSE (0) to hold at pH_ref.
+//   scale_T  = TRUE (1) enables temperature scaling from T_ref to T_C; set FALSE (0) to hold at T_ref.
+//   (TRUE = 1 and FALSE = 0 are pre-defined Antimony constants.)
 
 // -------------------------------------------------------------------------------------
 // 5.1  ADH1_Sc  [DEFAULT MODEL -- Final Consensus Model M4; THIS IS THE MODEL TO USE]
@@ -337,21 +473,12 @@ end
 //   NAD          : oxidized nicotinamide adenine dinucleotide (NAD+)
 //   ADH1         : enzyme concentration in mM active sites (or mM subunits with site_frac)
 //
-// Condition parameters:
-//   pH = 7.3, T_C = 30 (valid domain: pH 6.0-9.2, 15-43 deg C)
-//   use_pH = 1, use_T = 1 (set to 0 to hold constants at reference pH_ref=7.3, T_ref=30)
-//   site_frac = 1 (active sites per unit of ADH1; set to occupancy if ADH1 is in mM subunits)
-//
 // Provenance of constants:
-//   - Core constants (V1_0..Kiq_0), pH spline coefficients, and activation energies:
-//     Hierarchical multi-study fit of 8 Tier A/B studies [HV54, WC63, DM73, Di74, DD75,
-//     Ga87, GP90, Pa09, Pl23, Pl24] (analysis/02_hierarchical_fit/analyse.py).
-//     IDENTICAL to ADH1_Sc_constants_only (M0) below.
-//   - Equilibrium constants (Keq0, dH_Keq): corrected eQuilibrator 0.6.0 [eQ, Go93] and
-//     calorimetric/van 't Hoff enthalpy [Bu74]. IDENTICAL to ADH1_Sc_constants_only (M0).
-//   - Inhibition parameters (CHANGED from ADH1_Sc_constants_only [M0] via global refit
-//     to digitized published rate curves [WC63, DM73, DD78, Ab08], evaluated on held-out
-//     Gould [Go88] raw rates; analysis/06_global_refit/fit_inhibition.py, key "consensus|M4"):
+//   - Core constants, pH splines, activation energies, and Keq: hierarchical multi-study
+//     fit [HV54, WC63, DM73, Di74, DD75, Ga87, GP90, Pa09, Pl23, Pl24, eQ, Go93, Bu74]
+//     (analysis/02_hierarchical_fit/analyse.py). IDENTICAL to ADH1_Sc_constants_only (M0).
+//   - Inhibition constants (CHANGED from M0 via global refit to digitized rate curves
+//     [WC63, DM73, DD78, Ab08]; analysis/06_global_refit/fit_inhibition.py, key "consensus|M4"):
 //
 //       Parameter   ADH1_Sc_constants_only (M0)   ADH1_Sc (M4, this model)
 //       ---------   ---------------------------   ------------------------
@@ -359,151 +486,172 @@ end
 //       kb1         0                             -0.143    (log10 Kib slope per pH unit)
 //       Kib2        200 mM                        181 mM    (partial EtOH inhibition)
 //       Kip         1.5 mM                        5.37 mM   (AcH inhibition)
-//       Keb         off (1e15 mM)                 874 mM    (NEW: dead-end E*EtOH binding)
+//       Keb         not in rate law               874 mM    (dead-end E*EtOH binding)
 //
-//     None of the inhibition parameters appears in the numerator, so Haldane consistency
-//     and equilibrium (Keq) are identical between ADH1_Sc (M4) and ADH1_Sc_constants_only (M0).
+//   To retrieve the full M4 kinetic parameter set at any (pH, T_C), load ADH1_Sc, set
+//   pH and T_C, and read V1, V2, Ka, Kb, Kp, Kq, Kiq, Kia, Kib, Kib2, Kip, Keb, Keq.
 model *ADH1_Sc(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
-  site_frac = 1;        // active sites per unit of ADH1 (1 if ADH1 is already in mM active sites)
 
-  // ---------- conditions ----------
-  pH = 7.3;  T_C = 30;
-  use_pH = 1;           // 1 = scale constants from pH_ref to pH (valid pH 6.0-9.2)
-  use_T  = 1;           // 1 = scale constants from T_ref to T_C (valid 15-43 deg C)
+  // ---------- protein-to-active-site constants (from Section 4) ----------
+  MW_tetramer_kDa    = ADH1_MW_tetramer_kDa();     // 147.0 kDa
+  sites_per_tetramer = ADH1_sites_per_tetramer();  // 4 active sites per tetramer
+  default_occupancy  = ADH1_default_occupancy();   // 0.72 typical titrated occupancy
+  site_frac          = 1;                          // active sites per unit of ADH1 (1 if ADH1 is in mM sites)
+
+  // ---------- conditions & scaling flags ----------
+  pH = 7.3;
+  T_C = 30;
+  scale_pH = TRUE;      // TRUE (1) = scale constants from pH_ref to pH (valid pH 6.0-9.2)
+  scale_T  = TRUE;      // TRUE (1) = scale constants from T_ref to T_C (valid 15-43 deg C)
 
   // ---------- 1. consensus core constants at pH 7.3, 30 deg C (identical to M0) ----------
-  pH_ref = 7.3;  T_ref = 30;
-  V1_0  = 384;          // s^-1, ethanol oxidation          (95% range: 290 - 500)
-  V2_0  = 2460;         // s^-1, acetaldehyde reduction     (95% range: 1600 - 3700)
-  Ka_0  = 0.153;        // mM, Km NAD+                      (95% range: 0.076 - 0.31)
-  Kb_0  = 26.1;         // mM, Km ethanol                   (95% range: 14 - 50)
-  Kp_0  = 1.2;          // mM, Km acetaldehyde              (95% range: 0.72 - 2.0)
-  Kq_0  = 0.111;        // mM, Km NADH                      (95% range: 0.072 - 0.17)
-  Kiq_0 = 0.0246;       // mM, NADH dissociation            (95% range: 0.014 - 0.044)
+  pH_ref = ADH1_pH_ref_default();
+  T_ref  = ADH1_T_ref_default();
+  V1_0   = ADH1_V1_0_default();    // 384 s^-1, ethanol oxidation
+  V2_0   = ADH1_V2_0_default();    // 2460 s^-1, acetaldehyde reduction
+  Ka_0   = ADH1_Ka_0_default();    // 0.153 mM, Km NAD+
+  Kb_0   = ADH1_Kb_0_default();    // 26.1 mM, Km ethanol
+  Kp_0   = ADH1_Kp_0_default();    // 1.2 mM, Km acetaldehyde
+  Kq_0   = ADH1_Kq_0_default();    // 0.111 mM, Km NADH
+  Kiq_0  = ADH1_Kiq_0_default();   // 0.0246 mM, NADH dissociation
 
   // ---------- 2. inhibition constants (refitted in M4; differ from M0) ----------
-  Kib_0 = 49.6;         // mM, ethanol inhibition at pH 7.3 (M0: 70 mM)
-  kb1   = -0.143;       // log10(Kib) per pH unit           (M0: 0; gives 76 mM at pH 6, 28 mM at pH 9)
-  Kib2  = 181;          // mM, partial ethanol inhibition   (M0: 200 mM)
-  Kip   = 5.37;         // mM, acetaldehyde inhibition      (M0: 1.5 mM)
-  Keb   = 874;          // mM, dead-end E*ethanol binding   (M0: off; SE 0.08 log10)
+  Kib_0  = ADH1_Kib_0_M4_default();   // 49.6 mM, ethanol inhibition at pH 7.3 (M0: 70 mM)
+  kb1    = ADH1_kb1_M4_default();     // -0.143 log10(Kib) per pH unit (M0: 0)
+  Kib2   = ADH1_Kib2_M4_default();    // 181 mM, partial ethanol inhibition (M0: 200 mM)
+  Kip    = ADH1_Kip_M4_default();     // 5.37 mM, acetaldehyde inhibition (M0: 1.5 mM)
+  Keb    = ADH1_Keb_M4_default();     // 874 mM, dead-end E*ethanol binding (absent in M0; SE 0.08 log10)
 
   // ---------- 3. equilibrium (identical to M0) ----------
-  Keq0   = 1.03e-11;    // M (10.3 pM), [AcH][NADH][H+]/([EtOH][NAD+]) at 25 deg C, I=0.25 M (range 7-13 pM)
-  dH_Keq = 47;          // kJ mol^-1 (range 44-50)
-  Tx  := T_ref + use_T * (T_C - T_ref);
+  Keq0   = ADH1_Keq0_default();       // 1.03e-11 M at 25 deg C, I = 0.25 M (range 7-13 pM)
+  dH_Keq = ADH1_dH_Keq_default();     // 47 kJ mol^-1 (range 44-50)
+  Tx  := T_ref + scale_T * (T_C - T_ref);
   Keq := ADH1_Keq(Keq0, dH_Keq, pH, Tx);
 
-  // ---------- 4. pH scaling factors (identical to M0; see Section 3 for V/K rationale) ----------
-  pHx  := pH_ref + use_pH * (pH - pH_ref);
-  fV1  := ADH1_pH_factor(pHx, pH_ref,  0.2465, -0.1310);  // V1
-  fk1  := ADH1_pH_factor(pHx, pH_ref,  0.3605, -0.4018);  // V1/Ka
-  fV1b := ADH1_pH_factor(pHx, pH_ref,  0.5139, -0.2131);  // V1/Kb
-  fV2  := ADH1_pH_factor(pHx, pH_ref, -0.0848, -0.0989);  // V2
-  fk8  := ADH1_pH_factor(pHx, pH_ref, -0.0782, -0.4974);  // V2/Kq
-  fV2p := ADH1_pH_factor(pHx, pH_ref, -0.1095, -0.2070);  // V2/Kp
-  fKiq := ADH1_pH_factor(pHx, pH_ref,  0.2524,  0.3562);  // Kiq
+  // ---------- 4. pH scaling factors (Section 3 consensus splines; identical to M0) ----------
+  pHx  := pH_ref + scale_pH * (pH - pH_ref);
+  fV1  := ADH1_fV1(pHx);              // V1
+  fk1  := ADH1_fk1(pHx);              // V1/Ka
+  fV1b := ADH1_fV1b(pHx);             // V1/Kb
+  fV2  := ADH1_fV2(pHx);              // V2
+  fk8  := ADH1_fk8(pHx);              // V2/Kq
+  fV2p := ADH1_fV2p(pHx);             // V2/Kp
+  fKiq := ADH1_fKiq(pHx);             // Kiq
 
-  // ---------- 5. temperature activation energies (kJ mol^-1, +/- 17 95%; identical to M0) ----------
-  E_V1 = 67.0; E_V2 = 48.0; E_Ka = 69.2; E_Kb = 27.3; E_Kp = 71.3; E_Kq = 41.8; E_Kiq = 51.8;
+  // ---------- 5. temperature activation energies (kJ mol^-1; identical to M0) ----------
+  E_V1  = ADH1_E_V1_default();
+  E_V2  = ADH1_E_V2_default();
+  E_Ka  = ADH1_E_Ka_default();
+  E_Kb  = ADH1_E_Kb_default();
+  E_Kp  = ADH1_E_Kp_default();
+  E_Kq  = ADH1_E_Kq_default();
+  E_Kiq = ADH1_E_Kiq_default();
 
-  V1  := V1_0  * fV1         * ADH1_arr(E_V1  * use_T, T_C, T_ref);
-  V2  := V2_0  * fV2         * ADH1_arr(E_V2  * use_T, T_C, T_ref);
-  Ka  := Ka_0  * fV1 / fk1   * ADH1_arr(E_Ka  * use_T, T_C, T_ref);
-  Kb  := Kb_0  * fV1 / fV1b  * ADH1_arr(E_Kb  * use_T, T_C, T_ref);
-  Kp  := Kp_0  * fV2 / fV2p  * ADH1_arr(E_Kp  * use_T, T_C, T_ref);
-  Kq  := Kq_0  * fV2 / fk8   * ADH1_arr(E_Kq  * use_T, T_C, T_ref);
-  Kiq := Kiq_0 * fKiq        * ADH1_arr(E_Kiq * use_T, T_C, T_ref);
+  V1  := V1_0  * fV1         * ADH1_arr(E_V1  * scale_T, T_C, T_ref);
+  V2  := V2_0  * fV2         * ADH1_arr(E_V2  * scale_T, T_C, T_ref);
+  Ka  := Ka_0  * fV1 / fk1   * ADH1_arr(E_Ka  * scale_T, T_C, T_ref);
+  Kb  := Kb_0  * fV1 / fV1b  * ADH1_arr(E_Kb  * scale_T, T_C, T_ref);
+  Kp  := Kp_0  * fV2 / fV2p  * ADH1_arr(E_Kp  * scale_T, T_C, T_ref);
+  Kq  := Kq_0  * fV2 / fk8   * ADH1_arr(E_Kq  * scale_T, T_C, T_ref);
+  Kiq := Kiq_0 * fKiq        * ADH1_arr(E_Kiq * scale_T, T_C, T_ref);
   Kia := V1 * Kp * Kiq / (V2 * Kb * Keq);                  // Haldane-enforced NAD+ dissociation
   Kib := Kib_0 * 10^(kb1 * (pHx - pH_ref));
 
   // ---------- 6. reaction rate (positive flux = acetaldehyde reduction) ----------
   ADH_rxn: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1 * site_frac, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_partial_deadend(Acetaldehyde, Ethanol, NADH, NAD, ADH1 * site_frac, \
+                                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
 
   // Default initial concentrations (mM) for standalone testing
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
-
 
 // -------------------------------------------------------------------------------------
 // 5.2  ADH1_Sc_constants_only  [Stage 1 Constants-Only Consensus Core -- Model M0]
 // -------------------------------------------------------------------------------------
 // Inputs and conditions: identical to ADH1_Sc above.
 // Provenance of constants:
-//   - Core constants (V1_0..Kiq_0), pH splines, activation energies, and equilibrium
-//     constants (Keq0, dH_Keq): IDENTICAL to ADH1_Sc (hierarchical fit of published
-//     kinetic constants only; analysis/02_hierarchical_fit/analyse.py).
-//   - Inhibition constants (pre-refit literature values):
+//   - Core constants, pH splines, activation energies, and equilibrium constants:
+//     IDENTICAL to ADH1_Sc (hierarchical fit of published kinetic constants only).
+//   - Inhibition constants (pre-refit literature values; uses Rate Law 2 without Keb):
 //       Kib_0 = 70 mM, Kib2 = 200 mM [DD78] (pH 7.05, 25 deg C; no pH slope, kb1 = 0)
 //       Kip   = 1.5 mM               [GP90] (Table I, pH 7.3, 30 deg C)
-//       Keb   = 1e15 mM (OFF)        No historical constants table reports a dead-end
-//                                    E*EtOH dissociation constant Keb; Keb only becomes
-//                                    identifiable when fitting full high-ethanol rate
-//                                    curves (>500 mM EtOH) in Stage 2 (model M4, ADH1_Sc).
+//       (No Keb term: historical constants tables do not report dead-end E*EtOH binding;
+//        Keb is introduced and fitted from high-ethanol rate curves in Stage 2, model M4.)
 model ADH1_Sc_constants_only(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
-  site_frac = 1;        // active sites per unit of ADH1
 
-  // ---------- conditions ----------
-  pH = 7.3;  T_C = 30;
-  use_pH = 1;           // 1 = scale constants from pH_ref to pH (valid pH 6.0-9.2)
-  use_T  = 1;           // 1 = scale constants from T_ref to T_C (valid 15-43 deg C)
+  // ---------- protein-to-active-site constants (from Section 4) ----------
+  MW_tetramer_kDa    = ADH1_MW_tetramer_kDa();
+  sites_per_tetramer = ADH1_sites_per_tetramer();
+  default_occupancy  = ADH1_default_occupancy();
+  site_frac          = 1;
+
+  // ---------- conditions & scaling flags ----------
+  pH = 7.3;
+  T_C = 30;
+  scale_pH = TRUE;      // TRUE (1) = scale constants from pH_ref to pH (valid pH 6.0-9.2)
+  scale_T  = TRUE;      // TRUE (1) = scale constants from T_ref to T_C (valid 15-43 deg C)
 
   // ---------- 1. consensus core constants at pH 7.3, 30 deg C (identical to ADH1_Sc) ----------
-  pH_ref = 7.3;  T_ref = 30;
-  V1_0  = 384;          // s^-1, ethanol oxidation
-  V2_0  = 2460;         // s^-1, acetaldehyde reduction
-  Ka_0  = 0.153;        // mM, Km NAD+
-  Kb_0  = 26.1;         // mM, Km ethanol
-  Kp_0  = 1.2;          // mM, Km acetaldehyde
-  Kq_0  = 0.111;        // mM, Km NADH
-  Kiq_0 = 0.0246;       // mM, NADH dissociation
+  pH_ref = ADH1_pH_ref_default();
+  T_ref  = ADH1_T_ref_default();
+  V1_0   = ADH1_V1_0_default();
+  V2_0   = ADH1_V2_0_default();
+  Ka_0   = ADH1_Ka_0_default();
+  Kb_0   = ADH1_Kb_0_default();
+  Kp_0   = ADH1_Kp_0_default();
+  Kq_0   = ADH1_Kq_0_default();
+  Kiq_0  = ADH1_Kiq_0_default();
 
   // ---------- 2. pre-refit inhibition constants (Stage 1 literature values, M0) ----------
   Kib_0 = 70;           // mM, ethanol inhibition [DD78] (no pH dependence in M0)
-  kb1   = 0;            // log10(Kib) per pH unit (off in M0)
+  kb1   = 0;            // log10(Kib) per pH unit (0 in M0)
   Kib2  = 200;          // mM, partial ethanol inhibition [DD78]
   Kip   = 1.5;          // mM, acetaldehyde inhibition [GP90]
-  Keb   = 1e15;         // mM, dead-end E*EtOH binding OFF in M0 (fitted as 874 mM in M4)
 
   // ---------- 3. equilibrium (identical to ADH1_Sc) ----------
-  Keq0   = 1.03e-11;    // M (10.3 pM) at 25 deg C, I = 0.25 M [eQ, Go93]
-  dH_Keq = 47;          // kJ mol^-1 [Bu74]
-  Tx  := T_ref + use_T * (T_C - T_ref);
+  Keq0   = ADH1_Keq0_default();
+  dH_Keq = ADH1_dH_Keq_default();
+  Tx  := T_ref + scale_T * (T_C - T_ref);
   Keq := ADH1_Keq(Keq0, dH_Keq, pH, Tx);
 
-  // ---------- 4. pH scaling factors (identical to ADH1_Sc) ----------
-  pHx  := pH_ref + use_pH * (pH - pH_ref);
-  fV1  := ADH1_pH_factor(pHx, pH_ref,  0.2465, -0.1310);  // V1
-  fk1  := ADH1_pH_factor(pHx, pH_ref,  0.3605, -0.4018);  // V1/Ka
-  fV1b := ADH1_pH_factor(pHx, pH_ref,  0.5139, -0.2131);  // V1/Kb
-  fV2  := ADH1_pH_factor(pHx, pH_ref, -0.0848, -0.0989);  // V2
-  fk8  := ADH1_pH_factor(pHx, pH_ref, -0.0782, -0.4974);  // V2/Kq
-  fV2p := ADH1_pH_factor(pHx, pH_ref, -0.1095, -0.2070);  // V2/Kp
-  fKiq := ADH1_pH_factor(pHx, pH_ref,  0.2524,  0.3562);  // Kiq
+  // ---------- 4. pH scaling factors (Section 3 consensus splines; identical to ADH1_Sc) ----------
+  pHx  := pH_ref + scale_pH * (pH - pH_ref);
+  fV1  := ADH1_fV1(pHx);
+  fk1  := ADH1_fk1(pHx);
+  fV1b := ADH1_fV1b(pHx);
+  fV2  := ADH1_fV2(pHx);
+  fk8  := ADH1_fk8(pHx);
+  fV2p := ADH1_fV2p(pHx);
+  fKiq := ADH1_fKiq(pHx);
 
   // ---------- 5. temperature activation energies (kJ mol^-1; identical to ADH1_Sc) ----------
-  E_V1 = 67.0; E_V2 = 48.0; E_Ka = 69.2; E_Kb = 27.3; E_Kp = 71.3; E_Kq = 41.8; E_Kiq = 51.8;
+  E_V1  = ADH1_E_V1_default();
+  E_V2  = ADH1_E_V2_default();
+  E_Ka  = ADH1_E_Ka_default();
+  E_Kb  = ADH1_E_Kb_default();
+  E_Kp  = ADH1_E_Kp_default();
+  E_Kq  = ADH1_E_Kq_default();
+  E_Kiq = ADH1_E_Kiq_default();
 
-  V1  := V1_0  * fV1         * ADH1_arr(E_V1  * use_T, T_C, T_ref);
-  V2  := V2_0  * fV2         * ADH1_arr(E_V2  * use_T, T_C, T_ref);
-  Ka  := Ka_0  * fV1 / fk1   * ADH1_arr(E_Ka  * use_T, T_C, T_ref);
-  Kb  := Kb_0  * fV1 / fV1b  * ADH1_arr(E_Kb  * use_T, T_C, T_ref);
-  Kp  := Kp_0  * fV2 / fV2p  * ADH1_arr(E_Kp  * use_T, T_C, T_ref);
-  Kq  := Kq_0  * fV2 / fk8   * ADH1_arr(E_Kq  * use_T, T_C, T_ref);
-  Kiq := Kiq_0 * fKiq        * ADH1_arr(E_Kiq * use_T, T_C, T_ref);
+  V1  := V1_0  * fV1         * ADH1_arr(E_V1  * scale_T, T_C, T_ref);
+  V2  := V2_0  * fV2         * ADH1_arr(E_V2  * scale_T, T_C, T_ref);
+  Ka  := Ka_0  * fV1 / fk1   * ADH1_arr(E_Ka  * scale_T, T_C, T_ref);
+  Kb  := Kb_0  * fV1 / fV1b  * ADH1_arr(E_Kb  * scale_T, T_C, T_ref);
+  Kp  := Kp_0  * fV2 / fV2p  * ADH1_arr(E_Kp  * scale_T, T_C, T_ref);
+  Kq  := Kq_0  * fV2 / fk8   * ADH1_arr(E_Kq  * scale_T, T_C, T_ref);
+  Kiq := Kiq_0 * fKiq        * ADH1_arr(E_Kiq * scale_T, T_C, T_ref);
   Kia := V1 * Kp * Kiq / (V2 * Kb * Keq);                  // Haldane-enforced NAD+ dissociation
   Kib := Kib_0 * 10^(kb1 * (pHx - pH_ref));
 
-  // ---------- 6. reaction rate (positive flux = acetaldehyde reduction) ----------
+  // ---------- 6. reaction rate (Rate Law 2: partial EtOH inhibition, no Keb) ----------
   ADH_rxn: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1 * site_frac, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_partial(Acetaldehyde, Ethanol, NADH, NAD, ADH1 * site_frac, \
+                                   V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keq);
 
-  // Default initial concentrations (mM) for standalone smoke testing
+  // Default initial concentrations (mM) for standalone testing
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
@@ -512,148 +660,153 @@ end
 // SECTION 6: PUBLISHED LITERATURE & REPOSITORY MODELS (FOR BENCHMARKING & COMPARISON)
 // =====================================================================================
 // All models below reproduce published parameter sets and rate-law formulations from
-// the literature and BioModels (Manuscript Tables 3, 6, 7, S4; Figures 3 & 9). They are
-// preserved here for direct side-by-side comparison against ADH1_Sc. Unlike ADH1_Sc,
-// these single-condition models do NOT include pH or temperature scaling, partial
-// ethanol inhibition, or dead-end E*EtOH binding.
+// the literature and BioModels, refactored onto the Section 2 modular denominator
+// decomposition (d_ox + d_red + d_inh + d_tern) so structural and parameter differences
+// can be compared directly side-by-side against ADH1_Sc. Unlike ADH1_Sc, these single-
+// condition models do NOT include pH/temperature scaling, partial ethanol inhibition
+// (Kib2), or dead-end E*EtOH binding (Keb).
 
 
-// -------------------------------------------------------------------------------------
+// =====================================================================================
 // SECTION 6A: SINGLE-PAPER STEADY-STATE CLELAND MODELS
-// -------------------------------------------------------------------------------------
+// =====================================================================================
 
+// -------------------------------------------------------------------------------------
 // Gould & Plapp (1990) [GP90] Table I -- recombinant wild-type S. cerevisiae ADH1.
 // Conditions: pH 7.3, 30 deg C, 83 mM K-phosphate + 40 mM KCl.
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD, ADH1 (all mM; ADH1 = titrated active sites).
+// Rate law: Rate Law 3 (d_ox + d_red + d_inh + d_tern_complete; no Kib2, no Keb).
 // Constants: reported directly in [GP90] Table I; apparent Keq derived from Haldane.
+// -------------------------------------------------------------------------------------
 model ADH1_Gould1990(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
 
-  V1   = 360;           // s^-1, ethanol oxidation [GP90 Table I]
-  V2   = 1800;          // s^-1, acetaldehyde reduction [GP90 Table I]
-  Ka   = 0.16;          // mM, Km NAD+
-  Kb   = 21.0;          // mM, Km ethanol
-  Kia  = 0.95;          // mM, Ki NAD+
-  Kp   = 0.74;          // mM, Km acetaldehyde
-  Kq   = 0.094;         // mM, Km NADH
-  Kiq  = 0.031;         // mM, Ki NADH
-  Kip  = 1.5;           // mM, Ki acetaldehyde
-  Kib  = 120.0;         // mM, Ki ethanol (complete inhibition; Kib2, Keb off)
-  Kib2 = 1e15;
-  Keb  = 1e15;
+  V1  = 360;            // s^-1, ethanol oxidation [GP90 Table I]
+  V2  = 1800;           // s^-1, acetaldehyde reduction [GP90 Table I]
+  Ka  = 0.16;           // mM, Km NAD+
+  Kb  = 21.0;           // mM, Km ethanol
+  Kia = 0.95;           // mM, Ki NAD+
+  Kp  = 0.74;           // mM, Km acetaldehyde
+  Kq  = 0.094;          // mM, Km NADH
+  Kiq = 0.031;          // mM, Ki NADH
+  Kip = 1.5;            // mM, Ki acetaldehyde
+  Kib = 120.0;          // mM, Ki ethanol (complete inhibition)
   Keq := V1 * Kp * Kiq / (V2 * Kb * Kia);   // Haldane apparent Keq (ox) = 2.30e-4
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
+                                    V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
+// -------------------------------------------------------------------------------------
 // Ganzhorn et al. (1987) [Ga87] Table II -- recombinant wild-type S. cerevisiae ADH1.
 // Conditions: pH 7.3, 30 deg C, 83 mM K-phosphate + 40 mM KCl.
 // Upstream constant source inherited by Teusink (2000) and Smallbone (2013).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD, ADH1 (all mM; ADH1 = titrated active sites).
+// Rate law: Rate Law 3 (d_ox + d_red + d_inh + d_tern_complete; no Kib2, no Keb).
+// -------------------------------------------------------------------------------------
 model ADH1_Ganzhorn1987(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
 
-  V1   = 340;           // s^-1, ethanol oxidation [Ga87 Table II]
-  V2   = 1700;          // s^-1, acetaldehyde reduction [Ga87 Table II]
-  Ka   = 0.17;          // mM, Km NAD+
-  Kb   = 17.0;          // mM, Km ethanol
-  Kia  = 0.92;          // mM, Ki NAD+
-  Kp   = 1.11;          // mM, Km acetaldehyde
-  Kq   = 0.11;          // mM, Km NADH
-  Kiq  = 0.031;         // mM, Ki NADH
-  Kip  = 1.1;           // mM, Ki acetaldehyde
-  Kib  = 90.0;          // mM, Ki ethanol (complete inhibition; Kib2, Keb off)
-  Kib2 = 1e15;
-  Keb  = 1e15;
+  V1  = 340;            // s^-1, ethanol oxidation [Ga87 Table II]
+  V2  = 1700;           // s^-1, acetaldehyde reduction [Ga87 Table II]
+  Ka  = 0.17;           // mM, Km NAD+
+  Kb  = 17.0;           // mM, Km ethanol
+  Kia = 0.92;           // mM, Ki NAD+
+  Kp  = 1.11;           // mM, Km acetaldehyde
+  Kq  = 0.11;           // mM, Km NADH
+  Kiq = 0.031;          // mM, Ki NADH
+  Kip = 1.1;            // mM, Ki acetaldehyde
+  Kib = 90.0;           // mM, Ki ethanol (complete inhibition)
   Keq := V1 * Kp * Kiq / (V2 * Kb * Kia);   // Haldane apparent Keq (ox) = 4.40e-4
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
+                                    V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
+// -------------------------------------------------------------------------------------
 // Pal, Park & Plapp (2009) [Pa09] Table 3 -- S. carlsbergensis / S. pastorianus ADH1
 // (the sequence found in commercial baker's/brewer's yeast ADH preparations).
 // Conditions: pH 7.3, 30 deg C, 83 mM K-phosphate + 40 mM KCl.
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD, ADH1 (all mM; ADH1 = titrated active sites).
-// Note: Kip and Kib were not reported in [Pa09] and are switched off (1e15 mM);
-//       Kia is computed via Haldane using the consensus Keq at pH 7.3, 30 deg C.
+// Rate law: Rate Law 4 (d_ox + d_red + d_inh; Kip and Kib were not reported in [Pa09]).
+// Equilibrium: Kia computed via Haldane using the consensus Keq at pH 7.3, 30 deg C.
+// -------------------------------------------------------------------------------------
 model ADH1_Pal2009_Scb(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
 
-  pH = 7.3;  T_C = 30;
-  V1   = 480;           // s^-1, ethanol oxidation [Pa09 Table 3]
-  V2   = 3500;          // s^-1, acetaldehyde reduction [Pa09 Table 3]
-  Ka   = 0.19;          // mM, Km NAD+
-  Kb   = 18.0;          // mM, Km ethanol
-  Kp   = 1.08;          // mM, Km acetaldehyde
-  Kq   = 0.21;          // mM, Km NADH
-  Kiq  = 0.050;         // mM, Ki NADH
-  Kip  = 1e15;          // not reported in [Pa09]; switched off
-  Kib  = 1e15;          // not reported in [Pa09]; switched off
-  Kib2 = 1e15;
-  Keb  = 1e15;
-  Keq0   = 1.03e-11;    // M, consensus Keq0 at 25 deg C, I = 0.25 M [eQ]
-  dH_Keq = 47;          // kJ mol^-1 [Bu74]
-  Keq := ADH1_Keq(Keq0, dH_Keq, pH, T_C);
+  pH = 7.3;
+  T_C = 30;
+  V1  = 480;            // s^-1, ethanol oxidation [Pa09 Table 3]
+  V2  = 3500;           // s^-1, acetaldehyde reduction [Pa09 Table 3]
+  Ka  = 0.19;           // mM, Km NAD+
+  Kb  = 18.0;           // mM, Km ethanol
+  Kp  = 1.08;           // mM, Km acetaldehyde
+  Kq  = 0.21;           // mM, Km NADH
+  Kiq = 0.050;          // mM, Ki NADH
+  Keq := ADH1_Keq_default(pH, T_C);         // consensus Keq at pH 7.3, 30 deg C
   Kia := V1 * Kp * Kiq / (V2 * Kb * Keq);   // Haldane-enforced NAD+ dissociation
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_no_tern(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
+                                   V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
-// Dickenson & Dickinson (1975) [DD75] -- baker's yeast ADH at pH 7.05, 25 deg C, I = 0.1 M.
+// -------------------------------------------------------------------------------------
+// Dickenson & Dickinson (1975) [DD75] -- baker's yeast ADH at pH 7.05, 25 deg C, I=0.1 M.
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD, ADH1 (all mM).
 // Active-site convention: [DD75] assumed 2 active sites per 141 kDa tetramer (rates per
 // site are ~1.9x higher than under the Iowa titrated-site convention).
-// Note: Kip and Kib ternary inhibition terms were not included in [DD75] (added in [DD78]).
+// Rate law: Rate Law 4 (d_ox + d_red + d_inh; Kip and Kib absent in [DD75], added in [DD78]).
+// -------------------------------------------------------------------------------------
 model ADH1_Dickenson1975(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
 
-  V1   = 417;           // s^-1, ethanol oxidation [DD75 Table 1, 25 deg C]
-  V2   = 3850;          // s^-1, acetaldehyde reduction [DD75 Table 1, 25 deg C]
-  Ka   = 0.108;         // mM, Km NAD+
-  Kb   = 26.0;          // mM, Km ethanol
-  Kia  = 0.27;          // mM, Ki NAD+
-  Kp   = 0.84;          // mM, Km acetaldehyde
-  Kq   = 0.084;         // mM, Km NADH
-  Kiq  = 0.013;         // mM, Ki NADH
-  Kip  = 1e15;          // absent in [DD75]
-  Kib  = 1e15;          // absent in [DD75]
-  Kib2 = 1e15;
-  Keb  = 1e15;
+  V1  = 417;            // s^-1, ethanol oxidation [DD75 Table 1, 25 deg C]
+  V2  = 3850;           // s^-1, acetaldehyde reduction [DD75 Table 1, 25 deg C]
+  Ka  = 0.108;          // mM, Km NAD+
+  Kb  = 26.0;           // mM, Km ethanol
+  Kia = 0.27;           // mM, Ki NAD+
+  Kp  = 0.84;           // mM, Km acetaldehyde
+  Kq  = 0.084;          // mM, Km NADH
+  Kiq = 0.013;          // mM, Ki NADH
   Keq := V1 * Kp * Kiq / (V2 * Kb * Kia);   // Haldane apparent Keq (ox) = 1.69e-4
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
-                           V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
+    ADH1_rate_ordered_bibi_no_tern(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
+                                   V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
 
-// -------------------------------------------------------------------------------------
+// =====================================================================================
 // SECTION 6B: PUBLIC-REPOSITORY (BIOMODELS) YEAST GLYCOLYSIS MODELS
-// -------------------------------------------------------------------------------------
+// =====================================================================================
+// All six reversible BioModels models below use Rate Law 3 (d_ox + d_red + d_inh +
+// d_tern_complete), which is algebraically identical to the original BioModels single-
+// Vmax / single-kcat_red equations once Vmax_red (or kcat_ox) is evaluated from Haldane.
+//
 // Note on Vmax units: BioModels glycolysis models lump enzyme concentration into Vmax
-// (originally mM min^-1, converted here to mM s^-1 by dividing by 60) except Smallbone2013
-// which separates kcat_red (s^-1) and ADH1 (mM).
+// (originally mM min^-1, converted here to mM s^-1 by dividing by 60; Et = 1 is passed to
+// Rate Law 3), except Smallbone2013 which separates kcat_red (s^-1) and ADH1 (mM).
+//
 // Note on pH mismatch in the Teusink lineage: Combining Ganzhorn (1987) pH 7.3 Km/Ki
 // constants with a pH 6.8 Keq = 6.9e-5 in the single-Vmax form forces an implied ratio
 // Vmax_red / Vmax_ox = 31.9 (vs. 5.0 in Ganzhorn 1987).
 
+// -------------------------------------------------------------------------------------
 // Teusink et al. (2000) [Te00] -- BIOMD0000000064 (assumed pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM). Enzyme concentration lumped in Vmax_ox.
 // Constants: Km/Ki copied from [Ga87] (pH 7.3); Vmax_ox = 810 mM/min = 13.5 mM/s; Keq = 6.9e-5.
+// -------------------------------------------------------------------------------------
 model ADH1_Teusink2000(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -670,15 +823,17 @@ model ADH1_Teusink2000(Acetaldehyde, Ethanol, NADH, NAD)
   Vmax_red := Vmax_ox * Kiq * Kp / (Kia * Kb * Keq);   // implied = 430.5 mM s^-1 (31.9x Vmax_ox)
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_vmax_bibi(Acetaldehyde, Ethanol, NADH, NAD, \
-                               Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, 1, \
+                                    Vmax_ox, Vmax_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // Pritchard & Kell (2002) [PK02] -- BIOMD0000000172 (assumed pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM).
 // Constants: Verbatim [Te00] / [Ga87] Km, Ki, Keq; rescaled Vmax_ox = 209.5 mM/min.
+// -------------------------------------------------------------------------------------
 model ADH1_Pritchard2002(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -695,15 +850,17 @@ model ADH1_Pritchard2002(Acetaldehyde, Ethanol, NADH, NAD)
   Vmax_red := Vmax_ox * Kiq * Kp / (Kia * Kb * Keq);
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_vmax_bibi(Acetaldehyde, Ethanol, NADH, NAD, \
-                               Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, 1, \
+                                    Vmax_ox, Vmax_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // Conant & Wolfe (2007) [CW07] -- BIOMD0000000176 (assumed pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM).
 // Constants: Verbatim [PK02] / [Te00] ADH1 kinetics (pre-WGD baseline Vmax_ox = 209.5 mM/min).
+// -------------------------------------------------------------------------------------
 model ADH1_Conant2007(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -720,15 +877,17 @@ model ADH1_Conant2007(Acetaldehyde, Ethanol, NADH, NAD)
   Vmax_red := Vmax_ox * Kiq * Kp / (Kia * Kb * Keq);
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_vmax_bibi(Acetaldehyde, Ethanol, NADH, NAD, \
-                               Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, 1, \
+                                    Vmax_ox, Vmax_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // Bruck, Liebermeister & Klipp (2008) [Br08] -- MODEL1011010000 (assumed pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM).
 // Constants: Verbatim [Te00] ADH1 kinetics (Vmax_ox = 810 mM/min = 13.5 mM/s).
+// -------------------------------------------------------------------------------------
 model ADH1_Bruck2008(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -745,16 +904,18 @@ model ADH1_Bruck2008(Acetaldehyde, Ethanol, NADH, NAD)
   Vmax_red := Vmax_ox * Kiq * Kp / (Kia * Kb * Keq);
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_vmax_bibi(Acetaldehyde, Ethanol, NADH, NAD, \
-                               Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, 1, \
+                                    Vmax_ox, Vmax_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // van Eunen et al. (2012) [vE12] -- MODEL1403250001 (assumed pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM).
 // Constants: Re-measured in vivo-like Vmax_ox = 932 mM/min (15.533 mM/s); all Km, Ki,
 //            and Keq retained verbatim from [Te00] / [Ga87].
+// -------------------------------------------------------------------------------------
 model ADH1_vanEunen2012(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -771,16 +932,18 @@ model ADH1_vanEunen2012(Acetaldehyde, Ethanol, NADH, NAD)
   Vmax_red := Vmax_ox * Kiq * Kp / (Kia * Kb * Keq);
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_vmax_bibi(Acetaldehyde, Ethanol, NADH, NAD, \
-                               Vmax_ox, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, 1, \
+                                    Vmax_ox, Vmax_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // Smallbone et al. (2013) [Sm13] -- MODEL1303260014 / BIOMD0000000503 (pH 6.8, 30 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD, ADH1 (all mM).
 // Constants: Re-measured Adh1p kcat_red = 176 s^-1 and Kp = 0.4622 mM at pH 6.8; all
 //            7 remaining Km/Ki constants and Keq copied from [Ga87] / [Te00].
+// -------------------------------------------------------------------------------------
 model ADH1_Smallbone2013(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   species Acetaldehyde, Ethanol, NADH, NAD, ADH1;
 
@@ -797,15 +960,19 @@ model ADH1_Smallbone2013(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   kcat_ox := kcat_red * Kia * Kb * Keq / (Kiq * Kp);   // implied = 13.25 s^-1
 
   J_ADH: Acetaldehyde + NADH -> Ethanol + NAD; \
-    ADH1_rate_single_kcat_red_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
-                                   kcat_red, Ka, Kb, Kia, Kp, Kq, Kiq, Kip, Kib, Keq);
+    ADH1_rate_ordered_bibi_complete(Acetaldehyde, Ethanol, NADH, NAD, ADH1, \
+                                    kcat_ox, kcat_red, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Keq);
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
+// -------------------------------------------------------------------------------------
 // Hynne, Dano & Sorensen (2001) [Hy01] -- BIOMD0000000061 (assumed pH 6.8, 25 deg C).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (all mM; Ethanol & NAD unused because irreversible).
+// Rate law: Rate Law 5 (irreversible Bi-Bi reduction only via ADH1_d_red_irrev; omits d_ox,
+//           d_inh, and d_tern and cannot simulate ethanol oxidation or product inhibition).
 // Constants: Fitted for yeast glycolytic oscillation modeling [Hy01].
+// -------------------------------------------------------------------------------------
 model ADH1_Hynne2001(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
 
@@ -820,17 +987,19 @@ model ADH1_Hynne2001(Acetaldehyde, Ethanol, NADH, NAD)
 end
 
 
-// -------------------------------------------------------------------------------------
+// =====================================================================================
 // SECTION 6C: ELEMENTARY-STEP MECHANISTIC MODELS
-// -------------------------------------------------------------------------------------
+// =====================================================================================
 
+// -------------------------------------------------------------------------------------
 // Leskovac, Trivic & Pericin (2002) [Le02] Table 4 -- 5-step elementary mechanism.
 // Conditions: pH 7.0, 25 deg C. Units: mM, s (second-order constants converted from
 // uM^-1 s^-1 to mM^-1 s^-1 by multiplying by 1000).
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (mM). Internal enzyme states: E, EA, EAB, EPQ, EQ (mM).
-// Note (Manuscript Table 3 & Table S6 D22): This unpublished KINSIM/FITSIM parameter set
-// is internally inconsistent with [Le02] Tables 2-3 (k7 = 388 s^-1 < Table 2 V1 = 454 s^-1;
-// k2 = 2100 s^-1 < Table 3 V2 = 3850 s^-1; implied Keq = 7.25e-5, 2.8x off Table 2 Haldane).
+// Note: This unpublished KINSIM/FITSIM parameter set is internally inconsistent with
+// [Le02] Tables 2-3 (k7 = 388 s^-1 < Table 2 V1 = 454 s^-1; k2 = 2100 s^-1 < Table 3
+// V2 = 3850 s^-1; implied Keq = 7.25e-5, 2.8x off Table 2 Haldane).
+// -------------------------------------------------------------------------------------
 model ADH1_Leskovac2002_elementary(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
   species E, EA, EAB, EPQ, EQ;
@@ -857,12 +1026,14 @@ model ADH1_Leskovac2002_elementary(Acetaldehyde, Ethanol, NADH, NAD)
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0;
 end
 
+// -------------------------------------------------------------------------------------
 // Minimal 8-step Ordered Bi-Bi elementary-step model fitted directly to Gould (1988) [Go88]
 // 192 thesis-verified wild-type initial velocities at pH 7.3, 30 deg C (Figs. 5A-D, 7A, 9).
-// Source: analysis/05_elementary_vs_ss/fit_elementary_vs_ss.py (Manuscript Table 7).
+// Source: analysis/05_elementary_vs_ss/fit_elementary_vs_ss.py.
 // Inputs: Acetaldehyde, Ethanol, NADH, NAD (mM). Internal enzyme states: E, EA, E_central, EQ (mM).
 // Satisfies detailed balance (Keq = 2.81e-4 at pH 7.3, 30 deg C) and ordered steady-state
 // bounds (V1 = 360 s^-1, V2 = 1763.4 s^-1, Kia = 1.089 mM, Kiq = 0.0223 mM, k2/V2 = 1.66, k7/V1 = 1.08).
+// -------------------------------------------------------------------------------------
 model ADH1_Gould1988_elementary(Acetaldehyde, Ethanol, NADH, NAD)
   species Acetaldehyde, Ethanol, NADH, NAD;
   species E, EA, E_central, EQ;

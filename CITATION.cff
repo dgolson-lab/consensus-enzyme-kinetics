@@ -5,9 +5,6 @@ authors:
   - family-names: Olson
     given-names: Daniel G.
     affiliation: "Thayer School of Engineering, Dartmouth College, Hanover, NH, USA"
-  - family-names: Plapp
-    given-names: Bryce V.
-    affiliation: "Department of Biochemistry and Molecular Biology, University of Iowa, Iowa City, IA, USA"
 license: "MIT AND CC-BY-4.0"
 repository-code: "https://github.com/dgolson-lab/consensus-enzyme-kinetics"
 keywords:

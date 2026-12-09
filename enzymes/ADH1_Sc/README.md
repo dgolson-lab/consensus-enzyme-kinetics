@@ -1,6 +1,6 @@
 # *Saccharomyces cerevisiae* ADH1 Consensus Kinetic Model (`ADH1_Sc`)
 
-Accompanying repository for **Olson & Plapp (2026), *"A consensus kinetic model for yeast ADH1"*** (UniProt `P00330`, EC `1.1.1.1`).
+Accompanying repository for **Olson (2026), *"A consensus kinetic model for yeast ADH1"*** (UniProt `P00330`, EC `1.1.1.1`).
 
 ## Primary Deliverable Models (`models/`)
 

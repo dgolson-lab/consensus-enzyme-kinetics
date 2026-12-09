@@ -73,6 +73,7 @@ def check_consensus_consistency() -> None:
 
     # Confirm all shared consensus core constants & activation energies match identically
     shared_params = (
+        "MW_tetramer_kDa", "sites_per_tetramer", "default_occupancy",
         "pH_ref", "T_ref",
         "V1_0", "V2_0", "Ka_0", "Kb_0", "Kp_0", "Kq_0", "Kiq_0",
         "Keq0", "dH_Keq",
@@ -83,42 +84,62 @@ def check_consensus_consistency() -> None:
 
     # Confirm scaled core constants match across pH and T (verifying identical pH splines)
     for pH, T_C in ((6.2, 20.0), (7.3, 30.0), (8.8, 37.0)):
-        m4.pH = pH; m4.T_C = T_C
-        m0.pH = pH; m0.T_C = T_C
+        m4["pH"] = pH; m4["T_C"] = T_C
+        m0["pH"] = pH; m0["T_C"] = T_C
         for p in ("V1", "V2", "Ka", "Kb", "Kp", "Kq", "Kiq", "Kia", "Keq"):
             assert np.isclose(m4[p], m0[p], rtol=1e-12), (
                 f"Scaled mismatch in {p} at pH={pH}, T={T_C}: {m4[p]} vs {m0[p]}"
             )
 
+    # Confirm scale_pH / scale_T boolean flags (TRUE=1 / FALSE=0)
+    m4["pH"] = 6.5; m4["T_C"] = 20.0
+    m4["scale_pH"] = 0; m4["scale_T"] = 0
+    assert np.isclose(m4["V1"], m4["V1_0"], rtol=1e-12), "scale_pH/scale_T=FALSE failed for V1"
+    assert np.isclose(m4["V2"], m4["V2_0"], rtol=1e-12), "scale_pH/scale_T=FALSE failed for V2"
+    m4["scale_pH"] = 1; m4["scale_T"] = 1
+
     # Confirm Haldane equilibrium: at equilibrium concentrations, net rate == 0
     for name, mod in (("ADH1_Sc", m4), ("ADH1_Sc_constants_only", m0)):
-        mod.pH = 7.3
-        mod.T_C = 30.0
+        mod["pH"] = 7.3
+        mod["T_C"] = 30.0
         keq_ox = float(mod["Keq"])
-        mod.Ethanol = 10.0
-        mod.NAD = 1.0
-        mod.NADH = 0.1
-        mod.Acetaldehyde = keq_ox * 10.0 * 1.0 / 0.1
-        mod.ADH1 = 1e-3
+        mod["Ethanol"] = 10.0
+        mod["NAD"] = 1.0
+        mod["NADH"] = 0.1
+        mod["Acetaldehyde"] = keq_ox * 10.0 * 1.0 / 0.1
+        mod["ADH1"] = 1e-3
         rate = abs(float(mod.getReactionRates()[0]))
         assert rate < 1e-12, f"Haldane equilibrium violated in {name}: net rate = {rate}"
 
-    # Confirm modular import and protein-to-active-site helper function work cleanly
+    # Confirm modular import, default (pH, T_C) parameter functions, and mg/mL helpers
     pathway = f'''
 import "{ANT_FILE.as_posix()}"
 model *check_pathway
   species AcH, EtOH, NADH, NAD, E_adh;
   ADH: ADH1_Sc(AcH, EtOH, NADH, NAD, E_adh);
-  ADH.pH = 7.0; ADH.T_C = 25.0;
+  pH_test = 6.8; T_test = 25.0;
+  ADH.pH = 6.8; ADH.T_C = 25.0;
   AcH = 1.0; EtOH = 0.0; NADH = 0.2; NAD = 0.0;
-  E_adh = ADH1_mg_per_mL_to_mM_sites(0.01, 0.72);
+  E_adh = ADH1_mg_per_mL_to_mM_sites_default(0.01);
+  f_V1  := ADH1_V1(pH_test, T_test);
+  f_V2  := ADH1_V2(pH_test, T_test);
+  f_Ka  := ADH1_Ka(pH_test, T_test);
+  f_Kb  := ADH1_Kb(pH_test, T_test);
+  f_Kp  := ADH1_Kp(pH_test, T_test);
+  f_Kq  := ADH1_Kq(pH_test, T_test);
+  f_Kiq := ADH1_Kiq(pH_test, T_test);
+  f_Kia := ADH1_Kia(pH_test, T_test);
+  f_Kib := ADH1_Kib(pH_test);
+  f_Keq := ADH1_Keq_default(pH_test, T_test);
 end
 '''
     rp = te.loada(pathway)
     expected_E = (0.01 / 147.0) * 4.0 * 0.72
-    assert np.isclose(rp.E_adh, expected_E, rtol=1e-12), (
-        f"Helper function mismatch: {rp.E_adh} vs {expected_E}"
+    assert np.isclose(rp["E_adh"], expected_E, rtol=1e-12), (
+        f"Helper function mismatch: {rp['E_adh']} vs {expected_E}"
     )
+    for k in ("V1", "V2", "Ka", "Kb", "Kp", "Kq", "Kiq", "Kia", "Kib", "Keq"):
+        assert np.isclose(rp[f"f_{k}"], rp[f"ADH_{k}"], rtol=1e-12), f"Default fn mismatch for {k}"
     res_p = rp.simulate(0, 1.0, 11)
     assert np.all(np.isfinite(res_p)) and res_p[-1, 2] > 0.0, "Modular pathway simulation failed"
 
@@ -135,8 +156,9 @@ end
         print(f"  [OK] {xml_name} (SBML L3V2 loaded, simulated, and synced with ADH1_Sc.ant)")
 
     print(
-        f"  [OK] Core parameter sync, pH/T splines, modular import, helper function, & Haldane "
-        f"zero-flux verified (Keq_ox(7.3, 30 C) = {keq_ox:.4e})"
+        f"  [OK] Core parameter sync, pH/T splines, scale_pH/scale_T flags, modular import, "
+        f"default (pH, T_C) & mg/mL helpers, & Haldane zero-flux verified "
+        f"(Keq_ox(7.3, 30 C) = {keq_ox:.4e})"
     )
 
 
