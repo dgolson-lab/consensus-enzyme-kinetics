@@ -111,35 +111,26 @@ def check_consensus_consistency() -> None:
         rate = abs(float(mod.getReactionRates()[0]))
         assert rate < 1e-12, f"Haldane equilibrium violated in {name}: net rate = {rate}"
 
-    # Confirm modular import, default (pH, T_C) parameter functions, and mg/mL helpers
+    # Confirm modular import & exact sync between convenience wrappers and model constants
     pathway = f'''
 import "{ANT_FILE.as_posix()}"
 model *check_pathway
   species AcH, EtOH, NADH, NAD, E_adh;
   ADH: ADH1_Sc(AcH, EtOH, NADH, NAD, E_adh);
-  pH_test = 6.8; T_test = 25.0;
   ADH.pH = 6.8; ADH.T_C = 25.0;
   AcH = 1.0; EtOH = 0.0; NADH = 0.2; NAD = 0.0;
   E_adh = ADH1_mg_per_mL_to_mM_sites_default(0.01);
-  f_V1  := ADH1_V1(pH_test, T_test);
-  f_V2  := ADH1_V2(pH_test, T_test);
-  f_Ka  := ADH1_Ka(pH_test, T_test);
-  f_Kb  := ADH1_Kb(pH_test, T_test);
-  f_Kp  := ADH1_Kp(pH_test, T_test);
-  f_Kq  := ADH1_Kq(pH_test, T_test);
-  f_Kiq := ADH1_Kiq(pH_test, T_test);
-  f_Kia := ADH1_Kia(pH_test, T_test);
-  f_Kib := ADH1_Kib(pH_test);
-  f_Keq := ADH1_Keq_default(pH_test, T_test);
+  E_occ := ADH1_mg_per_mL_to_mM_sites_occ(0.01, 0.72);
+  E_gen := ADH1_mg_per_mL_to_mM_sites(0.01, 147.0, 4, 0.72);
+  Keq_def := ADH1_Keq_default(6.8, 25.0);
 end
 '''
     rp = te.loada(pathway)
-    expected_E = (0.01 / 147.0) * 4.0 * 0.72
-    assert np.isclose(rp["E_adh"], expected_E, rtol=1e-12), (
-        f"Helper function mismatch: {rp['E_adh']} vs {expected_E}"
-    )
-    for k in ("V1", "V2", "Ka", "Kb", "Kp", "Kq", "Kiq", "Kia", "Kib", "Keq"):
-        assert np.isclose(rp[f"f_{k}"], rp[f"ADH_{k}"], rtol=1e-12), f"Default fn mismatch for {k}"
+    expected_E = (0.01 / m4["MW_tetramer_kDa"]) * m4["sites_per_tetramer"] * m4["default_occupancy"]
+    assert np.isclose(rp["E_adh"], expected_E, rtol=1e-12), "mg_per_mL default wrapper out of sync"
+    assert np.isclose(rp["E_occ"], expected_E, rtol=1e-12), "mg_per_mL occ wrapper out of sync"
+    assert np.isclose(rp["E_gen"], expected_E, rtol=1e-12), "mg_per_mL general helper mismatch"
+    assert np.isclose(rp["Keq_def"], rp["ADH_Keq"], rtol=1e-12), "Keq_default wrapper out of sync"
     res_p = rp.simulate(0, 1.0, 11)
     assert np.all(np.isfinite(res_p)) and res_p[-1, 2] > 0.0, "Modular pathway simulation failed"
 
@@ -157,8 +148,7 @@ end
 
     print(
         f"  [OK] Core parameter sync, pH/T splines, scale_pH/scale_T flags, modular import, "
-        f"default (pH, T_C) & mg/mL helpers, & Haldane zero-flux verified "
-        f"(Keq_ox(7.3, 30 C) = {keq_ox:.4e})"
+        f"convenience wrappers, & Haldane zero-flux verified (Keq_ox(7.3, 30 C) = {keq_ox:.4e})"
     )
 
 

@@ -3,34 +3,6 @@
 <sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
   <model metaid="ADH1_Sc" id="ADH1_Sc">
     <listOfFunctionDefinitions>
-      <functionDefinition id="ADH1_R_kJ_mol_K">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 0.0083145 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Keq0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="e-notation"> 1.03 <sep/> -11 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_dH_Keq_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 47 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Tref_Keq_C">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 25 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
       <functionDefinition id="ADH1_arr">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <lambda>
@@ -50,9 +22,7 @@
                 <apply>
                   <divide/>
                   <ci> E </ci>
-                  <apply>
-                    <ci> ADH1_R_kJ_mol_K </ci>
-                  </apply>
+                  <cn> 0.0083145 </cn>
                 </apply>
                 <apply>
                   <minus/>
@@ -104,9 +74,7 @@
                   <ci> ADH1_arr </ci>
                   <ci> dH_Keq </ci>
                   <ci> T_C </ci>
-                  <apply>
-                    <ci> ADH1_Tref_Keq_C </ci>
-                  </apply>
+                  <cn type="integer"> 25 </cn>
                 </apply>
               </apply>
               <apply>
@@ -132,14 +100,59 @@
             </bvar>
             <apply>
               <ci> ADH1_Keq </ci>
-              <apply>
-                <ci> ADH1_Keq0_default </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_dH_Keq_default </ci>
-              </apply>
+              <cn type="e-notation"> 1.03 <sep/> -11 </cn>
+              <cn type="integer"> 47 </cn>
               <ci> pH </ci>
               <ci> T_C </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="ADH1_numerator">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> A </ci>
+            </bvar>
+            <bvar>
+              <ci> B </ci>
+            </bvar>
+            <bvar>
+              <ci> P </ci>
+            </bvar>
+            <bvar>
+              <ci> Q </ci>
+            </bvar>
+            <bvar>
+              <ci> Et </ci>
+            </bvar>
+            <bvar>
+              <ci> V1 </ci>
+            </bvar>
+            <bvar>
+              <ci> Keq </ci>
+            </bvar>
+            <apply>
+              <times/>
+              <ci> Et </ci>
+              <ci> V1 </ci>
+              <apply>
+                <minus/>
+                <apply>
+                  <divide/>
+                  <apply>
+                    <times/>
+                    <ci> P </ci>
+                    <ci> Q </ci>
+                  </apply>
+                  <ci> Keq </ci>
+                </apply>
+                <apply>
+                  <times/>
+                  <ci> A </ci>
+                  <ci> B </ci>
+                </apply>
+              </apply>
             </apply>
           </lambda>
         </math>
@@ -510,26 +523,14 @@
             <apply>
               <divide/>
               <apply>
-                <times/>
+                <ci> ADH1_numerator </ci>
+                <ci> NAD </ci>
+                <ci> EtOH </ci>
+                <ci> AcH </ci>
+                <ci> NADH </ci>
                 <ci> Et </ci>
                 <ci> V1 </ci>
-                <apply>
-                  <minus/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> AcH </ci>
-                      <ci> NADH </ci>
-                    </apply>
-                    <ci> Keq </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> NAD </ci>
-                    <ci> EtOH </ci>
-                  </apply>
-                </apply>
+                <ci> Keq </ci>
               </apply>
               <apply>
                 <plus/>
@@ -676,26 +677,14 @@
             <apply>
               <divide/>
               <apply>
-                <times/>
+                <ci> ADH1_numerator </ci>
+                <ci> NAD </ci>
+                <ci> EtOH </ci>
+                <ci> AcH </ci>
+                <ci> NADH </ci>
                 <ci> Et </ci>
                 <ci> V1 </ci>
-                <apply>
-                  <minus/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> AcH </ci>
-                      <ci> NADH </ci>
-                    </apply>
-                    <ci> Keq </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> NAD </ci>
-                    <ci> EtOH </ci>
-                  </apply>
-                </apply>
+                <ci> Keq </ci>
               </apply>
               <apply>
                 <plus/>
@@ -823,26 +812,14 @@
             <apply>
               <divide/>
               <apply>
-                <times/>
+                <ci> ADH1_numerator </ci>
+                <ci> NAD </ci>
+                <ci> EtOH </ci>
+                <ci> AcH </ci>
+                <ci> NADH </ci>
                 <ci> Et </ci>
                 <ci> V1 </ci>
-                <apply>
-                  <minus/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> AcH </ci>
-                      <ci> NADH </ci>
-                    </apply>
-                    <ci> Keq </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> NAD </ci>
-                    <ci> EtOH </ci>
-                  </apply>
-                </apply>
+                <ci> Keq </ci>
               </apply>
               <apply>
                 <plus/>
@@ -963,26 +940,14 @@
             <apply>
               <divide/>
               <apply>
-                <times/>
+                <ci> ADH1_numerator </ci>
+                <ci> NAD </ci>
+                <ci> EtOH </ci>
+                <ci> AcH </ci>
+                <ci> NADH </ci>
                 <ci> Et </ci>
                 <ci> V1 </ci>
-                <apply>
-                  <minus/>
-                  <apply>
-                    <divide/>
-                    <apply>
-                      <times/>
-                      <ci> AcH </ci>
-                      <ci> NADH </ci>
-                    </apply>
-                    <ci> Keq </ci>
-                  </apply>
-                  <apply>
-                    <times/>
-                    <ci> NAD </ci>
-                    <ci> EtOH </ci>
-                  </apply>
-                </apply>
+                <ci> Keq </ci>
               </apply>
               <apply>
                 <plus/>
@@ -1074,41 +1039,6 @@
           </lambda>
         </math>
       </functionDefinition>
-      <functionDefinition id="ADH1_pH_ref_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 7.3 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_T_ref_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 30 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_pH_knot1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 6.2 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_pH_knot2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 7.4 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_pH_knot3">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 8.8 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
       <functionDefinition id="ADH1_spline_pos_cube">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <lambda>
@@ -1154,9 +1084,7 @@
                       <apply>
                         <minus/>
                         <ci> pH </ci>
-                        <apply>
-                          <ci> ADH1_pH_knot1 </ci>
-                        </apply>
+                        <cn> 6.2 </cn>
                       </apply>
                     </apply>
                     <apply>
@@ -1164,21 +1092,11 @@
                       <apply>
                         <minus/>
                         <ci> pH </ci>
-                        <apply>
-                          <ci> ADH1_pH_knot3 </ci>
-                        </apply>
+                        <cn> 8.8 </cn>
                       </apply>
                     </apply>
                   </apply>
-                  <apply>
-                    <minus/>
-                    <apply>
-                      <ci> ADH1_pH_knot3 </ci>
-                    </apply>
-                    <apply>
-                      <ci> ADH1_pH_knot1 </ci>
-                    </apply>
-                  </apply>
+                  <cn> 2.6 </cn>
                 </apply>
                 <apply>
                   <divide/>
@@ -1189,9 +1107,7 @@
                       <apply>
                         <minus/>
                         <ci> pH </ci>
-                        <apply>
-                          <ci> ADH1_pH_knot2 </ci>
-                        </apply>
+                        <cn> 7.4 </cn>
                       </apply>
                     </apply>
                     <apply>
@@ -1199,32 +1115,14 @@
                       <apply>
                         <minus/>
                         <ci> pH </ci>
-                        <apply>
-                          <ci> ADH1_pH_knot3 </ci>
-                        </apply>
+                        <cn> 8.8 </cn>
                       </apply>
                     </apply>
                   </apply>
-                  <apply>
-                    <minus/>
-                    <apply>
-                      <ci> ADH1_pH_knot3 </ci>
-                    </apply>
-                    <apply>
-                      <ci> ADH1_pH_knot2 </ci>
-                    </apply>
-                  </apply>
+                  <cn> 1.4 </cn>
                 </apply>
               </apply>
-              <apply>
-                <minus/>
-                <apply>
-                  <ci> ADH1_pH_knot3 </ci>
-                </apply>
-                <apply>
-                  <ci> ADH1_pH_knot1 </ci>
-                </apply>
-              </apply>
+              <cn> 2.6 </cn>
             </apply>
           </lambda>
         </math>
@@ -1287,9 +1185,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> 0.2465 </cn>
               <cn> -0.131 </cn>
             </apply>
@@ -1305,9 +1201,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> 0.3605 </cn>
               <cn> -0.4018 </cn>
             </apply>
@@ -1323,9 +1217,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> 0.5139 </cn>
               <cn> -0.2131 </cn>
             </apply>
@@ -1341,9 +1233,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> -0.0848 </cn>
               <cn> -0.0989 </cn>
             </apply>
@@ -1359,9 +1249,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> -0.0782 </cn>
               <cn> -0.4974 </cn>
             </apply>
@@ -1377,9 +1265,7 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> -0.1095 </cn>
               <cn> -0.207 </cn>
             </apply>
@@ -1395,513 +1281,10 @@
             <apply>
               <ci> ADH1_pH_factor </ci>
               <ci> pH </ci>
-              <apply>
-                <ci> ADH1_pH_ref_default </ci>
-              </apply>
+              <cn> 7.3 </cn>
               <cn> 0.2524 </cn>
               <cn> 0.3562 </cn>
             </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_V1_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 384 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_V2_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 2460 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Ka_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 0.153 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kb_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 26.1 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kp_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 1.2 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kq_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 0.111 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kiq_0_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 0.0246 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_V1_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 67 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_V2_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 48 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_Ka_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 69.2 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_Kb_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 27.3 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_Kp_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 71.3 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_Kq_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 41.8 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_E_Kiq_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 51.8 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kib_0_M4_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 49.6 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_kb1_M4_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> -0.143 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kib2_M4_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 181 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kip_M4_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 5.37 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Keb_M4_default">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 874 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_V1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <ci> ADH1_V1_0_default </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_fV1 </ci>
-                <ci> pH </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_V1_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_V2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <ci> ADH1_V2_0_default </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_fV2 </ci>
-                <ci> pH </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_V2_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Ka">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <ci> ADH1_Ka_0_default </ci>
-                  </apply>
-                  <apply>
-                    <ci> ADH1_fV1 </ci>
-                    <ci> pH </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <ci> ADH1_fk1 </ci>
-                  <ci> pH </ci>
-                </apply>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_Ka_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kb">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <ci> ADH1_Kb_0_default </ci>
-                  </apply>
-                  <apply>
-                    <ci> ADH1_fV1 </ci>
-                    <ci> pH </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <ci> ADH1_fV1b </ci>
-                  <ci> pH </ci>
-                </apply>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_Kb_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kp">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <ci> ADH1_Kp_0_default </ci>
-                  </apply>
-                  <apply>
-                    <ci> ADH1_fV2 </ci>
-                    <ci> pH </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <ci> ADH1_fV2p </ci>
-                  <ci> pH </ci>
-                </apply>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_Kp_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kq">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <divide/>
-                <apply>
-                  <times/>
-                  <apply>
-                    <ci> ADH1_Kq_0_default </ci>
-                  </apply>
-                  <apply>
-                    <ci> ADH1_fV2 </ci>
-                    <ci> pH </ci>
-                  </apply>
-                </apply>
-                <apply>
-                  <ci> ADH1_fk8 </ci>
-                  <ci> pH </ci>
-                </apply>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_Kq_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kiq">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <ci> ADH1_Kiq_0_default </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_fKiq </ci>
-                <ci> pH </ci>
-              </apply>
-              <apply>
-                <ci> ADH1_arr </ci>
-                <apply>
-                  <ci> ADH1_E_Kiq_default </ci>
-                </apply>
-                <ci> T_C </ci>
-                <apply>
-                  <ci> ADH1_T_ref_default </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kia">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <bvar>
-              <ci> T_C </ci>
-            </bvar>
-            <apply>
-              <divide/>
-              <apply>
-                <times/>
-                <apply>
-                  <ci> ADH1_V1 </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-                <apply>
-                  <ci> ADH1_Kp </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-                <apply>
-                  <ci> ADH1_Kiq </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-              </apply>
-              <apply>
-                <times/>
-                <apply>
-                  <ci> ADH1_V2 </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-                <apply>
-                  <ci> ADH1_Kb </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-                <apply>
-                  <ci> ADH1_Keq_default </ci>
-                  <ci> pH </ci>
-                  <ci> T_C </ci>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_Kib">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <bvar>
-              <ci> pH </ci>
-            </bvar>
-            <apply>
-              <times/>
-              <apply>
-                <ci> ADH1_Kib_0_M4_default </ci>
-              </apply>
-              <apply>
-                <power/>
-                <cn type="integer"> 10 </cn>
-                <apply>
-                  <times/>
-                  <apply>
-                    <ci> ADH1_kb1_M4_default </ci>
-                  </apply>
-                  <apply>
-                    <minus/>
-                    <ci> pH </ci>
-                    <apply>
-                      <ci> ADH1_pH_ref_default </ci>
-                    </apply>
-                  </apply>
-                </apply>
-              </apply>
-            </apply>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_MW_tetramer_kDa">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 147 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_sites_per_tetramer">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn type="integer"> 4 </cn>
-          </lambda>
-        </math>
-      </functionDefinition>
-      <functionDefinition id="ADH1_default_occupancy">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <lambda>
-            <cn> 0.72 </cn>
           </lambda>
         </math>
       </functionDefinition>
@@ -1912,6 +1295,12 @@
               <ci> mg_per_mL </ci>
             </bvar>
             <bvar>
+              <ci> MW_tetramer_kDa </ci>
+            </bvar>
+            <bvar>
+              <ci> sites_per_tetramer </ci>
+            </bvar>
+            <bvar>
               <ci> occupancy </ci>
             </bvar>
             <apply>
@@ -1919,13 +1308,28 @@
               <apply>
                 <divide/>
                 <ci> mg_per_mL </ci>
-                <apply>
-                  <ci> ADH1_MW_tetramer_kDa </ci>
-                </apply>
+                <ci> MW_tetramer_kDa </ci>
               </apply>
-              <apply>
-                <ci> ADH1_sites_per_tetramer </ci>
-              </apply>
+              <ci> sites_per_tetramer </ci>
+              <ci> occupancy </ci>
+            </apply>
+          </lambda>
+        </math>
+      </functionDefinition>
+      <functionDefinition id="ADH1_mg_per_mL_to_mM_sites_occ">
+        <math xmlns="http://www.w3.org/1998/Math/MathML">
+          <lambda>
+            <bvar>
+              <ci> mg_per_mL </ci>
+            </bvar>
+            <bvar>
+              <ci> occupancy </ci>
+            </bvar>
+            <apply>
+              <ci> ADH1_mg_per_mL_to_mM_sites </ci>
+              <ci> mg_per_mL </ci>
+              <cn type="integer"> 147 </cn>
+              <cn type="integer"> 4 </cn>
               <ci> occupancy </ci>
             </apply>
           </lambda>
@@ -1940,9 +1344,9 @@
             <apply>
               <ci> ADH1_mg_per_mL_to_mM_sites </ci>
               <ci> mg_per_mL </ci>
-              <apply>
-                <ci> ADH1_default_occupancy </ci>
-              </apply>
+              <cn type="integer"> 147 </cn>
+              <cn type="integer"> 4 </cn>
+              <cn> 0.72 </cn>
             </apply>
           </lambda>
         </math>
@@ -1959,30 +1363,30 @@
       <species id="ADH1" compartment="default_compartment" initialConcentration="1e-06" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="MW_tetramer_kDa" constant="true"/>
-      <parameter id="sites_per_tetramer" constant="true"/>
-      <parameter id="default_occupancy" constant="true"/>
+      <parameter id="MW_tetramer_kDa" value="147" constant="true"/>
+      <parameter id="sites_per_tetramer" value="4" constant="true"/>
+      <parameter id="default_occupancy" value="0.72" constant="true"/>
       <parameter id="site_frac" value="1" constant="true"/>
       <parameter id="pH" value="7.3" constant="true"/>
       <parameter id="T_C" value="30" constant="true"/>
       <parameter id="scale_pH" constant="true"/>
       <parameter id="scale_T" constant="true"/>
-      <parameter id="pH_ref" constant="true"/>
-      <parameter id="T_ref" constant="true"/>
-      <parameter id="V1_0" constant="true"/>
-      <parameter id="V2_0" constant="true"/>
-      <parameter id="Ka_0" constant="true"/>
-      <parameter id="Kb_0" constant="true"/>
-      <parameter id="Kp_0" constant="true"/>
-      <parameter id="Kq_0" constant="true"/>
-      <parameter id="Kiq_0" constant="true"/>
-      <parameter id="Kib_0" constant="true"/>
-      <parameter id="kb1" constant="true"/>
-      <parameter id="Kib2" constant="true"/>
-      <parameter id="Kip" constant="true"/>
-      <parameter id="Keb" constant="true"/>
-      <parameter id="Keq0" constant="true"/>
-      <parameter id="dH_Keq" constant="true"/>
+      <parameter id="pH_ref" value="7.3" constant="true"/>
+      <parameter id="T_ref" value="30" constant="true"/>
+      <parameter id="V1_0" value="384" constant="true"/>
+      <parameter id="V2_0" value="2460" constant="true"/>
+      <parameter id="Ka_0" value="0.153" constant="true"/>
+      <parameter id="Kb_0" value="26.1" constant="true"/>
+      <parameter id="Kp_0" value="1.2" constant="true"/>
+      <parameter id="Kq_0" value="0.111" constant="true"/>
+      <parameter id="Kiq_0" value="0.0246" constant="true"/>
+      <parameter id="Kib_0" value="49.6" constant="true"/>
+      <parameter id="kb1" value="-0.143" constant="true"/>
+      <parameter id="Kib2" value="181" constant="true"/>
+      <parameter id="Kip" value="5.37" constant="true"/>
+      <parameter id="Keb" value="874" constant="true"/>
+      <parameter id="Keq0" value="1.03e-11" constant="true"/>
+      <parameter id="dH_Keq" value="47" constant="true"/>
       <parameter id="Tx" constant="false"/>
       <parameter id="Keq" constant="false"/>
       <parameter id="pHx" constant="false"/>
@@ -1993,13 +1397,13 @@
       <parameter id="fk8" constant="false"/>
       <parameter id="fV2p" constant="false"/>
       <parameter id="fKiq" constant="false"/>
-      <parameter id="E_V1" constant="true"/>
-      <parameter id="E_V2" constant="true"/>
-      <parameter id="E_Ka" constant="true"/>
-      <parameter id="E_Kb" constant="true"/>
-      <parameter id="E_Kp" constant="true"/>
-      <parameter id="E_Kq" constant="true"/>
-      <parameter id="E_Kiq" constant="true"/>
+      <parameter id="E_V1" value="67" constant="true"/>
+      <parameter id="E_V2" value="48" constant="true"/>
+      <parameter id="E_Ka" value="69.2" constant="true"/>
+      <parameter id="E_Kb" value="27.3" constant="true"/>
+      <parameter id="E_Kp" value="71.3" constant="true"/>
+      <parameter id="E_Kq" value="41.8" constant="true"/>
+      <parameter id="E_Kiq" value="51.8" constant="true"/>
       <parameter id="V1" constant="false"/>
       <parameter id="V2" constant="false"/>
       <parameter id="Ka" constant="false"/>
@@ -2011,27 +1415,6 @@
       <parameter id="Kib" constant="false"/>
     </listOfParameters>
     <listOfInitialAssignments>
-      <initialAssignment symbol="MW_tetramer_kDa">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_MW_tetramer_kDa </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="sites_per_tetramer">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_sites_per_tetramer </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="default_occupancy">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_default_occupancy </ci>
-          </apply>
-        </math>
-      </initialAssignment>
       <initialAssignment symbol="scale_pH">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <true/>
@@ -2040,167 +1423,6 @@
       <initialAssignment symbol="scale_T">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <true/>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="pH_ref">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_pH_ref_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="T_ref">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_T_ref_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="V1_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_V1_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="V2_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_V2_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Ka_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Ka_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kb_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kb_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kp_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kp_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kq_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kq_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kiq_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kiq_0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kib_0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kib_0_M4_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="kb1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_kb1_M4_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kib2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kib2_M4_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Kip">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Kip_M4_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Keb">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Keb_M4_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="Keq0">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_Keq0_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="dH_Keq">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_dH_Keq_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_V1">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_V1_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_V2">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_V2_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_Ka">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_Ka_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_Kb">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_Kb_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_Kp">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_Kp_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_Kq">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_Kq_default </ci>
-          </apply>
-        </math>
-      </initialAssignment>
-      <initialAssignment symbol="E_Kiq">
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <apply>
-            <ci> ADH1_E_Kiq_default </ci>
-          </apply>
         </math>
       </initialAssignment>
     </listOfInitialAssignments>
