@@ -13,7 +13,7 @@
 //     Energies       : kJ mol^-1 (R = 0.0083145 kJ mol^-1 K^-1)
 //
 // PROVENANCE & ARCHIVAL IDENTIFIERS (self-contained standalone model file)
-//   Manuscript     : Olson & Plapp (2026), "A consensus kinetic model for yeast ADH1"
+//   Manuscript     : Olson (2026), "A consensus kinetic model for yeast ADH1"
 //   GitHub         : https://github.com/dgolson-lab/consensus-enzyme-kinetics
 //   Zenodo DOI     : [pending v1.0.0 archival release]
 //   bioRxiv DOI    : [pending preprint submission]
@@ -25,7 +25,8 @@
 //   1. Default primary consensus model (ADH1_Sc, marked with '*' below):
 //        import tellurium as te
 //        r = te.loada("ADH1_Sc.ant")          # loads ADH1_Sc (model M4) by default
-//        r.pH = 7.0; r.T_C = 25.0
+//        r.pH = 7.0                           # set pH  
+//        r.T_C = 25.0                         # set temperature
 //        r.ADH1 = (0.01 / 147.0) * 4 * 0.72   # or call ADH1_mg_per_mL_to_mM_sites
 //        res = r.simulate(0, 60, 100)
 //
@@ -422,7 +423,7 @@ model *ADH1_Sc(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
     ADH1_rate_ordered_bibi(Acetaldehyde, Ethanol, NADH, NAD, ADH1 * site_frac, \
                            V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq);
 
-  // Default initial concentrations (mM) for standalone smoke testing
+  // Default initial concentrations (mM) for standalone testing
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 end
 
