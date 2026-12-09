@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 enzymes/*/data/**/*.pdf
+enzymes/*/private/
 *.docx
 .vscode/
 .idea/
