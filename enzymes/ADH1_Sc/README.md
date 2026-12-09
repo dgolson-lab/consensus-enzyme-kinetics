@@ -4,9 +4,9 @@ Accompanying repository for **Olson & Plapp (2026), *"A consensus kinetic model 
 
 ## Primary Deliverable Models (`models/`)
 
-- **`models/ADH1_Sc.ant` / `models/ADH1_Sc.xml`** — Final consensus kinetic model (**M4**): Haldane-consistent Ordered Bi-Bi rate law across pH 6.0–9.2 and 15–43 °C with pH-dependent partial ethanol inhibition ($K_{ib}(7.3) = 49.6\text{ mM}$, $-0.143$/pH, $K_{ib2} = 181\text{ mM}$), acetaldehyde inhibition ($K_{ip} = 5.37\text{ mM}$), and dead-end $E\cdot\text{EtOH}$ ($K_{eb} = 874\text{ mM}$). Achieves **23% RMS error** (**24% paper-left-out**) across 33 literature datasets (1,567 data points) vs. 67–108% for published BioModels/literature models.
-- **`models/ADH1_Sc_constants_only.ant` / `.xml`** — Stage 1 constants-only core model (**M0**).
-- **`models/published/`** — Standalone Antimony (`.ant`) implementations of all published steady-state, BioModels, and elementary-step comparison models described in Tables 3, 6, 7, S4, and Figures 3 & 9.
+- **`models/ADH1_Sc.ant`** — Unified, self-contained Antimony library containing all **15 models** described in the manuscript (shared equilibrium, temperature, pH-spline, protein-to-active-site helper, and rate-law functions, followed by the primary consensus models and all published comparison models). Loading `models/ADH1_Sc.ant` directly in Tellurium (`te.loada`) loads **`ADH1_Sc` (M4)** by default: Haldane-consistent Ordered Bi-Bi rate law across pH 6.0–9.2 and 15–43 °C with pH-dependent partial ethanol inhibition ($K_{ib}(7.3) = 49.6\text{ mM}$, $-0.143$/pH, $K_{ib2} = 181\text{ mM}$), acetaldehyde inhibition ($K_{ip} = 5.37\text{ mM}$), and dead-end $E\cdot\text{EtOH}$ ($K_{eb} = 874\text{ mM}$). Achieves **23% RMS error** (**24% paper-left-out**) across 33 literature datasets (1,567 data points) vs. 67–108% for published BioModels/literature models.
+- **`models/ADH1_Sc.xml` & `models/ADH1_Sc_constants_only.xml`** — Validated SBML Level 3 Version 2 exports of the final consensus model (**M4**) and Stage 1 constants-only core (**M0**).
+- **Published comparison models inside `models/ADH1_Sc.ant` (Section 6)** — All single-paper steady-state Cleland (`ADH1_Gould1990`, `ADH1_Ganzhorn1987`, `ADH1_Pal2009_Scb`, `ADH1_Dickenson1975`), BioModels glycolysis (`ADH1_Teusink2000`, `ADH1_Pritchard2002`, `ADH1_Conant2007`, `ADH1_Bruck2008`, `ADH1_vanEunen2012`, `ADH1_Smallbone2013`, `ADH1_Hynne2001`), and elementary-step (`ADH1_Leskovac2002_elementary`, `ADH1_Gould1988_elementary`) models from Tables 3, 6, 7, S4, and Figures 3 & 9.
 
 ## Curated Literature Data (`data/`)
 
@@ -17,7 +17,7 @@ Accompanying repository for **Olson & Plapp (2026), *"A consensus kinetic model 
 ## Reproducing All Analyses
 
 ```bash
-# Validate all 14 Antimony models and 2 SBML Level 3 Version 2 files (requires tellurium)
+# Validate all 15 Antimony models (in ADH1_Sc.ant) and 2 SBML Level 3 Version 2 files (requires tellurium)
 python models/verify_models.py
 
 # Run all 16 analysis, fitting, benchmarking, and figure-generation steps

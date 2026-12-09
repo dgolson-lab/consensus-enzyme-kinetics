@@ -1,6 +1,6 @@
 """Shared code for refitting the yeast ADH1 consensus model to digitized literature rates.
 
-Rate law: the consensus rate law (ADH1_Sc_constants_only.ant, ../gould_raw_data/compare_models.py), with
+Rate law: the consensus rate law (ADH1_Sc_constants_only in models/ADH1_Sc.ant, ../gould_raw_data/compare_models.py), with
 two optional extensions used in the refits:
   Kib(pH)  ethanol inhibition constant, log10 Kib = kb0 + kb1 (pH - 7.3)   (consensus: 70 mM, no pH dependence)
   Ksi      inhibition of ethanol oxidation by high ethanol, term A*E*E/Ksi in the denominator

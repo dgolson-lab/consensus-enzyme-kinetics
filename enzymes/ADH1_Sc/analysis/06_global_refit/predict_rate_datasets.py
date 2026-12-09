@@ -35,8 +35,8 @@ SP = ['ethanol_mM', 'acetaldehyde_mM', 'NADH_mM', 'NAD_mM']          # E, P, Q, 
 
 
 def rate(c, E, P, Q, A):
-    """Signed turnover (s-1), ethanol oxidation positive. Same rate law as ADH1_Sc_constants_only.ant
-    and ../gould_raw_data/compare_models.py."""
+    """Signed turnover (s-1), ethanol oxidation positive. Same rate law as ADH1_Sc_constants_only
+    in models/ADH1_Sc.ant and ../gould_raw_data/compare_models.py."""
     V1, V2, Ka, Kb, Kp, Kq, Kiq, Kip, Kib, Kib2, Keq = (c[k] for k in K)
     Kia = V1*Kp*Kiq/(V2*Kb*Keq); r = V1/(V2*Keq)
     den = (Kia*Kb + Kb*A + Ka*E + A*E + r*(Kq*P + Kp*Q + P*Q) + r*Kq*A*P/Kia + Ka*E*Q/Kiq
