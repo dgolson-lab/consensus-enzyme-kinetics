@@ -1,9 +1,12 @@
 cff-version: 1.2.0
 message: "If you use these consensus kinetic models, curated datasets, or analysis scripts, please cite the accompanying manuscript and repository."
 title: "Consensus Enzyme Kinetics: Curated Literature Datasets and Thermodynamically Consistent Kinetic Models"
+version: "1.0.0"
+date-released: "2026-12-09"
 authors:
   - family-names: Olson
     given-names: Daniel G.
+    orcid: "https://orcid.org/0000-0001-5393-6302"
     affiliation: "Thayer School of Engineering, Dartmouth College, Hanover, NH, USA"
 license: "MIT AND CC-BY-4.0"
 repository-code: "https://github.com/dgolson-lab/consensus-enzyme-kinetics"

@@ -44,9 +44,10 @@ Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
 3. THIRD-PARTY VERIFICATION OVERLAYS — EXCLUDED FROM CC BY 4.0
 ================================================================================
 Files inside `data/sources/*/overlays/` plot our digitized data points directly
-onto cropped figure panels from published articles and theses solely to permit
-scholarly verification of data extraction accuracy. The underlying original
-figure panels remain the copyright of their respective authors/publishers and
-are NOT covered by the CC BY 4.0 license above. Permission for public
-redistribution of these third-party figure crops is pending publisher
-confirmation prior to public release.
+onto minimal cropped figure panels from published articles and theses solely to
+permit independent scholarly verification of data extraction accuracy. The
+underlying original figure panels remain the copyright of their respective
+authors/publishers and are NOT covered by the CC BY 4.0 license above. These
+cropped verification overlays are included in this repository on a non-commercial
+academic fair-use basis to validate the transformative conversion of published
+human-readable figures into machine-readable kinetic datasets.

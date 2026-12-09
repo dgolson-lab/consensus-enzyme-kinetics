@@ -1,0 +1,32 @@
+{
+  "title": "Consensus Enzyme Kinetics: Curated Literature Datasets and Thermodynamically Consistent Kinetic Models (Saccharomyces cerevisiae ADH1)",
+  "upload_type": "dataset",
+  "description": "Curated primary literature kinetic constants, digitized initial-velocity and inhibition rate datasets with affine calibration metadata and verification overlays, reproducible Python fitting and benchmarking pipelines, and validated executable kinetic models (unified 15-model Antimony library ADH1_Sc.ant and SBML Level 3 Version 2 exports ADH1_Sc.xml and ADH1_Sc_constants_only.xml) accompanying the manuscript \"A consensus kinetic model for yeast ADH1\" (Olson, 2026). Code is licensed under MIT; curated factual datasets, kinetic models, and documentation are licensed under CC BY 4.0 (third-party cropped figure verification overlays under data/sources/*/overlays/ are excluded from CC BY 4.0 and included solely for non-commercial academic validation of data extraction under fair use).",
+  "creators": [
+    {
+      "name": "Olson, Daniel G.",
+      "affiliation": "Thayer School of Engineering, Dartmouth College, Hanover, NH, USA",
+      "orcid": "0000-0001-5393-6302"
+    }
+  ],
+  "keywords": [
+    "enzyme kinetics",
+    "alcohol dehydrogenase",
+    "ADH1",
+    "Saccharomyces cerevisiae",
+    "SBML",
+    "Antimony",
+    "thermodynamics",
+    "Haldane relation",
+    "systems biology"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/dgolson-lab/consensus-enzyme-kinetics",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
