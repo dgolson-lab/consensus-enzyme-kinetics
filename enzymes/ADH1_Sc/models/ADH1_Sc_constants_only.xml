@@ -26,7 +26,7 @@
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <lambda>
             <bvar>
-              <ci> E </ci>
+              <ci> E_a_kJ_per_mol </ci>
             </bvar>
             <bvar>
               <ci> T_C </ci>
@@ -40,7 +40,7 @@
                 <times/>
                 <apply>
                   <divide/>
-                  <ci> E </ci>
+                  <ci> E_a_kJ_per_mol </ci>
                   <cn> 0.0083145 </cn>
                 </apply>
                 <apply>
@@ -73,10 +73,10 @@
         <math xmlns="http://www.w3.org/1998/Math/MathML">
           <lambda>
             <bvar>
-              <ci> Keq0 </ci>
+              <ci> Keq0_M </ci>
             </bvar>
             <bvar>
-              <ci> dH_Keq </ci>
+              <ci> dH_Keq_kJ_per_mol </ci>
             </bvar>
             <bvar>
               <ci> pH </ci>
@@ -88,10 +88,10 @@
               <divide/>
               <apply>
                 <times/>
-                <ci> Keq0 </ci>
+                <ci> Keq0_M </ci>
                 <apply>
                   <ci> ADH1_arr </ci>
-                  <ci> dH_Keq </ci>
+                  <ci> dH_Keq_kJ_per_mol </ci>
                   <ci> T_C </ci>
                   <cn type="integer"> 25 </cn>
                 </apply>
@@ -1433,6 +1433,7 @@
               <bqbiol:is>
                 <rdf:Bag>
                   <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:15343"/>
+                  <rdf:li rdf:resource="http://identifiers.org/kegg.compound/C00084"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -1446,6 +1447,7 @@
               <bqbiol:is>
                 <rdf:Bag>
                   <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:16236"/>
+                  <rdf:li rdf:resource="http://identifiers.org/kegg.compound/C00469"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -1459,6 +1461,7 @@
               <bqbiol:is>
                 <rdf:Bag>
                   <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:16908"/>
+                  <rdf:li rdf:resource="http://identifiers.org/kegg.compound/C00004"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -1472,6 +1475,7 @@
               <bqbiol:is>
                 <rdf:Bag>
                   <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:15846"/>
+                  <rdf:li rdf:resource="http://identifiers.org/kegg.compound/C00003"/>
                 </rdf:Bag>
               </bqbiol:is>
             </rdf:Description>
@@ -1487,6 +1491,11 @@
                   <rdf:li rdf:resource="http://identifiers.org/uniprot/P00330"/>
                 </rdf:Bag>
               </bqbiol:is>
+              <bqbiol:isVersionOf>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/ec-code/1.1.1.1"/>
+                </rdf:Bag>
+              </bqbiol:isVersionOf>
             </rdf:Description>
           </rdf:RDF>
         </annotation>
@@ -1507,8 +1516,8 @@
       <parameter sboTerm="SBO:0000147" id="T_C" name="Assay temperature (deg C)" value="30" constant="true"/>
       <parameter id="scale_pH" name="Enable pH scaling (TRUE=1, FALSE=0)" constant="true"/>
       <parameter id="scale_T" name="Enable temperature scaling (TRUE=1, FALSE=0)" constant="true"/>
-      <parameter sboTerm="SBO:0000304" id="pH_ref" value="7.3" units="dimensionless" constant="true"/>
-      <parameter sboTerm="SBO:0000147" id="T_ref" value="30" constant="true"/>
+      <parameter sboTerm="SBO:0000304" id="pH_ref" name="Reference pH" value="7.3" units="dimensionless" constant="true"/>
+      <parameter sboTerm="SBO:0000147" id="T_ref" name="Reference temperature (deg C)" value="30" constant="true"/>
       <parameter sboTerm="SBO:0000025" id="V1_0" name="Ethanol oxidation kcat at pH 7.3, 30 C" value="384" units="per_s" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
@@ -1576,9 +1585,9 @@
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000147" id="Tx" constant="false"/>
+      <parameter sboTerm="SBO:0000147" id="Tx" name="Effective temperature for equilibrium scaling (deg C)" constant="false"/>
       <parameter sboTerm="SBO:0000281" id="Keq" name="Apparent equilibrium constant at assay pH and T" units="dimensionless" constant="false"/>
-      <parameter sboTerm="SBO:0000304" id="pHx" constant="false"/>
+      <parameter sboTerm="SBO:0000304" id="pHx" name="Effective pH for kinetic scaling" constant="false"/>
       <parameter id="fV1" constant="false"/>
       <parameter id="fk1" constant="false"/>
       <parameter id="fV1b" constant="false"/>
@@ -1586,49 +1595,49 @@
       <parameter id="fk8" constant="false"/>
       <parameter id="fV2p" constant="false"/>
       <parameter id="fKiq" constant="false"/>
-      <parameter id="E_V1" value="67" units="kJ_per_mol" constant="true">
+      <parameter id="E_V1" name="Activation energy for V1" value="67" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="50" distrib:valueUpper="84"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_V2" value="48" units="kJ_per_mol" constant="true">
+      <parameter id="E_V2" name="Activation energy for V2" value="48" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="31" distrib:valueUpper="65"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Ka" value="69.2" units="kJ_per_mol" constant="true">
+      <parameter id="E_Ka" name="Effective activation energy for Ka" value="69.2" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="52.2" distrib:valueUpper="86.2"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kb" value="27.3" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kb" name="Effective activation energy for Kb" value="27.3" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="10.3" distrib:valueUpper="44.3"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kp" value="71.3" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kp" name="Effective activation energy for Kp" value="71.3" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="54.3" distrib:valueUpper="88.3"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kq" value="41.8" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kq" name="Effective activation energy for Kq" value="41.8" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="24.8" distrib:valueUpper="58.8"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kiq" value="51.8" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kiq" name="Effective activation energy for Kiq" value="51.8" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="34.8" distrib:valueUpper="68.8"/>

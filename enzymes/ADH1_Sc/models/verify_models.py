@@ -8,6 +8,8 @@ import tellurium as te
 HERE = Path(__file__).resolve().parent
 ANT_FILE = HERE / "ADH1_Sc.ant"
 
+HELPER_SUBMODELS = {"ADH1_species_defs", "ADH1_enzyme_defs"}
+
 EXPECTED_MODELS = [
     # Section 5: Primary consensus models
     "ADH1_Sc",
@@ -48,7 +50,7 @@ def check_unified_antimony() -> None:
     antimony.clearPreviousLoads()
     rc = antimony.loadAntimonyString(txt)
     assert rc != -1, f"Antimony load failed: {antimony.getLastError()}"
-    loaded = [m for m in antimony.getModuleNames() if m != "__main"]
+    loaded = [m for m in antimony.getModuleNames() if m != "__main" and m not in HELPER_SUBMODELS]
     assert set(loaded) == set(EXPECTED_MODELS), (
         f"Model list mismatch: expected {EXPECTED_MODELS}, got {loaded}"
     )
@@ -56,10 +58,11 @@ def check_unified_antimony() -> None:
     for name in EXPECTED_MODELS:
         sbml = antimony.getSBMLString(name)
         assert "<sbml" in sbml and len(sbml) > 200, f"SBML export failed for {name}"
+        assert "_sys0" not in sbml, f"Unexpected submodel prefix _sys0 in {name}"
         empty_units = re.findall(r"<unitDefinition[^>]*/>", sbml)
         assert not empty_units, f"Empty unitDefinitions in {name}: {empty_units}"
         assert "<unitDefinition" in sbml, f"Missing formal SBML units in {name}"
-        assert "sboTerm=" in sbml and "CHEBI:15343" in sbml and 'name="' in sbml, (
+        assert "sboTerm=" in sbml and "CHEBI:15343" in sbml and "C00084" in sbml and 'name="' in sbml, (
             f"Missing display name, SBO term, or CVTerm in {name}"
         )
         if name in ("ADH1_Sc", "ADH1_Sc_constants_only"):
