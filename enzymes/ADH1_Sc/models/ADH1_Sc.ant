@@ -606,38 +606,14 @@ model ADH1_Sc_constants_only(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
 
   Acetaldehyde = 1.0; Ethanol = 10.0; NADH = 0.2; NAD = 1.0; ADH1 = 1e-6;
 
+  // Shared parameter display names and SBO terms are defined in ADH1_Sc (M4) above;
+  // only M0-specific display names and model/reaction CVTerms are listed here.
   ADH_rxn is "Acetaldehyde reduction / ethanol oxidation (ADH1, Stage 1 core)";
-  MW_tetramer_kDa is "ADH1 homotetramer molecular mass (UniProt P00330 + 8 Zn2+)";
-  sites_per_tetramer is "Maximum active sites per ADH1 tetramer";
-  default_occupancy is "Default active-site occupancy fraction (titrated preparations)";
-  site_frac is "Active sites per unit of ADH1 species";
-  pH is "Assay pH"; T_C is "Assay temperature (deg C)";
-  scale_pH is "Enable pH scaling (TRUE=1, FALSE=0)"; scale_T is "Enable temperature scaling (TRUE=1, FALSE=0)";
-  pH_ref is "Reference pH"; T_ref is "Reference temperature (deg C)";
-  pHx is "Effective pH for kinetic scaling"; Tx is "Effective temperature for equilibrium scaling (deg C)";
-  V1_0 is "Ethanol oxidation kcat at pH 7.3, 30 C"; V2_0 is "Acetaldehyde reduction kcat at pH 7.3, 30 C";
-  Ka_0 is "Km for NAD+ at pH 7.3, 30 C"; Kb_0 is "Km for ethanol at pH 7.3, 30 C";
-  Kp_0 is "Km for acetaldehyde at pH 7.3, 30 C"; Kq_0 is "Km for NADH at pH 7.3, 30 C";
-  Kiq_0 is "Dissociation constant for E*NADH at pH 7.3, 30 C";
-  Kib_0 is "Ethanol inhibition constant (M0)"; kb1 is "pH slope of log10(Kib) (0 in M0)";
-  Kib2 is "Partial ethanol inhibition constant (M0)"; Kip is "Acetaldehyde inhibition constant (M0)";
-  Keq0 is "pH-independent equilibrium constant at 25 C, I=0.25 M"; dH_Keq is "Standard reaction enthalpy";
-  Keq is "Apparent equilibrium constant at assay pH and T";
-  E_V1 is "Activation energy for V1"; E_V2 is "Activation energy for V2";
-  E_Ka is "Effective activation energy for Ka"; E_Kb is "Effective activation energy for Kb";
-  E_Kp is "Effective activation energy for Kp"; E_Kq is "Effective activation energy for Kq";
-  E_Kiq is "Effective activation energy for Kiq";
-
-  ADH_rxn.sboTerm = SBO:0000200;
+  Kib_0   is "Ethanol inhibition constant (M0)";
+  kb1     is "pH slope of log10(Kib) (0 in M0)";
+  Kib2    is "Partial ethanol inhibition constant (M0)";
+  Kip     is "Acetaldehyde inhibition constant (M0)";
   ADH_rxn isVersionOf "http://identifiers.org/ec-code/1.1.1.1", "http://identifiers.org/kegg.reaction/R00754", "http://identifiers.org/rhea/25290";
-  pH.sboTerm = SBO:0000304; pH_ref.sboTerm = SBO:0000304; pHx.sboTerm = SBO:0000304;
-  T_C.sboTerm = SBO:0000147; T_ref.sboTerm = SBO:0000147; Tx.sboTerm = SBO:0000147;
-  V1_0.sboTerm = SBO:0000025; V2_0.sboTerm = SBO:0000025; V1.sboTerm = SBO:0000025; V2.sboTerm = SBO:0000025;
-  Ka_0.sboTerm = SBO:0000027; Kb_0.sboTerm = SBO:0000027; Kp_0.sboTerm = SBO:0000027; Kq_0.sboTerm = SBO:0000027;
-  Ka.sboTerm   = SBO:0000027; Kb.sboTerm   = SBO:0000027; Kp.sboTerm   = SBO:0000027; Kq.sboTerm   = SBO:0000027;
-  Kiq_0.sboTerm = SBO:0000282; Kiq.sboTerm = SBO:0000282; Kia.sboTerm = SBO:0000282;
-  Kib_0.sboTerm = SBO:0000261; Kib.sboTerm = SBO:0000261; Kib2.sboTerm = SBO:0000261; Kip.sboTerm = SBO:0000261;
-  Keq0.sboTerm  = SBO:0000281; Keq.sboTerm = SBO:0000281;
   model hasTaxon "http://identifiers.org/taxonomy/4932";
   model isVersionOf "http://identifiers.org/uniprot/P00330", "http://identifiers.org/ec-code/1.1.1.1", "http://identifiers.org/kegg.reaction/R00754", "http://identifiers.org/rhea/25290";
 end

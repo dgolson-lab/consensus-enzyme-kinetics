@@ -1502,92 +1502,92 @@
       </species>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="MW_tetramer_kDa" name="ADH1 homotetramer molecular mass (UniProt P00330 + 8 Zn2+)" value="147" units="kDa" constant="true"/>
-      <parameter id="sites_per_tetramer" name="Maximum active sites per ADH1 tetramer" value="4" units="dimensionless" constant="true"/>
-      <parameter id="default_occupancy" name="Default active-site occupancy fraction (titrated preparations)" value="0.72" units="dimensionless" constant="true">
+      <parameter id="MW_tetramer_kDa" value="147" units="kDa" constant="true"/>
+      <parameter id="sites_per_tetramer" value="4" units="dimensionless" constant="true"/>
+      <parameter id="default_occupancy" value="0.72" units="dimensionless" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.5" distrib:valueUpper="0.9"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="site_frac" name="Active sites per unit of ADH1 species" value="1" units="dimensionless" constant="true"/>
-      <parameter sboTerm="SBO:0000304" id="pH" name="Assay pH" value="7.3" units="dimensionless" constant="true"/>
-      <parameter sboTerm="SBO:0000147" id="T_C" name="Assay temperature (deg C)" value="30" constant="true"/>
-      <parameter id="scale_pH" name="Enable pH scaling (TRUE=1, FALSE=0)" constant="true"/>
-      <parameter id="scale_T" name="Enable temperature scaling (TRUE=1, FALSE=0)" constant="true"/>
-      <parameter sboTerm="SBO:0000304" id="pH_ref" name="Reference pH" value="7.3" units="dimensionless" constant="true"/>
-      <parameter sboTerm="SBO:0000147" id="T_ref" name="Reference temperature (deg C)" value="30" constant="true"/>
-      <parameter sboTerm="SBO:0000025" id="V1_0" name="Ethanol oxidation kcat at pH 7.3, 30 C" value="384" units="per_s" constant="true">
+      <parameter id="site_frac" value="1" units="dimensionless" constant="true"/>
+      <parameter id="pH" value="7.3" units="dimensionless" constant="true"/>
+      <parameter id="T_C" value="30" constant="true"/>
+      <parameter id="scale_pH" constant="true"/>
+      <parameter id="scale_T" constant="true"/>
+      <parameter id="pH_ref" value="7.3" units="dimensionless" constant="true"/>
+      <parameter id="T_ref" value="30" constant="true"/>
+      <parameter id="V1_0" value="384" units="per_s" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="290" distrib:valueUpper="500"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000025" id="V2_0" name="Acetaldehyde reduction kcat at pH 7.3, 30 C" value="2460" units="per_s" constant="true">
+      <parameter id="V2_0" value="2460" units="per_s" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="1600" distrib:valueUpper="3700"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000027" id="Ka_0" name="Km for NAD+ at pH 7.3, 30 C" value="0.153" units="mM" constant="true">
+      <parameter id="Ka_0" value="0.153" units="mM" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.076" distrib:valueUpper="0.31"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000027" id="Kb_0" name="Km for ethanol at pH 7.3, 30 C" value="26.1" units="mM" constant="true">
+      <parameter id="Kb_0" value="26.1" units="mM" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="14" distrib:valueUpper="50"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000027" id="Kp_0" name="Km for acetaldehyde at pH 7.3, 30 C" value="1.2" units="mM" constant="true">
+      <parameter id="Kp_0" value="1.2" units="mM" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.72" distrib:valueUpper="2"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000027" id="Kq_0" name="Km for NADH at pH 7.3, 30 C" value="0.111" units="mM" constant="true">
+      <parameter id="Kq_0" value="0.111" units="mM" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.072" distrib:valueUpper="0.17"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000282" id="Kiq_0" name="Dissociation constant for E*NADH at pH 7.3, 30 C" value="0.0246" units="mM" constant="true">
+      <parameter id="Kiq_0" value="0.0246" units="mM" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.014" distrib:valueUpper="0.044"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000261" id="Kib_0" name="Ethanol inhibition constant (M0)" value="70" units="mM" constant="true"/>
+      <parameter id="Kib_0" name="Ethanol inhibition constant (M0)" value="70" units="mM" constant="true"/>
       <parameter id="kb1" name="pH slope of log10(Kib) (0 in M0)" value="0" units="dimensionless" constant="true"/>
-      <parameter sboTerm="SBO:0000261" id="Kib2" name="Partial ethanol inhibition constant (M0)" value="200" units="mM" constant="true"/>
-      <parameter sboTerm="SBO:0000261" id="Kip" name="Acetaldehyde inhibition constant (M0)" value="1.5" units="mM" constant="true"/>
-      <parameter sboTerm="SBO:0000281" id="Keq0" name="pH-independent equilibrium constant at 25 C, I=0.25 M" value="1.03e-11" units="M" constant="true">
+      <parameter id="Kib2" name="Partial ethanol inhibition constant (M0)" value="200" units="mM" constant="true"/>
+      <parameter id="Kip" name="Acetaldehyde inhibition constant (M0)" value="1.5" units="mM" constant="true"/>
+      <parameter id="Keq0" value="1.03e-11" units="M" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="7e-12" distrib:valueUpper="1.3e-11"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="dH_Keq" name="Standard reaction enthalpy" value="47" units="kJ_per_mol" constant="true">
+      <parameter id="dH_Keq" value="47" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="44" distrib:valueUpper="50"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000147" id="Tx" name="Effective temperature for equilibrium scaling (deg C)" constant="false"/>
-      <parameter sboTerm="SBO:0000281" id="Keq" name="Apparent equilibrium constant at assay pH and T" units="dimensionless" constant="false"/>
-      <parameter sboTerm="SBO:0000304" id="pHx" name="Effective pH for kinetic scaling" constant="false"/>
+      <parameter id="Tx" constant="false"/>
+      <parameter id="Keq" units="dimensionless" constant="false"/>
+      <parameter id="pHx" constant="false"/>
       <parameter id="fV1" constant="false"/>
       <parameter id="fk1" constant="false"/>
       <parameter id="fV1b" constant="false"/>
@@ -1595,64 +1595,64 @@
       <parameter id="fk8" constant="false"/>
       <parameter id="fV2p" constant="false"/>
       <parameter id="fKiq" constant="false"/>
-      <parameter id="E_V1" name="Activation energy for V1" value="67" units="kJ_per_mol" constant="true">
+      <parameter id="E_V1" value="67" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="50" distrib:valueUpper="84"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_V2" name="Activation energy for V2" value="48" units="kJ_per_mol" constant="true">
+      <parameter id="E_V2" value="48" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="31" distrib:valueUpper="65"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Ka" name="Effective activation energy for Ka" value="69.2" units="kJ_per_mol" constant="true">
+      <parameter id="E_Ka" value="69.2" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="52.2" distrib:valueUpper="86.2"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kb" name="Effective activation energy for Kb" value="27.3" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kb" value="27.3" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="10.3" distrib:valueUpper="44.3"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kp" name="Effective activation energy for Kp" value="71.3" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kp" value="71.3" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="54.3" distrib:valueUpper="88.3"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kq" name="Effective activation energy for Kq" value="41.8" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kq" value="41.8" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="24.8" distrib:valueUpper="58.8"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter id="E_Kiq" name="Effective activation energy for Kiq" value="51.8" units="kJ_per_mol" constant="true">
+      <parameter id="E_Kiq" value="51.8" units="kJ_per_mol" constant="true">
         <distrib:listOfUncertainties>
           <distrib:uncertainty>
             <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="34.8" distrib:valueUpper="68.8"/>
           </distrib:uncertainty>
         </distrib:listOfUncertainties>
       </parameter>
-      <parameter sboTerm="SBO:0000025" id="V1" units="per_s" constant="false"/>
-      <parameter sboTerm="SBO:0000025" id="V2" units="per_s" constant="false"/>
-      <parameter sboTerm="SBO:0000027" id="Ka" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000027" id="Kb" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000027" id="Kp" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000027" id="Kq" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000282" id="Kiq" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000282" id="Kia" units="mM" constant="false"/>
-      <parameter sboTerm="SBO:0000261" id="Kib" units="mM" constant="false"/>
+      <parameter id="V1" units="per_s" constant="false"/>
+      <parameter id="V2" units="per_s" constant="false"/>
+      <parameter id="Ka" units="mM" constant="false"/>
+      <parameter id="Kb" units="mM" constant="false"/>
+      <parameter id="Kp" units="mM" constant="false"/>
+      <parameter id="Kq" units="mM" constant="false"/>
+      <parameter id="Kiq" units="mM" constant="false"/>
+      <parameter id="Kia" units="mM" constant="false"/>
+      <parameter id="Kib" units="mM" constant="false"/>
     </listOfParameters>
     <listOfInitialAssignments>
       <initialAssignment symbol="scale_pH">
@@ -1971,7 +1971,7 @@
       </assignmentRule>
     </listOfRules>
     <listOfReactions>
-      <reaction metaid="ADH1_Sc_constants_only.ADH_rxn" sboTerm="SBO:0000200" id="ADH_rxn" name="Acetaldehyde reduction / ethanol oxidation (ADH1, Stage 1 core)" reversible="true">
+      <reaction metaid="ADH1_Sc_constants_only.ADH_rxn" id="ADH_rxn" name="Acetaldehyde reduction / ethanol oxidation (ADH1, Stage 1 core)" reversible="true">
         <annotation>
           <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
             <rdf:Description rdf:about="#ADH1_Sc_constants_only.ADH_rxn">
