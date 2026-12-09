@@ -2,10 +2,9 @@
 // ADH1_Sc_constants_only.ant -- literature model of yeast alcohol dehydrogenase 1
 // (EC 1.1.1.1; UniProt P00330). Built from the curated sources in data/sources/.
 //
-// >>> FOR SIMULATION USE ADH1_Sc.ant. <<< This file is the intermediate step: the core fitted to published
-//   kinetic constants only. ADH1_Sc.ant keeps this core and refits the inhibition terms to published rate
-//   curves. This file is kept as that record, for the single-paper sets below, and because
-//   ADH1_Evelyn_v3.ant was fitted with it. Renamed 2026-12-05 (was ADH1_Sc_Literature_Consensus.ant).
+//   This file is the intermediate step: the core fitted to published
+//   kinetic constants only. ADH1_Sc.ant (the final consensus model) keeps this core and 
+//   refits the inhibition terms to published rate curves. This file is kept as that record, for the single-paper sets below. 
 //
 //   Acetaldehyde + NADH + H+  <->  Ethanol + NAD+
 //
@@ -37,7 +36,7 @@
 // HALDANE. Kia (NAD+ dissociation) is computed from the other constants and Keq, so every
 //   set reaches the same equilibrium. Kia is the constant the literature agrees on least.
 //
-// KNOWN LIMITS (survey sections 3.7 and 4, conflict 15)
+// KNOWN LIMITS 
 //   Ethanol inhibits V2 only partly [Dickenson & Dickinson 1978, ADH377]. Only ADH1_Sc_constants_only
 //   includes this; the other sets overestimate inhibition above about 200 mM ethanol.
 //   Temperature was measured only at pH 7.05, so pH and temperature are assumed independent.
