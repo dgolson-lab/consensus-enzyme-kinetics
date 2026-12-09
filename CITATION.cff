@@ -1,8 +1,16 @@
 cff-version: 1.2.0
-message: "If you use these consensus kinetic models, curated datasets, or analysis scripts, please cite the accompanying manuscript and repository."
+message: "If you use these consensus kinetic models, curated datasets, or analysis scripts, please cite the accompanying manuscript and archival Zenodo record."
 title: "Consensus Enzyme Kinetics: Curated Literature Datasets and Thermodynamically Consistent Kinetic Models"
 version: "0.9.0"
 date-released: "2026-12-09"
+doi: "10.5281/zenodo.25022181"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25022181"
+    description: "Zenodo concept DOI (all versions; always resolves to latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25022182"
+    description: "Zenodo archival DOI for release v0.9.0"
 authors:
   - family-names: Olson
     given-names: Daniel G.

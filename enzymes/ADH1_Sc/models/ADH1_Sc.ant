@@ -17,7 +17,7 @@
 // PROVENANCE & ARCHIVAL IDENTIFIERS (self-contained standalone model file)
 //   Manuscript     : Olson (2026), "A consensus kinetic model for yeast ADH1"
 //   GitHub         : https://github.com/dgolson-lab/consensus-enzyme-kinetics
-//   Zenodo DOI     : [pending v1.0.0 archival release]
+//   Zenodo DOI     : https://doi.org/10.5281/zenodo.25022181 (all versions; v0.9.0: 10.5281/zenodo.25022182)
 //   bioRxiv DOI    : [pending preprint submission]
 //   SBML exports   : ADH1_Sc.xml (M4, primary consensus) and
 //                    ADH1_Sc_constants_only.xml (M0, Stage 1 core) [SBML Level 3 Ver. 2]
