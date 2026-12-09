@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created by libAntimony version v2.15.0 with libSBML version 5.20.2. -->
-<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" level="3" version="2">
-  <model metaid="ADH1_Sc_constants_only" id="ADH1_Sc_constants_only">
+<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core" xmlns:distrib="http://www.sbml.org/sbml/level3/version1/distrib/version1" level="3" version="2" distrib:required="true">
+  <model metaid="ADH1_Sc_constants_only" id="ADH1_Sc_constants_only" name="Yeast ADH1 Constants-Only Consensus Model (M0, Stage 1)" substanceUnits="substance" timeUnits="time_unit" volumeUnits="volume" extentUnits="extent">
+    <annotation>
+      <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+        <rdf:Description rdf:about="#ADH1_Sc_constants_only">
+          <bqbiol:hasTaxon>
+            <rdf:Bag>
+              <rdf:li rdf:resource="http://identifiers.org/taxonomy/4932"/>
+            </rdf:Bag>
+          </bqbiol:hasTaxon>
+          <bqbiol:isVersionOf>
+            <rdf:Bag>
+              <rdf:li rdf:resource="http://identifiers.org/uniprot/P00330"/>
+              <rdf:li rdf:resource="http://identifiers.org/ec-code/1.1.1.1"/>
+              <rdf:li rdf:resource="http://identifiers.org/kegg.reaction/R00754"/>
+              <rdf:li rdf:resource="http://identifiers.org/rhea/25290"/>
+            </rdf:Bag>
+          </bqbiol:isVersionOf>
+        </rdf:Description>
+      </rdf:RDF>
+    </annotation>
     <listOfFunctionDefinitions>
       <functionDefinition id="ADH1_arr">
         <math xmlns="http://www.w3.org/1998/Math/MathML">
@@ -1352,43 +1371,214 @@
         </math>
       </functionDefinition>
     </listOfFunctionDefinitions>
+    <listOfUnitDefinitions>
+      <unitDefinition id="substance">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-3" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="volume">
+        <listOfUnits>
+          <unit kind="litre" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="time_unit">
+        <listOfUnits>
+          <unit kind="second" exponent="1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="extent">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-3" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="mM">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="-3" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="M">
+        <listOfUnits>
+          <unit kind="mole" exponent="1" scale="0" multiplier="1"/>
+          <unit kind="litre" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="per_s">
+        <listOfUnits>
+          <unit kind="second" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="kJ_per_mol">
+        <listOfUnits>
+          <unit kind="joule" exponent="1" scale="3" multiplier="1"/>
+          <unit kind="mole" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+      <unitDefinition id="kDa">
+        <listOfUnits>
+          <unit kind="gram" exponent="1" scale="3" multiplier="1"/>
+          <unit kind="mole" exponent="-1" scale="0" multiplier="1"/>
+        </listOfUnits>
+      </unitDefinition>
+    </listOfUnitDefinitions>
     <listOfCompartments>
       <compartment sboTerm="SBO:0000410" id="default_compartment" spatialDimensions="3" size="1" constant="true"/>
     </listOfCompartments>
     <listOfSpecies>
-      <species id="Acetaldehyde" compartment="default_compartment" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
-      <species id="Ethanol" compartment="default_compartment" initialConcentration="10" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
-      <species id="NADH" compartment="default_compartment" initialConcentration="0.2" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
-      <species id="NAD" compartment="default_compartment" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
-      <species id="ADH1" compartment="default_compartment" initialConcentration="1e-06" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false"/>
+      <species metaid="ADH1_Sc_constants_only.Acetaldehyde" sboTerm="SBO:0000247" id="Acetaldehyde" name="Acetaldehyde (total: free + hydrate)" compartment="default_compartment" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.Acetaldehyde">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:15343"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
+      <species metaid="ADH1_Sc_constants_only.Ethanol" sboTerm="SBO:0000247" id="Ethanol" compartment="default_compartment" initialConcentration="10" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.Ethanol">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:16236"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
+      <species metaid="ADH1_Sc_constants_only.NADH" sboTerm="SBO:0000247" id="NADH" compartment="default_compartment" initialConcentration="0.2" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.NADH">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:16908"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
+      <species metaid="ADH1_Sc_constants_only.NAD" sboTerm="SBO:0000247" id="NAD" name="NAD+" compartment="default_compartment" initialConcentration="1" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.NAD">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/chebi/CHEBI:15846"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
+      <species metaid="ADH1_Sc_constants_only.ADH1" sboTerm="SBO:0000297" id="ADH1" name="Yeast ADH1 active-site concentration" compartment="default_compartment" initialConcentration="1e-06" hasOnlySubstanceUnits="false" boundaryCondition="false" constant="false">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.ADH1">
+              <bqbiol:is>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/uniprot/P00330"/>
+                </rdf:Bag>
+              </bqbiol:is>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
+      </species>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="MW_tetramer_kDa" value="147" constant="true"/>
-      <parameter id="sites_per_tetramer" value="4" constant="true"/>
-      <parameter id="default_occupancy" value="0.72" constant="true"/>
-      <parameter id="site_frac" value="1" constant="true"/>
-      <parameter id="pH" value="7.3" constant="true"/>
-      <parameter id="T_C" value="30" constant="true"/>
-      <parameter id="scale_pH" constant="true"/>
-      <parameter id="scale_T" constant="true"/>
-      <parameter id="pH_ref" value="7.3" constant="true"/>
-      <parameter id="T_ref" value="30" constant="true"/>
-      <parameter id="V1_0" value="384" constant="true"/>
-      <parameter id="V2_0" value="2460" constant="true"/>
-      <parameter id="Ka_0" value="0.153" constant="true"/>
-      <parameter id="Kb_0" value="26.1" constant="true"/>
-      <parameter id="Kp_0" value="1.2" constant="true"/>
-      <parameter id="Kq_0" value="0.111" constant="true"/>
-      <parameter id="Kiq_0" value="0.0246" constant="true"/>
-      <parameter id="Kib_0" value="70" constant="true"/>
-      <parameter id="kb1" value="0" constant="true"/>
-      <parameter id="Kib2" value="200" constant="true"/>
-      <parameter id="Kip" value="1.5" constant="true"/>
-      <parameter id="Keq0" value="1.03e-11" constant="true"/>
-      <parameter id="dH_Keq" value="47" constant="true"/>
-      <parameter id="Tx" constant="false"/>
-      <parameter id="Keq" constant="false"/>
-      <parameter id="pHx" constant="false"/>
+      <parameter id="MW_tetramer_kDa" name="ADH1 homotetramer molecular mass (UniProt P00330 + 8 Zn2+)" value="147" units="kDa" constant="true"/>
+      <parameter id="sites_per_tetramer" name="Maximum active sites per ADH1 tetramer" value="4" units="dimensionless" constant="true"/>
+      <parameter id="default_occupancy" name="Default active-site occupancy fraction (titrated preparations)" value="0.72" units="dimensionless" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.5" distrib:valueUpper="0.9"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="site_frac" name="Active sites per unit of ADH1 species" value="1" units="dimensionless" constant="true"/>
+      <parameter sboTerm="SBO:0000304" id="pH" name="Assay pH" value="7.3" units="dimensionless" constant="true"/>
+      <parameter sboTerm="SBO:0000147" id="T_C" name="Assay temperature (deg C)" value="30" constant="true"/>
+      <parameter id="scale_pH" name="Enable pH scaling (TRUE=1, FALSE=0)" constant="true"/>
+      <parameter id="scale_T" name="Enable temperature scaling (TRUE=1, FALSE=0)" constant="true"/>
+      <parameter sboTerm="SBO:0000304" id="pH_ref" value="7.3" units="dimensionless" constant="true"/>
+      <parameter sboTerm="SBO:0000147" id="T_ref" value="30" constant="true"/>
+      <parameter sboTerm="SBO:0000025" id="V1_0" name="Ethanol oxidation kcat at pH 7.3, 30 C" value="384" units="per_s" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="290" distrib:valueUpper="500"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000025" id="V2_0" name="Acetaldehyde reduction kcat at pH 7.3, 30 C" value="2460" units="per_s" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="1600" distrib:valueUpper="3700"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000027" id="Ka_0" name="Km for NAD+ at pH 7.3, 30 C" value="0.153" units="mM" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.076" distrib:valueUpper="0.31"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000027" id="Kb_0" name="Km for ethanol at pH 7.3, 30 C" value="26.1" units="mM" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="14" distrib:valueUpper="50"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000027" id="Kp_0" name="Km for acetaldehyde at pH 7.3, 30 C" value="1.2" units="mM" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.72" distrib:valueUpper="2"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000027" id="Kq_0" name="Km for NADH at pH 7.3, 30 C" value="0.111" units="mM" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.072" distrib:valueUpper="0.17"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000282" id="Kiq_0" name="Dissociation constant for E*NADH at pH 7.3, 30 C" value="0.0246" units="mM" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="0.014" distrib:valueUpper="0.044"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000261" id="Kib_0" name="Ethanol inhibition constant (M0)" value="70" units="mM" constant="true"/>
+      <parameter id="kb1" name="pH slope of log10(Kib) (0 in M0)" value="0" units="dimensionless" constant="true"/>
+      <parameter sboTerm="SBO:0000261" id="Kib2" name="Partial ethanol inhibition constant (M0)" value="200" units="mM" constant="true"/>
+      <parameter sboTerm="SBO:0000261" id="Kip" name="Acetaldehyde inhibition constant (M0)" value="1.5" units="mM" constant="true"/>
+      <parameter sboTerm="SBO:0000281" id="Keq0" name="pH-independent equilibrium constant at 25 C, I=0.25 M" value="1.03e-11" units="M" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="7e-12" distrib:valueUpper="1.3e-11"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="dH_Keq" name="Standard reaction enthalpy" value="47" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="44" distrib:valueUpper="50"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000147" id="Tx" constant="false"/>
+      <parameter sboTerm="SBO:0000281" id="Keq" name="Apparent equilibrium constant at assay pH and T" units="dimensionless" constant="false"/>
+      <parameter sboTerm="SBO:0000304" id="pHx" constant="false"/>
       <parameter id="fV1" constant="false"/>
       <parameter id="fk1" constant="false"/>
       <parameter id="fV1b" constant="false"/>
@@ -1396,22 +1586,64 @@
       <parameter id="fk8" constant="false"/>
       <parameter id="fV2p" constant="false"/>
       <parameter id="fKiq" constant="false"/>
-      <parameter id="E_V1" value="67" constant="true"/>
-      <parameter id="E_V2" value="48" constant="true"/>
-      <parameter id="E_Ka" value="69.2" constant="true"/>
-      <parameter id="E_Kb" value="27.3" constant="true"/>
-      <parameter id="E_Kp" value="71.3" constant="true"/>
-      <parameter id="E_Kq" value="41.8" constant="true"/>
-      <parameter id="E_Kiq" value="51.8" constant="true"/>
-      <parameter id="V1" constant="false"/>
-      <parameter id="V2" constant="false"/>
-      <parameter id="Ka" constant="false"/>
-      <parameter id="Kb" constant="false"/>
-      <parameter id="Kp" constant="false"/>
-      <parameter id="Kq" constant="false"/>
-      <parameter id="Kiq" constant="false"/>
-      <parameter id="Kia" constant="false"/>
-      <parameter id="Kib" constant="false"/>
+      <parameter id="E_V1" value="67" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="50" distrib:valueUpper="84"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_V2" value="48" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="31" distrib:valueUpper="65"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_Ka" value="69.2" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="52.2" distrib:valueUpper="86.2"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_Kb" value="27.3" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="10.3" distrib:valueUpper="44.3"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_Kp" value="71.3" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="54.3" distrib:valueUpper="88.3"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_Kq" value="41.8" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="24.8" distrib:valueUpper="58.8"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter id="E_Kiq" value="51.8" units="kJ_per_mol" constant="true">
+        <distrib:listOfUncertainties>
+          <distrib:uncertainty>
+            <distrib:uncertSpan distrib:type="credibleInterval" distrib:valueLower="34.8" distrib:valueUpper="68.8"/>
+          </distrib:uncertainty>
+        </distrib:listOfUncertainties>
+      </parameter>
+      <parameter sboTerm="SBO:0000025" id="V1" units="per_s" constant="false"/>
+      <parameter sboTerm="SBO:0000025" id="V2" units="per_s" constant="false"/>
+      <parameter sboTerm="SBO:0000027" id="Ka" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000027" id="Kb" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000027" id="Kp" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000027" id="Kq" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000282" id="Kiq" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000282" id="Kia" units="mM" constant="false"/>
+      <parameter sboTerm="SBO:0000261" id="Kib" units="mM" constant="false"/>
     </listOfParameters>
     <listOfInitialAssignments>
       <initialAssignment symbol="scale_pH">
@@ -1730,7 +1962,20 @@
       </assignmentRule>
     </listOfRules>
     <listOfReactions>
-      <reaction id="ADH_rxn" reversible="true">
+      <reaction metaid="ADH1_Sc_constants_only.ADH_rxn" sboTerm="SBO:0000200" id="ADH_rxn" name="Acetaldehyde reduction / ethanol oxidation (ADH1, Stage 1 core)" reversible="true">
+        <annotation>
+          <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:vCard="http://www.w3.org/2001/vcard-rdf/3.0#" xmlns:vCard4="http://www.w3.org/2006/vcard/ns#" xmlns:bqbiol="http://biomodels.net/biology-qualifiers/" xmlns:bqmodel="http://biomodels.net/model-qualifiers/">
+            <rdf:Description rdf:about="#ADH1_Sc_constants_only.ADH_rxn">
+              <bqbiol:isVersionOf>
+                <rdf:Bag>
+                  <rdf:li rdf:resource="http://identifiers.org/ec-code/1.1.1.1"/>
+                  <rdf:li rdf:resource="http://identifiers.org/kegg.reaction/R00754"/>
+                  <rdf:li rdf:resource="http://identifiers.org/rhea/25290"/>
+                </rdf:Bag>
+              </bqbiol:isVersionOf>
+            </rdf:Description>
+          </rdf:RDF>
+        </annotation>
         <listOfReactants>
           <speciesReference species="Acetaldehyde" stoichiometry="1" constant="true"/>
           <speciesReference species="NADH" stoichiometry="1" constant="true"/>

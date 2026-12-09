@@ -1,5 +1,6 @@
 """Validate the unified Antimony file (ADH1_Sc.ant) and exported SBML (.xml) models."""
 from pathlib import Path
+import re
 import antimony
 import numpy as np
 import tellurium as te
@@ -35,12 +36,13 @@ def check_unified_antimony() -> None:
 
     # 1. Confirm te.loada loads *ADH1_Sc as the default main model
     r_def = te.loada(txt)
-    assert r_def.getModel().getModelName() == "ADH1_Sc", (
-        f"Expected default model 'ADH1_Sc', got '{r_def.getModel().getModelName()}'"
+    expected_name = "Yeast ADH1 Consensus Kinetic Model (M4, Final)"
+    assert r_def.getModel().getModelName() == expected_name, (
+        f"Expected default model '{expected_name}', got '{r_def.getModel().getModelName()}'"
     )
     res_def = r_def.simulate(0, 1.0, 21)
     assert np.all(np.isfinite(res_def)), "Non-finite simulation output in default ADH1_Sc"
-    print("  [OK] Default te.loada('ADH1_Sc.ant') -> ADH1_Sc")
+    print(f"  [OK] Default te.loada('ADH1_Sc.ant') -> ADH1_Sc ({expected_name})")
 
     # 2. Load every model in ADH1_Sc.ant via libAntimony, export SBML, and simulate
     antimony.clearPreviousLoads()
@@ -54,6 +56,16 @@ def check_unified_antimony() -> None:
     for name in EXPECTED_MODELS:
         sbml = antimony.getSBMLString(name)
         assert "<sbml" in sbml and len(sbml) > 200, f"SBML export failed for {name}"
+        empty_units = re.findall(r"<unitDefinition[^>]*/>", sbml)
+        assert not empty_units, f"Empty unitDefinitions in {name}: {empty_units}"
+        assert "<unitDefinition" in sbml, f"Missing formal SBML units in {name}"
+        assert "sboTerm=" in sbml and "CHEBI:15343" in sbml and 'name="' in sbml, (
+            f"Missing display name, SBO term, or CVTerm in {name}"
+        )
+        if name in ("ADH1_Sc", "ADH1_Sc_constants_only"):
+            assert "credibleInterval" in sbml and "P00330" in sbml and "rhea/25290" in sbml, (
+                f"Missing credibleInterval or core CVTerms in {name}"
+            )
         r = te.loadSBMLModel(sbml)
         res = r.simulate(0, 1.0, 21)
         assert np.all(np.isfinite(res)), f"Non-finite simulation output in {name}"
