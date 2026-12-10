@@ -663,6 +663,7 @@ def build_dickenson1978():
     )
 
     # 4d) Fig. 5 (phi'2,app vs [EtOH] -> linear Ki2 at 4 pH values, multi-axis)
+    # Anchor intercept at ethanol-free phi'2 (measured independently at [EtOH]=0; tiny 1-2% of right axis)
     p5_list = [p for p in calib["panels"] if p["panel"].startswith("Fig. 5")]
     crop5 = p5_list[0]["crop"]
     img5 = render_page(p5_list[0]["image"])[crop5[1]:crop5[3], crop5[0]:crop5[2]]
@@ -670,26 +671,28 @@ def build_dickenson1978():
     series_items, y_obs, y_pred, qa_rows = [], [], [], []
     for idx, pdef in enumerate(p5_list):
         ser = pdef["match"]["series"]
-        sub = [r for r in rows_all if r["experiment"] == "Fig5" and r["series"] == ser]
+        sub = sorted([r for r in rows_all if r["experiment"] == "Fig5" and r["series"] == ser], key=lambda r: float(r["plot_x"]))
         ph = float(sub[0]["pH"])
         xs = np.array([float(r["plot_x"]) for r in sub])  # M
         ys = np.array([float(r["plot_y"]) for r in sub])
-        m, b = np.polyfit(xs, ys, 1, w=1.0 / ys)
-        ki2_mM = (b / m) * 1000.0
-        y_obs.extend(ys.tolist()); y_pred.extend((b + m * xs).tolist())
+        # Unweighted OLS anchored at digitized x=0 point y0 so low-y cluster doesn't distort high-EtOH slope
+        y0 = ys[0]
+        m = float(np.sum(xs * (ys - y0)) / np.sum(xs ** 2))
+        ki2_mM = (y0 / m) * 1000.0
+        y_obs.extend(ys.tolist()); y_pred.extend((y0 + m * xs).tolist())
         qa_rows.append((f"Ki2 (pH {ph:g})", f"{ki2_mM:.1f} mM", f"{printed_ki2[ph]:.0f} mM", *pct_str(ki2_mM, printed_ki2[ph])))
         series_items.append({
             "color": COLORS[idx % len(COLORS)],
             "label": f"pH {ph:g}",
             "pts_px": data_to_px(pdef["affine"], xs, ys, crop5),
-            "curve_px": data_to_px(pdef["affine"], x_grid, b + m * x_grid, crop5),
+            "curve_px": data_to_px(pdef["affine"], x_grid, y0 + m * x_grid, crop5),
         })
     save_qa_figure(
         folder / "overlays/Dickenson1978_overlay_Fig5.png",
         "Dickenson & Dickinson (1978) — Fig. 5",
         "Dickenson & Dickinson (1978), Fig. 5, p. 618\nphi'2,app vs. [EtOH], pH 5.95–9.0, 25 °C",
         img5, crop5, series_items, qa_rows,
-        "Linear fit phi'2,app = phi'2 * (1 + [EtOH]/Ki2)",
+        "Origin-anchored OLS: phi'2,app = phi'2(0)*(1 + [EtOH]/Ki2)",
         rms_rel_pct(np.array(y_obs), np.array(y_pred)), len(y_obs),
     )
 
