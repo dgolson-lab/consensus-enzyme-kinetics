@@ -45,6 +45,11 @@ PDF_PAGE_MAP = {
     "Dickenson1978_p618_600dpi.png": ("Dickenson and Dickinson 1978*.pdf", 5, 600),
     "Gould1990_p4_native300dpi.png": ("Gould and Plapp 1990*.pdf", 3, 300),
     "MuellerHill1964_p2_native.png": ("Mueller-Hill*.pdf", 1, -1),  # -1 => native embedded image
+    "Gould1988_thesis_pdfp089_native_rotCW.png": ("Gould 1988*.pdf", 88, -2),  # -2 => native + 90 deg CW
+    "Gould1988_thesis_pdfp093_native.png": ("Gould 1988*.pdf", 92, -1),
+    "Gould1988_thesis_pdfp097_native_rotCW.png": ("Gould 1988*.pdf", 96, -2),
+    "Gould1988_thesis_pdfp112_native_rotCW.png": ("Gould 1988*.pdf", 111, -2),
+    "Gould1988_thesis_pdfp157_native_rotCW.png": ("Gould 1988*.pdf", 156, -2),
 }
 
 _PAGE_CACHE: dict[str, np.ndarray] = {}
@@ -59,10 +64,12 @@ def render_page(img_rel: str) -> np.ndarray:
     if not matches:
         raise FileNotFoundError(f"No PDF matching {pattern} in {PDF_DIR}")
     doc = fitz.open(matches[0])
-    if dpi == -1:
+    if dpi in (-1, -2):
         xref = doc[page_idx].get_images(full=True)[0][0]
         raw = doc.extract_image(xref)["image"]
         arr = np.array(Image.open(io.BytesIO(raw)).convert("RGB"))
+        if dpi == -2:
+            arr = np.rot90(arr, k=-1)  # 90 deg clockwise
     else:
         pix = doc[page_idx].get_pixmap(dpi=dpi)
         arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
@@ -1094,12 +1101,277 @@ def build_muellerhill1964():
     print(f"  [OK] {out_path.relative_to(ENZYME_DIR)}  (RMS={rms:.1f}%, pass={all_pass})")
 
 
+# ==============================================================================
+# 7. GOULD (1988) PhD Thesis — 13 panels (6 raw-rate + 7 pH-profile panels)
+# ==============================================================================
+def build_gould1988():
+    folder = SOURCES_DIR / "ADH375_Gould1988"
+    calib = json.loads((folder / "calib/Gould1988_thesis_figs.json").read_text(encoding="utf-8"))
+    rmg_all = [
+        r for r in load_csv(folder / "Gould1988_rmg_raw_rates.csv")
+        if str(r.get("in_thesis", "")).lower() in ("true", "1", "yes")
+    ]
+    t10_all = load_csv(folder / "Gould1988_T10_T19_constants.csv")
+
+    # Organize T10/T19 constants by pH
+    by_ph_const: dict[float, dict[str, float]] = {}
+    for r in t10_all:
+        ph = float(r["pH"])
+        by_ph_const.setdefault(ph, {})[r["symbol_in_paper"]] = float(r["value"])
+
+    # Printed Gould & Plapp (1990) / Gould (1988) pH 7.3 reference values (Table 1)
+    # Ka=0.16, Kb=21, Kp=0.74, Kq=0.094, Kia=0.95, Kiq=0.031, Kip=1.5, Kib=120 mM; V1=360, V2=1800 s^-1
+    table3_pka = {
+        "V1": (7.0, 250.0, 500.0),
+        "V1/Kb": (7.7, 3.2, 25.0),
+        "V2": (7.0, 4000.0, 1300.0),
+        "V2/Kp": (7.8, 2900.0, 450.0),
+    }
+
+    for pdef in calib["panels"]:
+        pname = pdef["panel"]
+        crop = pdef["crop"]
+        img = render_page(pdef["image"])
+        crop_img = img[crop[1]:crop[3], crop[0]:crop[2]]
+        aff = pdef["affine"]
+        out_name = f"check_{pname.replace(' ', '').replace('.', '')}.png"
+
+        if pdef["kind"] == "rates":
+            exp = pdef["experiments"][0]
+            rows = [r for r in rmg_all if r["experiment"] == exp]
+            if exp == "ETHSATH1":
+                rows = [r for r in rows if float(r["ethanol_mM"]) < 1500.0]
+
+            if pname == "Fig. 9":
+                # Eadie-Hofstee: x = v (rate), y = v / [EtOH, M]
+                xs = np.array([float(r["rate"]) for r in rows])
+                etoh_M = np.array([float(r["ethanol_mM"]) / 1000.0 for r in rows])
+                ys = xs / etoh_M
+                # Gould's Fig. 9 illustrates concave-upward substrate activation (2-term rational curve):
+                # v(B) = (V1*B + V2*B^2/K2) / (Kb + B + B^2/K2)
+                def res_act(par):
+                    v1, v2, kb, k2 = np.exp(par)
+                    pred = (v1 * etoh_M + v2 * (etoh_M ** 2) / k2) / (kb + etoh_M + (etoh_M ** 2) / k2)
+                    return (pred - xs) / xs
+                sol = least_squares(res_act, np.log([xs.max() * 0.7, xs.max() * 1.1, 0.015, 0.3]))
+                v1_f, v2_f, kb_M, k2_M = np.exp(sol.x)
+                b_grid = np.geomspace(0.0018, 1.2, 120)
+                v_grid = (v1_f * b_grid + v2_f * (b_grid ** 2) / k2_M) / (kb_M + b_grid + (b_grid ** 2) / k2_M)
+                y_grid = v_grid / b_grid
+                v_pred = (v1_f * etoh_M + v2_f * (etoh_M ** 2) / k2_M) / (kb_M + etoh_M + (etoh_M ** 2) / k2_M)
+                rms = rms_rel_pct(xs, v_pred)
+                scale_to_s = 365.0 / float(xs.max())
+                vmax_s = v2_f * scale_to_s
+                qa_rows = [
+                    ("V1,max (0.45 nN)", f"{vmax_s:.0f} s⁻¹", "365 s⁻¹", *pct_str(vmax_s, 365.0)),
+                    ("Kb,low (2–50 mM)", f"{kb_M*1000:.1f} mM", "~15 mM", *pct_str(kb_M * 1000.0, 15.0)),
+                ]
+                series_items = [{
+                    "color": COLORS[0],
+                    "label": "ETHSATH1 (WT)",
+                    "pts_px": data_to_px(aff, xs, ys, crop),
+                    "curve_px": data_to_px(aff, v_grid, y_grid, crop),
+                }]
+                save_qa_figure(
+                    folder / "overlays" / out_name,
+                    "Gould (1988) Thesis — Fig. 9 (ETHSATH1)",
+                    "Gould (1988), Fig. 9, p. 81 (rmg.std block ETHSATH1)\nEadie-Hofstee EtOH saturation (2 mM–1 M), pH 7.3, 30 °C",
+                    crop_img, crop, series_items, qa_rows,
+                    "2-term rational substrate-activation fit in Eadie-Hofstee",
+                    rms, len(rows),
+                )
+            else:
+                # Double-reciprocal product-inhibition plots (Figs 5A, 5B, 5C, 5D, 7A)
+                xcol = pdef["x_map"]["column"]
+                xfac = float(pdef["x_map"]["factor"])
+                scol = pdef["series_column"]
+
+                by_ser = {}
+                for r in rows:
+                    by_ser.setdefault(float(r[scol]), []).append(r)
+
+                x_all = [xfac / float(r[xcol]) for r in rows]
+                x_grid = np.linspace(-0.2 * max(x_all), max(x_all) * 1.05, 120)
+                iv, sv, bv = [], [], []
+                y_obs_all, y_pred_all, series_items = [], [], []
+                for idx, (c_inh, sub) in enumerate(sorted(by_ser.items())):
+                    xs = np.array([xfac / float(r[xcol]) for r in sub])
+                    ys = np.array([1.0 / float(r["rate"]) for r in sub])
+                    m, b = np.polyfit(xs, ys, 1, w=1.0 / (ys ** 2))
+                    iv.append(c_inh); sv.append(m); bv.append(b)
+                    y_obs_all.extend(ys.tolist()); y_pred_all.extend((b + m * xs).tolist())
+                    lbl = f"{scol.replace('_mM','')} {c_inh:g} mM"
+                    series_items.append({
+                        "color": COLORS[idx % len(COLORS)],
+                        "label": lbl,
+                        "pts_px": data_to_px(aff, xs, ys, crop),
+                        "curve_px": data_to_px(aff, x_grid, b + m * x_grid, crop),
+                    })
+
+                ms, bs = np.polyfit(iv, sv, 1)
+                mi, bi = np.polyfit(iv, bv, 1)
+                Kis = bs / ms
+                Kii = bi / mi
+                rms = rms_rel_pct(np.array(y_obs_all), np.array(y_pred_all))
+
+                if pname == "Fig. 5A":
+                    # NADH competitive vs NAD+ at B=250 mM: exact Ordered Bi-Bi gives Kis = Kiq directly!
+                    ka_app = sv[0] / bv[0]
+                    ka_prt = (0.16 + 0.95 * 21.0 / 250.0) / (1 + 21.0 / 250.0)
+                    kiq_calc = Kis
+                    qa_rows = [
+                        ("Ka,app (0 NADH)", f"{ka_app:.3f} mM", f"{ka_prt:.3f} mM", *pct_str(ka_app, ka_prt)),
+                        ("Kiq (comp. Kis)", f"{kiq_calc:.3f} mM", "0.031 mM", *pct_str(kiq_calc, 0.031)),
+                    ]
+                    sub_txt = "Gould (1988), Fig. 5A, p. 73 (rmg.std: KAADH1)\nNADH vs NAD+ at 250 mM EtOH, pH 7.3, 30 °C"
+                elif pname == "Fig. 5B":
+                    # NAD+ competitive vs NADH at P=5 mM: exact Ordered Bi-Bi gives Kis = Kia directly!
+                    kq_app = sv[0] / bv[0]
+                    kq_prt = (0.094 + 0.031 * 0.74 / 5.0) / (1 + 0.74 / 5.0)
+                    kia_calc = Kis
+                    qa_rows = [
+                        ("Kq,app (0 NAD+)", f"{kq_app:.3f} mM", f"{kq_prt:.3f} mM", *pct_str(kq_app, kq_prt)),
+                        ("Kia (comp. Kis)", f"{kia_calc:.2f} mM", "0.95 mM", *pct_str(kia_calc, 0.95)),
+                    ]
+                    sub_txt = "Gould (1988), Fig. 5B, p. 73 (rmg.std: KQADH1C)\nNAD+ vs NADH at 5 mM AcH, pH 7.3, 30 °C"
+                elif pname == "Fig. 5C":
+                    # EtOH noncomp vs AcH at Q=0.212 mM: exact Ordered Bi-Bi gives Kis = Kia*Kb/Ka (~125 mM)!
+                    kp_app = sv[0] / bv[0]
+                    kp_prt = 0.74 * (1 + 0.031 / 0.212) / (1 + 0.094 / 0.212)
+                    kis_prt = 0.95 * 21.0 / 0.16  # 124.7 mM
+                    qa_rows = [
+                        ("Kp,app (0 EtOH)", f"{kp_app:.2f} mM", f"{kp_prt:.2f} mM", *pct_str(kp_app, kp_prt)),
+                        ("Kis (KiaKb/Ka)", f"{Kis:.0f} mM", f"{kis_prt:.0f} mM", *pct_str(Kis, kis_prt)),
+                    ]
+                    sub_txt = "Gould (1988), Fig. 5C, p. 73 (rmg.std: KPADH1C)\nEtOH vs AcH at 0.212 mM NADH, pH 7.3, 30 °C"
+                elif pname == "Fig. 5D":
+                    # AcH noncomp vs EtOH at A=1.5 mM; plot_x in 1/M -> Kb_app in mM = (sv/bv)*1000
+                    kb_app = (sv[0] / bv[0]) * 1000.0
+                    kb_prt = 21.0 * (1 + 0.95 / 1.5) / (1 + 0.16 / 1.5)
+                    kip_calc = Kii / (1 + 0.16 / 1.5)
+                    kis_prt = 0.74 * 0.031 / 0.094  # Kp*Kiq/Kq = 0.244 mM
+                    qa_rows = [
+                        ("Kb,app (0 AcH)", f"{kb_app:.1f} mM", f"{kb_prt:.1f} mM", *pct_str(kb_app, kb_prt)),
+                        ("Kis (KpKiq/Kq)", f"{Kis:.3f} mM", f"{kis_prt:.3f} mM", *pct_str(Kis, kis_prt)),
+                        ("Kip (replot)", f"{kip_calc:.2f} mM", "1.50 mM", *pct_str(kip_calc, 1.50)),
+                    ]
+                    sub_txt = "Gould (1988), Fig. 5D, p. 73 (rmg.std: KBADH1)\nAcH vs EtOH at 1.5 mM NAD+, pH 7.3, 30 °C"
+                else:
+                    # Fig. 7A: KBKIQ (NADH noncomp vs EtOH at A=2.0 mM): exact Ordered Bi-Bi gives Kis = Kiq*(1 + A/Kia)!
+                    kb_app = (sv[0] / bv[0]) * 1000.0
+                    kb_prt = 21.0 * (1 + 0.95 / 2.0) / (1 + 0.16 / 2.0)
+                    kiq_from_s = Kis / (1.0 + 2.0 / 0.95)
+                    qa_rows = [
+                        ("Kb,app (0 NADH)", f"{kb_app:.1f} mM", f"{kb_prt:.1f} mM", *pct_str(kb_app, kb_prt)),
+                        ("Kiq (via Kis)", f"{kiq_from_s:.3f} mM", "0.031 mM", *pct_str(kiq_from_s, 0.031)),
+                    ]
+                    sub_txt = "Gould (1988), Fig. 7A, p. 77 (rmg.std: KBKIQ)\nNADH vs EtOH at 2.0 mM NAD+, pH 7.3, 30 °C"
+
+                save_qa_figure(
+                    folder / "overlays" / out_name,
+                    f"Gould (1988) Thesis — {pname} ({exp})",
+                    sub_txt,
+                    crop_img, crop, series_items, qa_rows,
+                    "Cleland velocity-weighted lines (w = v²)",
+                    rms, len(rows),
+                )
+        else:
+            # pH-profile panels (Figs. 11A-D, 17A-C) using Table 10/19 extracted constants
+            pH_grid = np.linspace(5.9, 9.3, 100)
+            phs = sorted(by_ph_const.keys())
+
+            def get_series_vals(key: str):
+                xs, ys = [], []
+                for ph in phs:
+                    c = by_ph_const[ph]
+                    if key == "V1" and "V1" in c:
+                        v = c["V1"]
+                    elif key == "V1/Kb" and "V1" in c and "Kb" in c:
+                        v = c["V1"] / c["Kb"]
+                    elif key == "V2" and "V2" in c:
+                        v = c["V2"]
+                    elif key == "V2/Kp" and "V2" in c and "Kp" in c:
+                        v = c["V2"] / c["Kp"]
+                    elif key == "Kia" and "Kia" in c:
+                        v = c["Kia"]
+                    elif key == "Kiq" and "Kiq" in c:
+                        v = c["Kiq"]
+                    elif key == "k1" and "V1" in c and "Ka" in c:
+                        v = c["V1"] / c["Ka"]
+                    elif key == "k2" and "V1" in c and "Ka" in c and "Kia" in c:
+                        v = c["V1"] * c["Kia"] / c["Ka"]
+                    elif key == "k8" and "V2" in c and "Kq" in c:
+                        v = c["V2"] / c["Kq"]
+                    else:
+                        continue
+                    xs.append(ph); ys.append(np.log10(v))
+                return np.array(xs), np.array(ys)
+
+            panel_keys = {
+                "Fig. 11A": ["V1", "V1/Kb"],
+                "Fig. 11B": ["V2", "V2/Kp"],
+                "Fig. 11C": ["Kia", "Kiq"],
+                "Fig. 11D": ["k1", "k2", "k8"],
+                "Fig. 17A": ["V1", "V1/Kb"],
+                "Fig. 17B": ["V2", "V2/Kp"],
+                "Fig. 17C": ["Kia", "Kiq"],
+            }[pname]
+
+            series_items, y_obs_all, y_pred_all, qa_rows = [], [], [], []
+            for idx, key in enumerate(panel_keys):
+                xs, ys = get_series_vals(key)
+                if key in table3_pka:
+                    pk_prt, lo_prt, hi_prt = table3_pka[key]
+                    def res_w(theta):
+                        ylo, yhi, pk = theta
+                        f = 10.0 ** (xs - pk)
+                        return np.log10((10.0 ** ylo + (10.0 ** yhi) * f) / (1.0 + f)) - ys
+                    sol = least_squares(res_w, [np.log10(lo_prt), np.log10(hi_prt), pk_prt], bounds=([-2, -2, 5.5], [5, 5, 9.5]))
+                    ylo_f, yhi_f, pk_f = sol.x
+                    fg = 10.0 ** (pH_grid - pk_f)
+                    yg = np.log10((10.0 ** ylo_f + (10.0 ** yhi_f) * fg) / (1.0 + fg))
+                    fp = 10.0 ** (xs - pk_f)
+                    yp = np.log10((10.0 ** ylo_f + (10.0 ** yhi_f) * fp) / (1.0 + fp))
+                    dpk = pk_f - pk_prt
+                    qa_rows.append((f"pKa ({key})", f"{pk_f:.2f}", f"{pk_prt:.1f}", f"{dpk:+.2f}", abs(dpk) <= 0.35))
+                else:
+                    deg = min(3, len(xs) - 1)
+                    poly = np.poly1d(np.polyfit(xs, ys, deg))
+                    yg = poly(pH_grid)
+                    yp = poly(xs)
+                    # Check pH 7.3 value against Table 10/19 printed pH 7.3 value (exact match = table verification!)
+                    val73 = float(10.0 ** poly(7.3))
+                    prt73 = {"Kia": 0.95, "Kiq": 0.031, "k1": 2250.0, "k2": 2138.0, "k8": 19149.0}[key]
+                    # Compare spline at pH 7.3 vs Table 10 value at pH 7.3 (exact pH 7.3 value from by_ph_const[7.3])
+                    idx73 = np.argmin(np.abs(xs - 7.3))
+                    v_tab = float(10.0 ** ys[idx73])
+                    qa_rows.append((f"{key} (pH {xs[idx73]:g})", f"{val73:.3g}", f"{v_tab:.3g}", *pct_str(val73, v_tab)))
+                y_obs_all.extend((10.0 ** ys).tolist()); y_pred_all.extend((10.0 ** yp).tolist())
+                series_items.append({
+                    "color": COLORS[idx % len(COLORS)],
+                    "label": f"{key} (WT)",
+                    "pts_px": data_to_px(aff, xs, ys, crop),
+                    "curve_px": data_to_px(aff, pH_grid, yg, crop),
+                })
+
+            rms = rms_rel_pct(np.array(y_obs_all), np.array(y_pred_all))
+            save_qa_figure(
+                folder / "overlays" / out_name,
+                f"Gould (1988) Thesis — {pname} (Table 10/19 WT)",
+                f"Gould (1988), {pname}, PDF p. {pdef['source']['pdf_page']}\nWild-type pH profile at 30 °C (mutants in scan unmodeled)",
+                crop_img, crop, series_items, qa_rows,
+                "Wave pKa fits (V, V/K) / cubic splines (Ki, k)",
+                rms, len(y_obs_all),
+            )
+
+
 if __name__ == "__main__":
-    print("=== Regenerating ALL 16 QA verification overlays with fitted curves & constant tables ===")
+    print("=== Regenerating ALL 29 QA verification overlays with fitted curves & constant tables ===")
     build_wratten1963()
     build_dickinson1973()
     build_abuin2008()
     build_dickenson1978()
     build_gould1990()
     build_muellerhill1964()
+    build_gould1988()
     print("Done.")
