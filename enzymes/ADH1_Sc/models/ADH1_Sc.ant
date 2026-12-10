@@ -377,7 +377,7 @@ end
 //   - M4 (ADH1_Sc, DEFAULT RECOMMENDED MODEL): Stage 2 final consensus model. Keeps the
 //     EXACT SAME Stage 1 core, pH splines, activation energies, and Haldane Keq as M0,
 //     and refits the five inhibition parameters (Kib_0, pH slope kb1, Kib2, Kip, and
-//     dead-end E*EtOH binding Keb) globally to digitized literature rate curves
+//     phenomenological high-ethanol inhibition constant Keb) globally to digitized rate curves
 //     [WC63, DM73, DD78, Ab08] (analysis/06_global_refit/fit_inhibition.py, "consensus|M4"):
 //
 //       Parameter   M0 (ADH1_Sc_constants_only)   M4 (ADH1_Sc, final)
@@ -409,8 +409,8 @@ model *ADH1_Sc(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   default_occupancy  = 0.72 dimensionless;  default_occupancy.credibleInterval = {0.50, 0.90};
   site_frac          = 1 dimensionless;
 
-  // ---------- conditions & scaling flags ----------
-  pH = 7.3 dimensionless;  T_C = 30;
+  // ---------- conditions & scaling flags (valid domain: pH 6.0-9.2, T_C 15-43 deg C) ----------
+  pH = 7.3 dimensionless;  T_C = 30;  // do not extrapolate outside pH 6.0-9.2 or 15-43 deg C
   scale_pH = TRUE;         scale_T = TRUE;
 
   // ---------- 1. consensus core constants at pH 7.3, 30 deg C (identical to M0) ----------
@@ -555,6 +555,7 @@ model ADH1_Sc_constants_only(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   default_occupancy  = 0.72 dimensionless;  default_occupancy.credibleInterval = {0.50, 0.90};
   site_frac          = 1 dimensionless;
 
+  // Valid domain: pH 6.0-9.2, T_C 15-43 deg C (do not extrapolate outside this range)
   pH = 7.3 dimensionless;  T_C = 30;
   scale_pH = TRUE;         scale_T = TRUE;
 
