@@ -1,67 +1,67 @@
-study,lab,ref_id,T_C,pH,direction,V,Kc,Ks,Kd,buffer,source,flag,in_fit
-Dickenson 1975,Hull,ADH010,25.0,5.95,red,3704.0,0.05185,0.6963,0.005851,I 0.1,"Table 1, p.304",,yes
-Dickenson 1975,Hull,ADH010,25.0,7.05,red,3846.0,0.08846,0.8846,0.01304,I 0.1,"Table 1, p.304",,yes
-Dickenson 1975,Hull,ADH010,25.0,8.1,red,2667.0,0.1307,0.7733,0.0469,I 0.1,"Table 1, p.304",,yes
-Dickenson 1975,Hull,ADH010,25.0,8.9,red,2381.0,0.381,1.238,0.1346,I 0.1,"Table 1, p.304",,yes
-Dickenson 1975,Hull,ADH010,25.0,4.9,ox,54.35,0.2228,106.0,0.3949,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,25.0,5.95,ox,175.4,0.1053,42.98,0.3388,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,25.0,7.05,ox,416.7,0.1083,25.83,0.2661,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,25.0,8.1,ox,555.6,0.1194,18.61,0.3851,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,25.0,8.9,ox,526.3,0.1474,12.11,0.8565,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,25.0,9.9,ox,512.8,0.2026,5.128,2.44,I 0.1,"Table 2, p.305",,yes
-Dickenson 1975,Hull,ADH010,14.8,7.05,ox,144.9,0.04275,24.93,0.1105,I 0.1,"Table 3, p.305",,yes
-Dickenson 1975,Hull,ADH010,35.5,7.05,ox,1000.0,0.255,48.6,0.5556,I 0.1,"Table 3, p.305",,yes
-Dickenson 1975,Hull,ADH010,42.8,7.05,ox,1429.0,0.4929,54.86,1.68,I 0.1,"Table 3, p.305",,yes
-Dickenson 1975,Hull,ADH010,16.5,7.05,red,2500.0,0.065,0.55,0.007727,I 0.1,"Table 3, p.305",,yes
-Dickenson 1975,Hull,ADH010,37.0,7.05,red,10000.0,0.185,2.7,0.02537,I 0.1,"Table 3, p.305",,yes
-Dickenson 1975,Hull,ADH010,43.5,7.05,red,13510.0,0.2203,5.135,0.04,I 0.1,"Table 3, p.305",,yes
-Dickenson 1977,Hull,ADH026,25.0,9.9,ox,588.2,0.3706,4.706,2.0,I 0.1,"Table 1, p.76",,yes
-Dickenson 1977,Hull,ADH026,25.0,4.9,red,3704.0,0.04259,0.6667,0.006111,I 0.1,"Table 1, p.76",,yes
-Dickenson 1977,Hull,ADH026,25.0,4.9,red,3333.0,0.04333,0.9,0.004444,I 0.1,"Table 1, p.76",,yes
-Dickenson 1977,Hull,ADH026,25.0,9.9,red,833.3,0.8333,2.167,0.2692,I 0.1,"Table 1, p.76",,yes
-Dickenson 1977,Hull,ADH026,25.0,9.9,red,909.1,0.5273,2.727,0.1533,I 0.1,"Table 1, p.76",,yes
-Dickenson 1977,Hull,ADH026,25.0,9.9,red,2000.0,2.2,5.0,0.252,I 0.1,"Table 1, p.76",,yes
-Gould 1988,Iowa,ADH375,30,6.0,ox,280,0.42,79,1.14,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,6.0,red,3700,0.12,1.1,0.011,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,6.5,ox,330,0.14,61,0.82,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,6.5,red,2800,0.092,1.0,0.018,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,7.0,ox,390,0.14,50,0.63,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,7.0,red,2400,0.076,1.1,0.025,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,7.6,ox,440,0.097,34,0.67,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,7.6,red,1900,0.076,1.0,0.032,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,8.0,ox,480,0.047,25,1.1,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,8.0,red,1750,0.15,1.4,0.044,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,8.5,ox,530,0.16,20,1.7,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,8.5,red,1650,0.37,1.5,0.14,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,9.2,ox,490,0.24,18,2.14,pH series,"Tables 10, 19",,yes
-Gould 1988,Iowa,ADH375,30,9.2,red,1100,0.69,2.2,0.29,pH series,"Tables 10, 19",,yes
-Plapp 2023/24,Iowa,ADH351,30,6.0,ox,210.0,0.12,52.0,0.64,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,6.7,ox,270.0,0.23,43.0,0.41,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,7.2,ox,320.0,0.15,24.0,0.68,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,7.6,ox,450.0,0.28,27.0,0.64,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,8.1,ox,510.0,0.35,21.0,1.0,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,8.7,ox,540.0,0.39,16.0,1.8,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,9.2,ox,560.0,0.74,19.0,2.5,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,9.5,ox,500.0,0.75,10.0,4.3,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,10.1,ox,520.0,0.7,10.0,4.3,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH351,30,10.4,ox,480.0,0.82,11.0,3.3,pyrophosphate,Supplement Table 1,,yes
-Plapp 2023/24,Iowa,ADH357,30,5.7,red,3580.0,0.092,1.1,0.0077,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,6.1,red,3380.0,0.092,1.1,0.012,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,6.6,red,3920.0,0.12,1.3,0.016,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,7.2,red,2910.0,0.11,1.1,0.028,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,7.7,red,2070.0,0.14,1.4,0.031,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,8.3,red,2100.0,0.35,1.7,0.12,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,8.7,red,1460.0,0.53,2.0,0.22,pyrophosphate,Supplement Table 4S,,yes
-Plapp 2023/24,Iowa,ADH357,30,9.2,red,1160.0,0.96,2.1,0.73,pyrophosphate,Supplement Table 4S,,yes
-Gould 1990,Iowa,ADH067,30,7.3,ox,360,0.16,21,0.95,"83 mM phosphate, 40 mM KCl",main constant table,,yes
-Gould 1990,Iowa,ADH067,30,7.3,red,1800,0.094,0.74,0.031,"83 mM phosphate, 40 mM KCl",main constant table,,yes
-Ganzhorn 1987,Iowa,ADH057,30,7.3,ox,340,0.17,17,0.92,"83 mM phosphate, 40 mM KCl",main constant table,superseded by Gould 1990,no
-Ganzhorn 1987,Iowa,ADH057,30,7.3,red,1700,0.11,1.1,0.031,"83 mM phosphate, 40 mM KCl",main constant table,superseded by Gould 1990,no
-Pal 2009,Iowa,ADH190,30,7.3,ox,480,0.19,18,1.3,"83 mM phosphate, 40 mM KCl",main constant table,S. carlsbergensis ADH1,no
-Pal 2009,Iowa,ADH190,30,7.3,red,3500,0.21,1.08,0.05,"83 mM phosphate, 40 mM KCl",main constant table,S. carlsbergensis ADH1,no
-Wratten 1963,Wisconsin,ADH003,25,7.15,ox,,0.074,13,0.61,n.s.,main constant table,no turnover numbers,yes
-Wratten 1963,Wisconsin,ADH003,25,7.15,red,,0.108,0.78,0.018,n.s.,main constant table,no turnover numbers,yes
-Schopp 1976,Halle,ADH022,25,7.0,ox,,0.083,17.9,0.326,phosphate,with albumin,Km and Ki only,yes
-Hayes 1954,Washington Univ.,ADH001,26,7.9,ox,,0.17,18,,pyrophosphate,Table III,Km and Ki only,yes
-Hayes 1954,Washington Univ.,ADH001,26,7.9,red,,,,0.023,pyrophosphate,NADH inhibition,Km and Ki only,yes
-Hasinoff 1987,Newfoundland,ADH060,25,6.9,red,,0.065,,,phosphate,aqueous,Km and Ki only,yes
+study,lab,ref_id,T_C,pH,direction,V,Kc,Ks,Kd,buffer,source,flag,in_fit,source_csv,raw_printed_values,conversion_formula
+Dickenson 1975,Hull,ADH010,25.0,5.95,red,3704.0,0.05185,0.6963,0.005851,I 0.1,"Table 1, p.304",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.00027 s; phi'1=0.014 uM.s; phi'2=0.188 uM.s; phi'12=1.1 uM2.s [paper rounded ratios: phi'1/phi'0=51.5 uM, phi'2/phi'0=690 uM, phi'12/phi'2=5.9 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,7.05,red,3846.0,0.08846,0.8846,0.01304,I 0.1,"Table 1, p.304",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.00026 s; phi'1=0.023 uM.s; phi'2=0.23 uM.s; phi'12=3.0 uM2.s [paper rounded ratios: phi'1/phi'0=84 uM, phi'2/phi'0=840 uM, phi'12/phi'2=13.0 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,8.1,red,2667.0,0.1307,0.7733,0.0469,I 0.1,"Table 1, p.304",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.000375 s; phi'1=0.049 uM.s; phi'2=0.29 uM.s; phi'12=13.6 uM2.s [paper rounded ratios: phi'1/phi'0=130 uM, phi'2/phi'0=770 uM, phi'12/phi'2=47 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,8.9,red,2381.0,0.381,1.238,0.1346,I 0.1,"Table 1, p.304",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.00042 s; phi'1=0.16 uM.s; phi'2=0.52 uM.s; phi'12=70 uM2.s [paper rounded ratios: phi'1/phi'0=370 uM, phi'2/phi'0=1200 uM, phi'12/phi'2=135 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,4.9,ox,54.35,0.2228,106.0,0.3949,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0184 s; phi1=4.1 uM.s; phi2=1950 uM.s; phi12=770000 uM2.s [paper rounded ratios: phi1/phi0=224 uM, phi2/phi0=107 mM, phi12/phi2=390 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,5.95,ox,175.4,0.1053,42.98,0.3388,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0057 s; phi1=0.6 uM.s; phi2=245 uM.s; phi12=83000 uM2.s [paper rounded ratios: phi1/phi0=106 uM, phi2/phi0=43 mM, phi12/phi2=340 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,7.05,ox,416.7,0.1083,25.83,0.2661,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0024 s; phi1=0.26 uM.s; phi2=62 uM.s; phi12=16500 uM2.s [paper rounded ratios: phi1/phi0=108 uM, phi2/phi0=26 mM, phi12/phi2=270 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,8.1,ox,555.6,0.1194,18.61,0.3851,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0018 s; phi1=0.215 uM.s; phi2=33.5 uM.s; phi12=12900 uM2.s [paper rounded ratios: phi1/phi0=118 uM, phi2/phi0=18.5 mM, phi12/phi2=385 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,8.9,ox,526.3,0.1474,12.11,0.8565,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0019 s; phi1=0.28 uM.s; phi2=23 uM.s; phi12=19700 uM2.s [paper rounded ratios: phi1/phi0=150 uM, phi2/phi0=10 mM, phi12/phi2=860 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,25.0,9.9,ox,512.8,0.2026,5.128,2.44,I 0.1,"Table 2, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.00195 s; phi1=0.395 uM.s; phi2=10 uM.s; phi12=24400 uM2.s [paper rounded ratios: phi1/phi0=200 uM, phi2/phi0=5 mM, phi12/phi2=2400 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,14.8,7.05,ox,144.9,0.04275,24.93,0.1105,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0069 s; phi1=0.295 uM.s; phi2=172 uM.s; phi12=19000 uM2.s [paper rounded ratios: phi1/phi0=43 uM, phi2/phi0=25 mM, phi12/phi2=110 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,35.5,7.05,ox,1000.0,0.255,48.6,0.5556,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0010 s; phi1=0.255 uM.s; phi2=48.6 uM.s; phi12=27000 uM2.s [paper rounded ratios: phi1/phi0=258 uM, phi2/phi0=49 mM, phi12/phi2=555 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,42.8,7.05,ox,1429.0,0.4929,54.86,1.68,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi0=0.0007 s; phi1=0.345 uM.s; phi2=38.4 uM.s; phi12=64500 uM2.s [paper rounded ratios: phi1/phi0=484 uM, phi2/phi0=55 mM, phi12/phi2=1670 uM]","V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,16.5,7.05,red,2500.0,0.065,0.55,0.007727,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.0004 s; phi'1=0.026 uM.s; phi'2=0.22 uM.s; phi'12=1.7 uM2.s [paper rounded ratios: phi'1/phi'0=65 uM, phi'2/phi'0=0.55 mM, phi'12/phi'2=7.73 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,37.0,7.05,red,10000.0,0.185,2.7,0.02537,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.0001 s; phi'1=0.0185 uM.s; phi'2=0.27 uM.s; phi'12=6.85 uM2.s [paper rounded ratios: phi'1/phi'0=183 uM, phi'2/phi'0=2.7 mM, phi'12/phi'2=25.3 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1975,Hull,ADH010,43.5,7.05,red,13510.0,0.2203,5.135,0.04,I 0.1,"Table 3, p.305",,yes,sources/ADH010_Dickenson1975/Dickenson1975a_T1-3_constants.csv,"phi'0=0.000074 s; phi'1=0.0163 uM.s; phi'2=0.38 uM.s; phi'12=15.2 uM2.s [paper rounded ratios: phi'1/phi'0=215 uM, phi'2/phi'0=5.1 mM, phi'12/phi'2=40 uM]","V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,9.9,ox,588.2,0.3706,4.706,2.0,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi0=0.0017 s; phi1=0.63 uM*s; phi2=8 uM*s; phi12=1.6e+04 uM2*s (Table 1 pH 9.9),"V=1/phi0; Kc=(phi1/phi0)/1000; Ks=(phi2/phi0)/1000; Kd=(phi12/phi2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,4.9,red,3704.0,0.04259,0.6667,0.006111,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi'0=0.00027 s; phi'1=0.0115 uM*s; phi'2=0.18 uM*s; phi'12=1.1 uM2*s (Table 1 pH 4.9),"V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,4.9,red,3333.0,0.04333,0.9,0.004444,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi'0=0.0003 s; phi'1=0.013 uM*s; phi'2=0.27 uM*s; phi'12=1.2 uM2*s (Table 1 pH 4.9),"V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,9.9,red,833.3,0.8333,2.167,0.2692,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi'0=0.0012 s; phi'1=1 uM*s; phi'2=2.6 uM*s; phi'12=700.1 uM2*s (Table 1 pH 9.9),"V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,9.9,red,909.1,0.5273,2.727,0.1533,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi'0=0.0011 s; phi'1=0.58 uM*s; phi'2=3 uM*s; phi'12=459.8 uM2*s (Table 1 pH 9.9),"V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Dickenson 1977,Hull,ADH026,25.0,9.9,red,2000.0,2.2,5.0,0.252,I 0.1,"Table 1, p.76",,yes,sources/ADH026_Dickenson1977/values.csv,phi'0=0.0005 s; phi'1=1.1 uM*s; phi'2=2.5 uM*s; phi'12=630 uM2*s (Table 1 pH 9.9),"V=1/phi'0; Kc=(phi'1/phi'0)/1000; Ks=(phi'2/phi'0)/1000; Kd=(phi'12/phi'2)/1000 (Dalziel uM*s -> mM, s^-1)"
+Gould 1988,Iowa,ADH375,30,6.0,ox,280,0.42,79,1.14,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=280 s-1; Ka=0.42 mM; Kb=79 mM; Kia=1.14 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,6.0,red,3700,0.12,1.1,0.011,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=3700 s-1; Kq=0.12 mM; Kp=1.1 mM; Kiq=0.011 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,6.5,ox,330,0.14,61,0.82,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=330 s-1; Ka=0.14 mM; Kb=61 mM; Kia=0.82 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,6.5,red,2800,0.092,1.0,0.018,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=2800 s-1; Kq=0.092 mM; Kp=1.0 mM; Kiq=0.018 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,7.0,ox,390,0.14,50,0.63,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=390 s-1; Ka=0.14 mM; Kb=50 mM; Kia=0.63 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,7.0,red,2400,0.076,1.1,0.025,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=2400 s-1; Kq=0.076 mM; Kp=1.1 mM; Kiq=0.025 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,7.6,ox,440,0.097,34,0.67,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=440 s-1; Ka=0.097 mM; Kb=34 mM; Kia=0.67 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,7.6,red,1900,0.076,1.0,0.032,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=1900 s-1; Kq=0.076 mM; Kp=1.0 mM; Kiq=0.032 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,8.0,ox,480,0.047,25,1.1,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=480 s-1; Ka=0.047 mM; Kb=25 mM; Kia=1.1 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,8.0,red,1750,0.15,1.4,0.044,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=1750 s-1; Kq=0.15 mM; Kp=1.4 mM; Kiq=0.044 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,8.5,ox,530,0.16,20,1.7,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=530 s-1; Ka=0.16 mM; Kb=20 mM; Kia=1.7 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,8.5,red,1650,0.37,1.5,0.14,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=1650 s-1; Kq=0.37 mM; Kp=1.5 mM; Kiq=0.14 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,9.2,ox,490,0.24,18,2.14,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V1=490 s-1; Ka=0.24 mM; Kb=18 mM; Kia=2.14 mM,"Direct Cleland (s^-1, mM)"
+Gould 1988,Iowa,ADH375,30,9.2,red,1100,0.69,2.2,0.29,pH series,"Tables 10, 19",,yes,sources/ADH375_Gould1988/Gould1988_T10_T19_constants.csv,V2=1100 s-1; Kq=0.69 mM; Kp=2.2 mM; Kiq=0.29 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,6.0,ox,210.0,0.12,52.0,0.64,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.12 mM; Kb=52 mM; Kia=0.64 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,6.7,ox,270.0,0.23,43.0,0.41,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.23 mM; Kb=43 mM; Kia=0.41 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,7.2,ox,320.0,0.15,24.0,0.68,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.15 mM; Kb=24 mM; Kia=0.68 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,7.6,ox,450.0,0.28,27.0,0.64,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.28 mM; Kb=27 mM; Kia=0.64 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,8.1,ox,510.0,0.35,21.0,1.0,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.35 mM; Kb=21 mM; Kia=1.0 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,8.7,ox,540.0,0.39,16.0,1.8,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.39 mM; Kb=16 mM; Kia=1.8 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,9.2,ox,560.0,0.74,19.0,2.5,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.74 mM; Kb=19 mM; Kia=2.5 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,9.5,ox,500.0,0.75,10.0,4.3,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.75 mM; Kb=10 mM; Kia=4.3 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,10.1,ox,520.0,0.7,10.0,4.3,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.70 mM; Kb=10 mM; Kia=4.3 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH351,30,10.4,ox,480.0,0.82,11.0,3.3,pyrophosphate,Supplement Table 1,,yes,sources/ADH351_Plapp2023/Plapp2023_S1_constants.csv,Ka=0.82 mM; Kb=11 mM; Kia=3.3 mM,"Direct Cleland (s^-1, mM)"
+Plapp 2023/24,Iowa,ADH357,30,5.7,red,3580.0,0.092,1.1,0.0077,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=92 uM; Kp=1.1 mM; Kiq=7.7 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,6.1,red,3380.0,0.092,1.1,0.012,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=92 uM; Kp=1.1 mM; Kiq=12 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,6.6,red,3920.0,0.12,1.3,0.016,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=120 uM; Kp=1.3 mM; Kiq=16 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,7.2,red,2910.0,0.11,1.1,0.028,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=110 uM; Kp=1.1 mM; Kiq=28 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,7.7,red,2070.0,0.14,1.4,0.031,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=140 uM; Kp=1.4 mM; Kiq=31 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,8.3,red,2100.0,0.35,1.7,0.12,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=350 uM; Kp=1.7 mM; Kiq=120 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,8.7,red,1460.0,0.53,2.0,0.22,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=530 uM; Kp=2.0 mM; Kiq=220 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Plapp 2023/24,Iowa,ADH357,30,9.2,red,1160.0,0.96,2.1,0.73,pyrophosphate,Supplement Table 4S,,yes,sources/ADH357_Plapp2024/Plapp2024_S4S_constants.csv,Kq=960 uM; Kp=2.1 mM; Kiq=730 uM,Direct Cleland (s^-1; uM values /1000 -> mM)
+Gould 1990,Iowa,ADH067,30,7.3,ox,360,0.16,21,0.95,"83 mM phosphate, 40 mM KCl",main constant table,,yes,sources/ADH067_Gould1990/values.csv,V1=360 s^-1; Ka=0.16 mM; Kb=21 mM; Kia=0.95 mM (Table I),"Direct Cleland (s^-1, mM)"
+Gould 1990,Iowa,ADH067,30,7.3,red,1800,0.094,0.74,0.031,"83 mM phosphate, 40 mM KCl",main constant table,,yes,sources/ADH067_Gould1990/values.csv,V2=1800 s^-1; Kq=0.094 mM; Kp=0.74 mM; Kiq=0.031 mM (Table I),"Direct Cleland (s^-1, mM)"
+Ganzhorn 1987,Iowa,ADH057,30,7.3,ox,340,0.17,17,0.92,"83 mM phosphate, 40 mM KCl",main constant table,superseded by Gould 1990,no,sources/ADH057_Ganzhorn1987/values.csv,V1=340 s^-1; Ka=0.17 mM; Kb=17 mM; Kia=0.92 mM (Table I),"Direct Cleland (s^-1, mM)"
+Ganzhorn 1987,Iowa,ADH057,30,7.3,red,1700,0.11,1.1,0.031,"83 mM phosphate, 40 mM KCl",main constant table,superseded by Gould 1990,no,sources/ADH057_Ganzhorn1987/values.csv,V2=1700 s^-1; Kq=0.11 mM; Kp=1.1 mM; Kiq=0.031 mM (Table I),"Direct Cleland (s^-1, mM)"
+Pal 2009,Iowa,ADH190,30,7.3,ox,480,0.19,18,1.3,"83 mM phosphate, 40 mM KCl",main constant table,S. carlsbergensis ADH1,no,sources/ADH190_Pal2009/values.csv,"V1=480 s^-1; Ka=0.19 mM; Kb=18 mM; Kia=1.3 mM (Table 2, Sce ADH1)","Direct Cleland (s^-1, mM)"
+Pal 2009,Iowa,ADH190,30,7.3,red,3500,0.21,1.08,0.05,"83 mM phosphate, 40 mM KCl",main constant table,S. carlsbergensis ADH1,no,sources/ADH190_Pal2009/values.csv,"V2=3500 s^-1; Kq=0.21 mM; Kp=1.08 mM; Kiq=0.050 mM (Table 2, Sce ADH1)","Direct Cleland (s^-1, mM)"
+Wratten 1963,Wisconsin,ADH003,25,7.15,ox,,0.074,13,0.61,n.s.,main constant table,no turnover numbers,yes,sources/ADH003_Wratten1963/values.csv,Ka=7.4e-5 M; Kb=1.30e-2 M; Kia=6.1e-4 M (Table I),M -> mM (*1000); turnover V omitted (no active-site titration)
+Wratten 1963,Wisconsin,ADH003,25,7.15,red,,0.108,0.78,0.018,n.s.,main constant table,no turnover numbers,yes,sources/ADH003_Wratten1963/values.csv,Kq=1.08e-4 M; Kp=7.8e-4 M; Kiq=1.8e-5 M (Table I),M -> mM (*1000); turnover V omitted (no active-site titration)
+Schopp 1976,Halle,ADH022,25,7.0,ox,,0.083,17.9,0.326,phosphate,with albumin,Km and Ki only,yes,sources/ADH022_Schopp1976/values.csv,"Ka=0.083 mM; Kb=17.9 mM; Kia=0.326 mM (Table 1, +albumin)",Direct (mM); turnover V omitted (no active-site titration)
+Hayes 1954,Washington Univ.,ADH001,26,7.9,ox,,0.17,18,,pyrophosphate,Table III,Km and Ki only,yes,sources/ADH001_Hayes1954/values.csv,Ka=1.7e-4 M; Kb=1.8e-2 M (Table III),M -> mM (*1000); turnover V omitted (no active-site titration)
+Hayes 1954,Washington Univ.,ADH001,26,7.9,red,,,,0.023,pyrophosphate,NADH inhibition,Km and Ki only,yes,sources/ADH001_Hayes1954/values.csv,"Kiq=2.3e-5 M (NADH competitive inhibition, Table III)",M -> mM (*1000); turnover V omitted (no active-site titration)
+Hasinoff 1987,Newfoundland,ADH060,25,6.9,red,,0.065,,,phosphate,aqueous,Km and Ki only,yes,sources/ADH060_Hasinoff1987/values.csv,"Kq=65 uM (aqueous buffer, Table 1)",uM -> mM (/1000); turnover V omitted (no active-site titration)
