@@ -15,9 +15,12 @@
 //   Temperature    : deg C (numeric Celsius, converted to K internally via + 273.15)
 //
 // PROVENANCE & ARCHIVAL IDENTIFIERS (self-contained standalone model file)
-//   Manuscript     : Olson (2026), "A consensus kinetic model for yeast ADH1"
+//   Author         : Daniel G. Olson (Thayer School of Engineering, Dartmouth College)
+//   ORCID          : https://orcid.org/0000-0001-5393-6302
+//   Manuscript     : Olson (2026), "A consensus kinetic model for yeast alcohol dehydrogenase ADH1"
 //   GitHub         : https://github.com/dgolson-lab/consensus-enzyme-kinetics
 //   Zenodo DOI     : https://doi.org/10.5281/zenodo.25022181 (all versions; v0.9.0: 10.5281/zenodo.25022182)
+//   BioModels ID   : MODEL2612160001 (https://www.ebi.ac.uk/biomodels/MODEL2612160001)
 //   bioRxiv DOI    : [pending preprint submission]
 //   SBML exports   : ADH1_Sc.xml (M4, primary consensus) and
 //                    ADH1_Sc_constants_only.xml (M0, Stage 1 core) [SBML Level 3 Ver. 2]
@@ -180,10 +183,10 @@ end
 //     = Et * V1 * (P * Q / Keq - A * B) / den      [positive flux = AcH reduction]
 // where `den = d_ox + d_red + d_inh + d_tern` sums enzyme-species concentrations relative
 // to the catalytic oxidation complex (E*NAD+*EtOH):
-//   - d_ox   (ADH1_d_ox)   : free E (scaled by f_eb = 1 + B/Keb when E*EtOH active), E*NAD+, E*NAD+*EtOH
+//   - d_ox   (ADH1_d_ox)   : free E (scaled by f_eb = 1 + B/Keb in M4), E*NAD+, E*NAD+*EtOH
 //   - d_red  (ADH1_d_red)  : reduction-side free-E term (scaled by f_eb), E*NADH, E*NADH*AcH
-//   - d_inh  (ADH1_d_inh)  : binary product-inhibition complexes E*NAD+*AcH and E*NADH*EtOH
-//   - d_tern (ADH1_d_tern_partial or ADH1_d_tern_complete): ternary dead-end complexes (Kip, Kib[, Kib2])
+//   - d_inh  (ADH1_d_inh)  : product-inhibition cross terms (A*P/Kia and B*Q/Kiq)
+//   - d_tern (ADH1_d_tern_partial or ADH1_d_tern_complete): central-complex product inhibition (ABP/Kip, BPQ/Kib; with empirical partial-inhibition modifier Kib2)
 //
 // BioModels single-Vmax and single-kcat_red equations are algebraically identical to
 // Rate Law 3 (ADH1_numerator / (d_ox + d_red + d_inh + d_tern_complete)) once Vmax_red or
@@ -208,17 +211,17 @@ function ADH1_d_red(P, Q, Kp, Kq, r, f_eb)
   r * (Kq * P * f_eb + Kp * Q + P * Q)
 end
 
-// Module d_inh: binary product-inhibition cross terms (E*NAD+*AcH and E*NADH*EtOH).
+// Module d_inh: product-inhibition cross terms (r*Kq*A*P/Kia and Ka*B*Q/Kiq).
 function ADH1_d_inh(A, B, P, Q, Ka, Kq, Kia, Kiq, r)
   r * Kq * A * P / Kia + Ka * B * Q / Kiq
 end
 
-// Module d_tern (partial ethanol inhibition): Kip + partial Kib/Kib2 (M4, M0).
+// Module d_tern (central-complex product inhibition, partial EtOH): ABP/Kip + partial BPQ/(Kib*(1+B/Kib2)) (M4, M0).
 function ADH1_d_tern_partial(A, B, P, Q, Kip, Kib, Kib2, r)
   A * B * P / Kip + r * B * P * Q / (Kib * (1 + B / Kib2))
 end
 
-// Module d_tern (complete ethanol inhibition): Kip + complete Kib (Gould1990, Ganzhorn1987, BioModels).
+// Module d_tern (central-complex product inhibition, complete EtOH): ABP/Kip + BPQ/Kib (Gould1990, Ganzhorn1987, BioModels).
 function ADH1_d_tern_complete(A, B, P, Q, Kip, Kib, r)
   A * B * P / Kip + r * B * P * Q / Kib
 end
@@ -232,7 +235,7 @@ end
 // Assembled Rate-Law Functions (Rate Laws 1-5)
 // -------------------------------------------------------------------------------------
 
-// Rate Law 1: Partial EtOH inhibition (Kib2) + dead-end E*EtOH (Keb). Used by ADH1_Sc (M4).
+// Rate Law 1: Partial EtOH inhibition (Kib2) + phenomenological high-EtOH term (Keb). Used by ADH1_Sc (M4).
 function ADH1_rate_ordered_bibi_partial_deadend(AcH, EtOH, NADH, NAD, Et, V1, V2, Ka, Kb, Kp, Kq, Kia, Kiq, Kip, Kib, Kib2, Keb, Keq)
   ADH1_numerator(NAD, EtOH, AcH, NADH, Et, V1, Keq) / ( \
     ADH1_d_ox(NAD, EtOH, Ka, Kb, Kia, 1 + EtOH / Keb) \
@@ -492,8 +495,8 @@ model *ADH1_Sc(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   Kib_0   is "Ethanol inhibition constant at pH 7.3 (M4)";
   kb1     is "pH slope of log10(Kib) per pH unit (M4)";
   Kib2    is "Partial ethanol inhibition saturation constant (M4)";
-  Kip     is "Acetaldehyde inhibition constant (M4)";
-  Keb     is "Dead-end free-enzyme ethanol dissociation constant (M4)";
+  Kip     is "Central-complex acetaldehyde inhibition constant (M4)";
+  Keb     is "Phenomenological high-ethanol inhibition constant (M4)";
   Keq0    is "pH-independent equilibrium constant [AcH][NADH][H+]/([EtOH][NAD+]) at 25 C, I=0.25 M";
   dH_Keq  is "Standard reaction enthalpy for ethanol oxidation";
   Keq     is "Apparent equilibrium constant [AcH][NADH]/([EtOH][NAD+]) at assay pH and T";
@@ -534,6 +537,10 @@ model *ADH1_Sc(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   Keq0.sboTerm  = SBO:0000281; Keq.sboTerm = SBO:0000281;
   model hasTaxon "http://identifiers.org/taxonomy/4932";
   model isVersionOf "http://identifiers.org/uniprot/P00330", "http://identifiers.org/ec-code/1.1.1.1", "http://identifiers.org/kegg.reaction/R00754", "http://identifiers.org/rhea/25290";
+  model creator1.givenName "Daniel G.";
+  model creator1.familyName "Olson";
+  model creator1.organization "Thayer School of Engineering, Dartmouth College";
+  model notes "Author: Daniel G. Olson (ORCID: https://orcid.org/0000-0001-5393-6302). Consensus kinetic model for Saccharomyces cerevisiae ADH1 (UniProt P00330; EC 1.1.1.1).";
 end
 ADH1_Sc is "Yeast ADH1 Consensus Kinetic Model (M4, Final)";
 
@@ -617,6 +624,10 @@ model ADH1_Sc_constants_only(Acetaldehyde, Ethanol, NADH, NAD, ADH1)
   ADH_rxn isVersionOf "http://identifiers.org/ec-code/1.1.1.1", "http://identifiers.org/kegg.reaction/R00754", "http://identifiers.org/rhea/25290";
   model hasTaxon "http://identifiers.org/taxonomy/4932";
   model isVersionOf "http://identifiers.org/uniprot/P00330", "http://identifiers.org/ec-code/1.1.1.1", "http://identifiers.org/kegg.reaction/R00754", "http://identifiers.org/rhea/25290";
+  model creator1.givenName "Daniel G.";
+  model creator1.familyName "Olson";
+  model creator1.organization "Thayer School of Engineering, Dartmouth College";
+  model notes "Author: Daniel G. Olson (ORCID: https://orcid.org/0000-0001-5393-6302). Stage 1 constants-only consensus kinetic model for Saccharomyces cerevisiae ADH1 (UniProt P00330; EC 1.1.1.1).";
 end
 ADH1_Sc_constants_only is "Yeast ADH1 Constants-Only Consensus Model (M0, Stage 1)";
 

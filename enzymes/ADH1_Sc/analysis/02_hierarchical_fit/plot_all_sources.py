@@ -16,7 +16,8 @@ from fitlib import *
 m = consensus(); PER = 2*10**m.b[-3]         # tetramer turnover / PER = consensus basis
 CON = {'V1': ('V1', None), 'Ka': ('V1', 'V1/Ka'), 'Kb': ('V1', 'V1/Kb'), 'Kia': ('Kia', None), 'V2': ('V2', None), 'Kq': ('V2', 'V2/Kq'), 'Kp': ('V2', 'V2/Kp'), 'Kiq': ('Kiq', None)}
 def pred(k, pH, T): a, b = CON[k]; return m.pred(a, pH, T)[0] - (m.pred(b, pH, T)[0] if b else 0)
-NAME = {'V1': 'V1, ethanol oxidation\n(s⁻¹)', 'V2': 'V2, acetaldehyde red.\n(s⁻¹)', 'Ka': 'Km NAD⁺\n(mM)', 'Kb': 'Km ethanol\n(mM)', 'Kq': 'Km NADH\n(mM)', 'Kp': 'Km acetaldehyde\n(mM)', 'Kia': 'Kia, NAD⁺\n(mM)', 'Kiq': 'Kiq, NADH\n(mM)'}
+NAME = {'V1': '$V_1$\n(s⁻¹)', 'V2': '$V_2$\n(s⁻¹)', 'Ka': '$K_a$ (NAD⁺)\n(mM)', 'Kb': '$K_b$ (EtOH)\n(mM)', 'Kq': '$K_q$ (NADH)\n(mM)', 'Kp': '$K_p$ (AcH)\n(mM)', 'Kia': '$K_{ia}$ (NAD⁺)\n(mM)', 'Kiq': '$K_{iq}$ (NADH)\n(mM)'}
+NAME_S3 = {'V1': 'V₁ (s⁻¹)', 'V2': 'V₂ (s⁻¹)', 'Ka': 'Km NAD⁺ (mM)', 'Kb': 'Km ethanol (mM)', 'Kq': 'Km NADH (mM)', 'Kp': 'Km acetaldehyde (mM)', 'Kia': 'Kia, NAD⁺ (mM)', 'Kiq': 'Kiq, NADH (mM)'}
 tier = {r['ref_id']: r['tier'] for r in csv.DictReader(open(_P.SCREENING_DIR / 'paper_quality.csv', encoding='utf-8'))}
 
 E = []   # (ref, label, pH, T, sites or None, constants, note)
@@ -61,49 +62,111 @@ with open(_P.RESULTS_DIR / 'all_sources.csv', 'w', newline='', encoding='utf-8')
     w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows({k: (f'{v:.4g}' if isinstance(v, float) else v) for k, v in r.items()} for r in rows)
 
 COL = {'A': '#257de0', 'B': '#00b894', 'C': '#8a8a8a'}; MK = {'A': 'o', 'B': 's', 'C': '^'}; KL = '#f47230'
-TXT = {'A': 'A: constants and rates used', 'B': 'B: some Km and Ki used', 'C': 'C: not used'}
-plt.rcParams.update({'font.size': 13.5, 'axes.edgecolor': '#bbbbbb', 'text.color': '#191919', 'xtick.color': '#444444', 'ytick.color': '#191919', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.axisbelow': True})
+SHADE = {'A': '#e6f0fc', 'B': '#e3f7f1', 'C': '#efefef'}
+TXT = {'A': 'Tier A: constants & rates', 'B': 'Tier B: selected Km/Ki', 'C': 'Tier C: not used'}
+plt.rcParams.update({'font.family': 'sans-serif', 'font.size': 20.0, 'axes.edgecolor': '#bbbbbb', 'text.color': '#191919', 'xtick.color': '#444444', 'ytick.color': '#191919', 'axes.spines.top': False, 'axes.spines.right': False, 'axes.axisbelow': True})
 rng = {}
 for r, k in zip(csv.DictReader(open(_P.RESULTS_DIR / 'parameter_ranges.csv', encoding='utf-8')), CON): rng[k] = (float(r['low']), float(r['high']), float(r['fitted']))
-def ticks(axis): axis.set_major_locator(LogLocator(subs=(1, 3))); axis.set_minor_locator(NullLocator()); axis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:g}k' if v >= 1000 else f'{v:g}'))
-def style(r): k = r['source'] == 'Klinman 1975'; return dict(color=KL if k else COL[r['tier']], marker='D' if k else MK[r['tier']])
-def legend(fig, y, ncol=4, fs=13.5):
-    h = [plt.Line2D([], [], ls='', ms=11, mec='white', color=COL[t], marker=MK[t], label=TXT[t]) for t in 'ABC'] + [plt.Line2D([], [], ls='', ms=11, mec='white', color=KL, marker='D', label='Klinman 1975 (C, outlier)')]
-    return fig.legend(handles=h + EXTRA_H, loc='upper left', bbox_to_anchor=(.01, y), ncol=ncol, frameon=False, fontsize=fs)
 
-# ---- fig 7: one row per source ----
+def set_clean_log_ticks(axis, lo, hi, max_ticks=6, rotate_x=False, min_sep=0.0):
+    decades = np.arange(np.floor(np.log10(lo)) - 1, np.ceil(np.log10(hi)) + 2)
+    for subs in ((1.0,), (1.0, 3.0), (1.0, 2.0, 5.0)):
+        vals = sorted([m * 10.0**d for d in decades for m in subs if lo * 1.03 <= m * 10.0**d <= hi * 0.97])
+        if min_sep > 0:
+            thinned = []
+            for v in vals:
+                if not thinned or np.log10(v / thinned[-1]) >= min_sep:
+                    thinned.append(v)
+            vals = thinned
+        if 2 <= len(vals) <= max_ticks:
+            break
+    else:
+        if len(vals) > max_ticks:
+            idx = np.linspace(0, len(vals) - 1, max_ticks).round().astype(int)
+            vals = [vals[i] for i in idx]
+    if vals:
+        axis.set_ticks(vals)
+    axis.set_minor_locator(NullLocator())
+    axis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:g}k' if v >= 1000 else f'{v:g}'))
+    if rotate_x:
+        for lbl in axis.get_ticklabels():
+            lbl.set_rotation(35)
+            lbl.set_ha('right')
+
+def _jitter_offsets(vals, amp=0.25):
+    """Deterministic alternating vertical jitter sorted by value so overlapping points separate cleanly."""
+    n = len(vals)
+    if n <= 1:
+        return np.zeros(n)
+    idx = np.argsort(vals)
+    seq = [-amp, amp, -0.45 * amp, 0.45 * amp, 0.0] if n >= 4 else ([-amp, amp, 0.0] if n == 3 else [-0.7 * amp, 0.7 * amp])
+    out = np.zeros(n)
+    for rank, orig in enumerate(idx):
+        out[orig] = seq[rank % len(seq)]
+    return out
+
+def style(r): k = r['source'] == 'Klinman 1975'; return dict(color=KL if k else COL[r['tier']], marker='D' if k else MK[r['tier']])
+def legend(fig, y, ncol=4, fs=19.5):
+    h = [plt.Line2D([], [], ls='', ms=11, mec='white', color=COL[t], marker=MK[t], label=TXT[t]) for t in 'ABC'] + [plt.Line2D([], [], ls='', ms=11, mec='white', color=KL, marker='D', label='Klinman 1975 (C, outlier)')]
+    return fig.legend(handles=h + EXTRA_H, loc='upper left', bbox_to_anchor=(.01, y), ncol=ncol, frameon=False, fontsize=fs, columnspacing=1.1, labelspacing=0.35)
+
+# ---- fig 7: one row per source, with Tier A/B/C shading behind paper labels ----
 src = {}
 for r in rows:
     if r['at_pH7p3_30C'] != '' or r['source'] == 'Suarez 1987': src.setdefault(r['source'], r)
-order = sorted(src, key=lambda s: (src[s]['tier'], int(''.join(c for c in s if c.isdigit())[:4]), s)); y = {s: -i - 'ABC'.index(src[s]['tier'])*.8 for i, s in enumerate(order)}
-EXTRA_H = [plt.Line2D([], [], color='#191919', lw=2.2, label='consensus fit'), plt.Rectangle((0, 0), 1, 1, color='#191919', alpha=.12, lw=0, label='95% range'), plt.Line2D([], [], ls='', marker='^', mfc='white', mec='#8a8a8a', ms=11, mew=1.8, label='conditions not fully stated')]
-fig, axs = plt.subplots(1, 8, figsize=(21.5, .44*len(order) + 3.8), sharey=True)
+order = sorted(src, key=lambda s: (src[s]['tier'], int(''.join(c for c in s if c.isdigit())[:4]), s)); y = {s: -i - 'ABC'.index(src[s]['tier'])*.9 for i, s in enumerate(order)}
+EXTRA_H = [plt.Line2D([], [], color='#191919', lw=2.4, label='Consensus fit'), plt.Rectangle((0, 0), 1, 1, color='#191919', alpha=.12, lw=0, label='95% range'), plt.Line2D([], [], ls='', marker='^', mfc='white', mec='#8a8a8a', ms=11, mew=1.8, label='Conditions not fully stated')]
+fig, axs = plt.subplots(1, 8, figsize=(21.0, .58*len(order) + 2.8), sharey=True)
 for ax, k in zip(axs, NAME):
-    lo, hi, mid = rng[k]; ax.axvspan(lo, hi, color='#191919', alpha=.10, lw=0); ax.axvline(mid, color='#191919', lw=2.0)
+    lo, hi, mid = rng[k]; ax.axvspan(lo, hi, color='#191919', alpha=.10, lw=0); ax.axvline(mid, color='#191919', lw=2.2)
+    by_src = {}
     for r in rows:
         if r['constant'] != k or r['source'] not in y: continue
-        v = r['at_pH7p3_30C']; st = style(r); hollow = r['T_C'] == ''
+        v = r['at_pH7p3_30C']
         if v == '':
             if r['source'] != 'Suarez 1987': continue
             v = r['published']
-        ax.plot(v, y[r['source']], st['marker'], ms=10.5, mfc='white' if hollow else st['color'], mec=st['color'] if hollow else 'white', mew=1.8 if hollow else 1.0, zorder=3)
-    ax.set_xscale('log'); a, b = ax.get_xlim(); c, s = np.sqrt(a*b), max(b/a, 15)**.5; ax.set_xlim(c/s, c*s); ticks(ax.xaxis); ax.set_title(NAME[k], fontsize=13.5, pad=8); ax.tick_params(axis='y', length=0, labelsize=13.5); ax.tick_params(axis='x', labelsize=12.0)
+        by_src.setdefault(r['source'], []).append((r, v))
+    for s_name, items in by_src.items():
+        vs = [v for _, v in items]
+        dy = _jitter_offsets(vs, amp=0.25)
+        for (r, v), off in zip(items, dy):
+            st = style(r); hollow = r['T_C'] == ''
+            ax.plot(v, y[s_name] + off, st['marker'], ms=8.2, mfc='white' if hollow else st['color'], mec=st['color'] if hollow else 'white', mew=1.8 if hollow else 0.75, alpha=0.92, zorder=3)
+    ax.set_xscale('log'); a, b = ax.get_xlim(); c, s = np.sqrt(a*b), max(b/a, 18)**.5; lo_x, hi_x = c/s, c*s; ax.set_xlim(lo_x, hi_x)
+    set_clean_log_ticks(ax.xaxis, lo_x, hi_x, max_ticks=3, rotate_x=True, min_sep=0.45)
+    ax.set_title(NAME[k], fontsize=21.0, pad=10); ax.tick_params(axis='y', length=0, labelsize=21.0); ax.tick_params(axis='x', labelsize=19.5)
     for s_ in order: ax.axhline(y[s_], color='#ededed', lw=.9, zorder=0)
-axs[0].set_yticks([y[s] for s in order], order); axs[0].set_ylim(min(y.values()) - .7, .7)
-fig.suptitle('Yeast ADH1 constants from every source, moved to pH 7.3 and 30 °C', x=.01, ha='left', fontsize=18.5, fontweight='bold'); legend(fig, 1 - .62/fig.get_figheight(), ncol=4, fs=13.5)
-fig.tight_layout(rect=(0, 0, 1, 1 - 1.38/fig.get_figheight())); fig.savefig(_P.FIGURES_DIR / 'fig7_all_sources.png', dpi=220, facecolor='white'); plt.close(fig)
+axs[0].set_yticks([y[s] for s in order], order); axs[0].set_ylim(min(y.values()) - .8, .8)
+# Light blue / green / grey shading behind left-column paper labels to indicate Tier A / B / C
+for lbl, s_ in zip(axs[0].get_yticklabels(), order):
+    lbl.set_bbox(dict(facecolor=SHADE[src[s_]['tier']], edgecolor='none', boxstyle='round,pad=0.22'))
+fig.suptitle('Yeast ADH1 constants normalized to pH 7.3 and 30 °C', x=.01, y=0.992, ha='left', fontsize=25.0, fontweight='bold'); legend(fig, 1 - .48/fig.get_figheight(), ncol=4, fs=19.5)
+fig.tight_layout(rect=(0.0, 0.0, 0.99, 1 - 1.25/fig.get_figheight()), w_pad=1.0); fig.savefig(_P.FIGURES_DIR / 'fig7_all_sources.png', dpi=300, facecolor='white'); plt.close(fig)
 
-# ---- fig S3: as published, against pH, 20-31 C ----
+# ---- fig S3: as published, against pH, 20-31 C (2-col: width 14.2 in -> 20 pt = 10 pt printed) ----
 EXTRA_H = []
-fig, axs = plt.subplots(2, 4, figsize=(16, 8.2))
+fig, axs = plt.subplots(2, 4, figsize=(14.2, 8.6))
 for ax, k in zip(axs.flat, ('V1', 'Ka', 'Kb', 'Kia', 'V2', 'Kq', 'Kp', 'Kiq')):
+    vals_y = []
     for t in 'CBA':
         for r in rows:
             if r['constant'] == k and r['tier'] == t and r['pH'] != '' and (r['T_C'] == '' or 20 <= r['T_C'] <= 31):
-                st = style(r); ax.plot(r['pH'], r['published'], st['marker'], color=st['color'], ms=7.5, mec='white', mew=.9, zorder=4 if st['color'] == KL else 'CBA'.index(t) + 1)
-    ax.set_yscale('log'); ticks(ax.yaxis); ax.grid(color='#ededed', lw=.8); ax.set_title(NAME[k].replace('\n', ' '), fontsize=11, loc='left'); ax.set_xlabel('pH', fontsize=11); ax.tick_params(labelsize=10)
-fig.suptitle('The same constants as published, against pH (20–31 °C)', x=.01, ha='left', fontsize=15, fontweight='bold'); legend(fig, .955, ncol=4, fs=11)
-fig.tight_layout(rect=(0, 0, 1, .92)); fig.savefig(_P.FIGURES_DIR / 'figS3_all_sources_vs_pH.png', dpi=150, facecolor='white')
+                st = style(r); ax.plot(r['pH'], r['published'], st['marker'], color=st['color'], ms=8.5, mec='white', mew=.9, zorder=4 if st['color'] == KL else 'CBA'.index(t) + 1)
+                vals_y.append(r['published'])
+    ax.set_yscale('log')
+    if vals_y:
+        lo_y, hi_y = min(vals_y) * 0.6, max(vals_y) * 1.7
+        ax.set_ylim(lo_y, hi_y)
+        set_clean_log_ticks(ax.yaxis, lo_y, hi_y, max_ticks=6)
+    ax.set_xticks([5, 6, 7, 8, 9, 10])
+    ax.set_xlim(4.6, 10.5)
+    ax.grid(color='#ededed', lw=.9)
+    ax.set_title(NAME_S3[k], fontsize=18.5, loc='left', pad=8)
+    ax.set_xlabel('pH', fontsize=19.5)
+    ax.tick_params(labelsize=18.5)
+fig.suptitle('Published yeast ADH1 constants against pH (20–31 °C)', x=.01, ha='left', fontsize=22.0, fontweight='bold'); legend(fig, .945, ncol=4, fs=17.5)
+fig.tight_layout(rect=(0, 0, 1, .90)); fig.savefig(_P.FIGURES_DIR / 'figS3_all_sources_vs_pH.png', dpi=300, facecolor='white'); plt.close(fig)
 
 print(len(rows), 'values;', len({r['ref_id'] for r in rows}), 'sources;', len(order), 'rows plotted')
 print('no wild-type ethanol/acetaldehyde constants of their own:', ', '.join(sorted(set(tier) - {r['ref_id'] for r in rows})))

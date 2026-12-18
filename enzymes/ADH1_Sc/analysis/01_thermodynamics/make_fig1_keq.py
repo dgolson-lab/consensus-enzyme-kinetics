@@ -38,35 +38,69 @@ def eq(T, pH=7., I=IREF):
     cc.p_h, cc.ionic_strength, cc.p_mg, cc.temperature = Q_(pH), Q_(f'{I} M'), Q_(7.0), Q_(f'{T + 273.15} K')
     return np.exp(-cc.standard_dg_prime(rxn).value.m_as('kJ/mol')/(R*(T + 273.15)))*10**-pH
 
-GREEN, BLUE, ORANGE, G = '#00a383', '#257de0', '#f47230', '#666666'
-plt.rcParams.update({'font.size': 9, 'axes.edgecolor': '#bbbbbb', 'xtick.color': G, 'ytick.color': G, 'axes.spines.top': False,
-                     'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#eeeeee', 'axes.axisbelow': True})
-fig, (a, b) = plt.subplots(1, 2, figsize=(12.5, 5.4), sharey=True)
+GREEN, BLUE, ORANGE, G = '#00a383', '#257de0', '#f47230', '#555555'
+# Sized for FEBS Journal 2-column width (180 mm = 7.09 in): at figsize width 10.6 in,
+# 15 pt font scales to 15 * 7.09 / 10.6 = 10.0 pt (minimum 10 pt at publication size).
+plt.rcParams.update({
+    'font.family': 'sans-serif',
+    'font.size': 15.0,
+    'axes.titlesize': 15.5,
+    'axes.labelsize': 16.0,
+    'xtick.labelsize': 15.0,
+    'ytick.labelsize': 15.0,
+    'axes.edgecolor': '#bbbbbb',
+    'xtick.color': G,
+    'ytick.color': G,
+    'axes.spines.top': False,
+    'axes.spines.right': False,
+    'axes.grid': True,
+    'grid.color': '#eeeeee',
+    'axes.axisbelow': True,
+})
+fig, (a, b) = plt.subplots(2, 1, figsize=(10.6, 7.6), sharey=True)
 pt = lambda ax, x, y, mk, l, **k: ax.plot(x, np.array(y)*1e12, mk, ls='none', label=l, **k)
 
-# A: temperature, every point moved to I = 0.25 M
-g = np.linspace(10, 43, 34)
-a.plot(g, [eq(t)*1e12 for t in g], color='#bbbbbb', lw=2, ls='--', label='eQuilibrator (temperature slope too steep)')
-a.plot(g, K0*10**vh(g)*1e12, color=GREEN, lw=3.5, label='ΔH = 47 kJ/mol')
+# Anchor eQuilibrator v0.6.0 curve to K0 (12.7 pM) at 25 C and compute its implied dH (kJ/mol)
+eq_25 = eq(25.0)
+eq_10, eq_40 = eq(10.0), eq(40.0)
+implied_dH_eq = -R * np.log(eq_40 / eq_10) / (1.0 / (40.0 + 273.15) - 1.0 / (10.0 + 273.15))
+print(f'eQuilibrator v0.6.0 implied dH (10-40 C, I={IREF} M): {implied_dH_eq:.1f} kJ/mol')
+
+# A: temperature, every point moved to I = 0.25 M (linear y-axis)
+g = np.linspace(10, 43, 60)
+eq_anch = [eq(t) * (K0 / eq_25) * 1e12 for t in g]
+a.plot(g, eq_anch, color='#999999', lw=2.4, ls='--', label=f'equilibrator-api v0.6.0\n(implied ΔH° = {implied_dH_eq:.0f} kJ/mol)')
+a.plot(g, K0*10**vh(g)*1e12, color=GREEN, lw=3.5, label='van \'t Hoff fit\n(ΔH° = 47 kJ/mol)')
 oth = [r for r in d if r['source'][:2] not in ('Ba', 'Bu')]
-pt(a, arr(oth, 'T'), [r['KH']*toI(r) for r in oth], 's', 'Cornell 1979 (grade B)', mfc='white', mec=G, mew=1.4, ms=7)
-pt(a, arr(bu, 'T'), [r['KH']*toI(r) for r in bu], '^', 'Burton 1974 (A), from I 0.012 M', color=ORANGE, mec='white', ms=9)
-pt(a, arr(ba, 'T'), [r['KH']*toI(r) for r in ba], 'o', 'Bäcklin 1958 (A), from I 0.05–0.75 M', color=BLUE, mec='white', ms=9)
-pt(a, [25], [K0], 'o', f'model: {K0*1e12:.1f} pM at 25 °C', mfc='none', mec=GREEN, mew=2.5, ms=14, zorder=5)
-a.set_xlabel('Temperature (°C)'); a.set_ylabel('Keq = [acetaldehyde][NADH][H⁺] / [ethanol][NAD⁺]  (pM)')
-a.set_title(f'Against temperature, all points moved to I {IREF} M', loc='left')
+pt(a, arr(oth, 'T'), [r['KH']*toI(r) for r in oth], 's', 'Cornell 1979 (grade B)', mfc='white', mec=G, mew=1.8, ms=8.5)
+pt(a, arr(bu, 'T'), [r['KH']*toI(r) for r in bu], '^', 'Burton 1974 (A),\nfrom I = 0.012 M', color=ORANGE, mec='white', ms=10.5)
+pt(a, arr(ba, 'T'), [r['KH']*toI(r) for r in ba], 'o', 'Bäcklin 1958 (A),\nfrom I = 0.05–0.75 M', color=BLUE, mec='white', ms=10.0)
+pt(a, [25], [K0], 'o', f'Debye–Hückel fit:\n{K0*1e12:.1f} pM at 25 °C', mfc='none', mec=GREEN, mew=2.8, ms=16, zorder=5)
+a.set_xlabel('Temperature (°C)')
+a.set_ylabel(r'$K_{\mathrm{eq}}$ (pM)')
+a.set_title(f'Against temperature (moved to I = {IREF} M)', loc='left', pad=10)
+a.set_xticks([10, 20, 30, 40])
+a.set_xlim(8, 45)
 
-# B: ionic strength, every point moved to 25 C
-g = np.linspace(0.01, max(arr(ba, 'I')), 75)                                 # from 0.01 M (just below Burton) to Baecklin's top, 0.75 M
-b.plot(g, K0*10**(4*A*(f(g, B) - f(IREF, B)))*1e12, color=GREEN, lw=3.5, label=f'Debye–Hückel, B = {B:.1f} (fitted to Bäcklin)')
-pt(b, arr(ba, 'I'), [r['KH']*toT(r) for r in ba], 'o', 'Bäcklin 1958 (A)', color=BLUE, mec='white', ms=9)
-pt(b, arr(bu, 'I'), [r['KH']*toT(r) for r in bu], '^', 'Burton 1974 (A), as measured, I 0.012 M', mfc='white', mec=ORANGE, mew=1.5, ms=9)
-pt(b, [IREF]*len(bu), [r['KH']*toT(r)*toI(r) for r in bu], '^', f'Burton 1974, corrected to I {IREF} M', color=ORANGE, mec='white', ms=9)
-pt(b, [IREF], [K0], 'o', f'model: {K0*1e12:.1f} pM at I {IREF} M', mfc='none', mec=GREEN, mew=2.5, ms=14, zorder=5)
-b.set_xlabel('Ionic strength (M)'); b.set_title('Against ionic strength, all points moved to 25 °C', loc='left')
+# B: ionic strength, every point moved to 25 C (linear y-axis)
+g = np.linspace(0.01, max(arr(ba, 'I')), 75)
+b.plot(g, K0*10**(4*A*(f(g, B) - f(IREF, B)))*1e12, color=GREEN, lw=3.5, label=f'Debye–Hückel fit (B = {B:.1f})')
+pt(b, arr(ba, 'I'), [r['KH']*toT(r) for r in ba], 'o', 'Bäcklin 1958 (A)', color=BLUE, mec='white', ms=10.0)
+pt(b, arr(bu, 'I'), [r['KH']*toT(r) for r in bu], '^', 'Burton 1974 (A),\nmeasured (I = 0.012 M)', mfc='white', mec=ORANGE, mew=2.0, ms=10.5)
+pt(b, [IREF]*len(bu), [r['KH']*toT(r)*toI(r) for r in bu], '^', f'Burton 1974,\nmoved to I = {IREF} M', color=ORANGE, mec='white', ms=10.5)
+pt(b, [IREF], [K0], 'o', f'Debye–Hückel fit:\n{K0*1e12:.1f} pM at I = {IREF} M', mfc='none', mec=GREEN, mew=2.8, ms=16, zorder=5)
+b.set_xlabel('Ionic strength (M)')
+b.set_ylabel(r'$K_{\mathrm{eq}}$ (pM)')
+b.set_title('Against ionic strength (moved to 25 °C)', loc='left', pad=10)
+b.set_xticks([0.0, 0.2, 0.4, 0.6, 0.8])
+b.set_xlim(-0.03, 0.80)
 
+ymax = max(max(eq_anch), max(K0*10**vh(43)*1e12, 42))
+ylim_top = 50 if ymax > 45 else 45
 for x, lab in ((a, 'A'), (b, 'B')):
-    x.set_yscale('log'); x.set_yticks([2, 5, 10, 20, 50]); x.set_yticklabels(['2', '5', '10', '20', '50']); x.minorticks_off()
-    x.set_ylim(2, 80); x.legend(frameon=False, fontsize=8.5, loc='upper left')
-    x.text(-.08, 1.06, lab, transform=x.transAxes, fontsize=15, fontweight='bold', va='bottom')
-fig.tight_layout(); fig.savefig(_P.FIGURES_DIR / 'fig1_keq.png', dpi=150, facecolor='white')
+    x.set_ylim(0, ylim_top)
+    x.set_yticks(np.arange(0, ylim_top + 1, 10))
+    x.legend(frameon=False, fontsize=13.5, loc='center left', bbox_to_anchor=(1.03, 0.50), labelspacing=0.75, handletextpad=0.6)
+    x.text(-.11, 1.06, lab, transform=x.transAxes, fontsize=21, fontweight='bold', va='bottom')
+fig.subplots_adjust(left=0.095, right=0.635, top=0.92, bottom=0.09, hspace=0.46)
+fig.savefig(_P.FIGURES_DIR / 'fig1_keq.png', dpi=300, facecolor='white')

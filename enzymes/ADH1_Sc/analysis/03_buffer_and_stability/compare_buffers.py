@@ -75,16 +75,17 @@ with open(_P.RESULTS_DIR / 'direct_tests.csv', 'w', newline='', encoding='utf-8'
 print(open(_P.RESULTS_DIR / 'direct_tests.csv', encoding='utf-8').read())
 print('each Iowa series against phosphate + KCl:', {k: (round(GP[k]/at('Gould 1988', k), 2), round(GP[k]/at('Plapp 2023/24', k), 2)) for k in KS})
 
-# ---------- figure ----------
-G = '#666666'; plt.rcParams.update({'font.size': 9, 'axes.edgecolor': '#bbbbbb', 'xtick.color': G, 'ytick.color': G, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#eeeeee', 'axes.axisbelow': True})
+# ---------- figure (FEBS Journal 2-col = 7.09 in: width 14.0 in -> >=20 pt = >=10 pt printed) ----------
+G = '#555555'; plt.rcParams.update({'font.family': 'sans-serif', 'font.size': 20.0, 'axes.titlesize': 19.0, 'axes.labelsize': 19.5, 'xtick.labelsize': 19.0, 'ytick.labelsize': 19.0, 'axes.edgecolor': '#bbbbbb', 'xtick.color': G, 'ytick.color': G, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.color': '#eeeeee', 'axes.axisbelow': True})
 ST = {P: ('#257de0', 'o'), PP: ('#00b894', '^'), PK: ('#f47230', 's'), GL: ('#9b59b6', 'D')}
-fig, axs = plt.subplots(2, 4, figsize=(15, 7.4))
+fig, axs = plt.subplots(2, 4, figsize=(14.0, 8.8))
 for ax, k in zip(axs.flat, KS):
-    ax.axhline(1, color='#999999', lw=1)
+    ax.axhline(1, color='#999999', lw=1.2)
     for p in P_:
         if p['k'] != k: continue
-        c, mk = ST[p['b']]; bad = p['src'] in BAD or (k in ('V1', 'V2') and (p['tier'] == 'C' or p['src'] == 'Hayes & Velick 1954')); ax.plot(p['I'], np.exp(p['y']), mk, color='white' if bad else c, mec=c if bad else 'white', mew=1.3 if bad else .8, ms=8)
-    ax.set_yscale('log'); ax.set_ylim(.05, 6); ax.set_yticks([.1, .2, .5, 1, 2, 5]); ax.set_yticklabels(['0.1', '0.2', '0.5', '1', '2', '5']); ax.minorticks_off(); ax.set_xlim(0, .34); ax.set_title(NAME[k], loc='left', fontsize=10); ax.set_xlabel('Ionic strength (M)')
+        c, mk = ST[p['b']]; bad = p['src'] in BAD or (k in ('V1', 'V2') and (p['tier'] == 'C' or p['src'] == 'Hayes & Velick 1954')); ax.plot(p['I'], np.exp(p['y']), mk, color='white' if bad else c, mec=c if bad else 'white', mew=1.6 if bad else .9, ms=9.5)
+    ax.set_yscale('log'); ax.set_ylim(.05, 6); ax.set_yticks([.1, .3, 1, 3]); ax.set_yticklabels(['0.1', '0.3', '1', '3']); ax.minorticks_off(); ax.set_xlim(0, .34); ax.set_xticks([0.0, 0.1, 0.2, 0.3]); ax.set_title(NAME[k], loc='left', pad=8); ax.set_xlabel('Ionic strength (M)')
 for ax in axs[:, 0]: ax.set_ylabel('Value / consensus')
-h = [plt.Line2D([], [], color=c, marker=mk, ls='none', ms=8, label=b) for b, (c, mk) in ST.items()] + [plt.Line2D([], [], color=G, marker='o', mfc='white', ls='none', ms=8, label='known outlier, or rate of weak source (not used)')]
-fig.suptitle('ADH1 constants against ionic strength and buffer, every source moved to pH 7.3 and 30 °C', x=.01, ha='left', fontsize=12, fontweight='bold'); fig.legend(handles=h, loc='upper left', bbox_to_anchor=(.005, .968), ncol=5, frameon=False); fig.tight_layout(rect=(0, 0, 1, .94)); fig.savefig(_P.FIGURES_DIR / 'figS4_buffer_ionic_strength.png', dpi=150, facecolor='white')
+SH_B = {P: 'Phosphate', PP: 'PPi + phosphate', PK: 'Phosphate + KCl', GL: 'PPi/Pi + glycine'}
+h = [plt.Line2D([], [], color=c, marker=mk, ls='none', ms=10, label=SH_B[b]) for b, (c, mk) in ST.items()] + [plt.Line2D([], [], color=G, marker='o', mfc='white', ls='none', ms=10, mew=1.6, label='Outlier / excluded rate')]
+fig.suptitle('Normalized ADH1 constants vs. ionic strength and buffer (pH 7.3, 30 °C)', x=.01, ha='left', fontsize=22.0, fontweight='bold'); fig.legend(handles=h, loc='upper left', bbox_to_anchor=(.008, .945), ncol=3, frameon=False, fontsize=17.0); fig.tight_layout(rect=(0, 0, 1, .86)); fig.savefig(_P.FIGURES_DIR / 'figS4_buffer_ionic_strength.png', dpi=300, facecolor='white'); plt.close(fig)

@@ -247,9 +247,15 @@ def main():
 
     # ---------- Main Figure 2: 2-panel quantitative model comparison ----------
     G = "#555555"
+    # FEBS Journal 2-column width (180 mm = 7.09 in): width = 10.6 in -> >=15 pt = >=10 pt printed
     plt.rcParams.update(
         {
-            "font.size": 9.5,
+            "font.family": "sans-serif",
+            "font.size": 15.0,
+            "axes.titlesize": 15.5,
+            "axes.labelsize": 15.5,
+            "xtick.labelsize": 14.8,
+            "ytick.labelsize": 14.5,
             "axes.edgecolor": "#bbbbbb",
             "xtick.color": G,
             "ytick.color": G,
@@ -261,7 +267,7 @@ def main():
         }
     )
 
-    fig, (axA, axB) = plt.subplots(1, 2, figsize=(11.8, 4.8))
+    fig, (axA, axB) = plt.subplots(1, 2, figsize=(10.6, 5.1))
 
     # Panel A: Implied V2/V1 catalytic ratio (showing the Teusink/BioModels 31.9x distortion)
     a_labels = [
@@ -283,24 +289,25 @@ def main():
     a_cols = ["#00b894", "#55efc4", "#257de0", "#6c5ce7", "#e74c3c", "#f47230"]
     y_pos = np.arange(len(a_labels))
     bars = axA.barh(y_pos, a_vals, color=a_cols, edgecolor="white", height=0.60)
-    axA.axvspan(4.5, 10.5, color="#00b894", alpha=0.11, label="Measured range (pH 6.8–7.3)")
+    axA.axvspan(4.5, 10.5, color="#00b894", alpha=0.11, label="Measured (pH 6.8–7.3)")
     for bar, v in zip(bars, a_vals):
         axA.text(
-            v + 0.65,
+            v + 0.7,
             bar.get_y() + bar.get_height() / 2,
             f"{v:.1f}×",
             va="center",
-            fontsize=8.8,
+            fontsize=14.0,
             fontweight="bold",
             color="#222222",
         )
     axA.set_yticks(y_pos)
-    axA.set_yticklabels(a_labels, fontsize=8.6)
+    axA.set_yticklabels(a_labels, fontsize=13.5)
     axA.invert_yaxis()
-    axA.set_xlim(0, 38.5)
-    axA.set_xlabel("Implied catalytic ratio V₂ / V₁", fontsize=9.5)
-    axA.set_title("A. Forward/reverse catalytic ratio distortion", loc="left", fontweight="bold", fontsize=10.5)
-    axA.legend(frameon=True, facecolor="white", edgecolor="#dddddd", fontsize=8.2, loc="upper right")
+    axA.set_xlim(0, 41.0)
+    axA.set_xticks([0, 10, 20, 30, 40])
+    axA.set_xlabel("Implied catalytic ratio V₂ / V₁")
+    axA.set_title("A. Catalytic ratio distortion", loc="left", fontweight="bold", pad=10)
+    axA.legend(frameon=True, facecolor="white", edgecolor="#dddddd", fontsize=12.5, loc="center right")
 
     # Panel B: High-ethanol product inhibition of saturating acetaldehyde reduction (0 to 1100 mM ethanol)
     etoh_grid = np.linspace(0.0, 1100.0, 220)
@@ -317,86 +324,47 @@ def main():
         dd_pH595,
         color="#888888",
         alpha=0.14,
-        label="Dickenson & Dickinson 1978 (pH 5.95–8.0, 25 °C)",
+        label="Dickenson 1978 (pH 5.95–8.0)",
         zorder=1,
     )
 
     curve_specs = [
-        ("Consensus ADH1_Sc (partial: $K_{ib}$=49.6, $K_{ib2}$=181 mM)", cons_73, eval_ordered_bibi, "#00b894", "-", 2.5),
-        ("Gould & Plapp 1990 (complete: $K_{ib}$=120 mM)", gould, eval_ordered_bibi, "#257de0", "--", 1.9),
-        ("Teusink 2000 / Smallbone 2013 ($K_{ib}$=90 mM)", teusink, eval_teusink_family, "#f47230", "-.", 2.0),
-        ("Hynne 2001 (no EtOH inhibition)", hynne, eval_hynne, "#7f8c8d", ":", 1.9),
+        ("ADH1_Sc (partial)", cons_73, eval_ordered_bibi, "#00b894", "-", 2.8),
+        ("Gould 1990 (complete)", gould, eval_ordered_bibi, "#257de0", "--", 2.2),
+        ("Teusink / Smallbone", teusink, eval_teusink_family, "#f47230", "-.", 2.2),
+        ("Hynne 2001 (no inhib.)", hynne, eval_hynne, "#7f8c8d", ":", 2.2),
     ]
     for lab, c, fn, col, ls, lw in curve_specs:
         rates = np.abs(fn(c, etoh_grid, P_sat, Q_sat, A_zero))
         axB.plot(etoh_grid, rates / rates[0], ls=ls, color=col, lw=lw, label=lab, zorder=3)
 
     # Experimental datasets near neutral pH:
-    # 1. Dickenson & Dickinson 1978 Fig. 3a (25 C, pH 7.05; 8 measured ethanol concentrations, 32-1080 mM)
     dd78_25_B = np.array([32.4, 64.8, 97.2, 130.0, 270.0, 540.0, 810.0, 1080.0])
     dd78_25_r = np.array([0.654, 0.559, 0.500, 0.466, 0.362, 0.313, 0.286, 0.292])
-    axB.scatter(
-        dd78_25_B,
-        dd78_25_r,
-        color="#191919",
-        edgecolor="white",
-        linewidth=0.6,
-        marker="D",
-        s=44,
-        zorder=6,
-        label="Dickenson & Dickinson 1978 (pH 7.05, 25 °C)",
-    )
+    axB.scatter(dd78_25_B, dd78_25_r, color="#191919", edgecolor="white", linewidth=0.7, marker="D", s=56, zorder=6, label="Dickenson 1978 (25 °C)")
 
-    # 2. Dickenson & Dickinson 1978 Table 2 (13.5 C, pH 7.05; direct tabulated phi0',app at 0, 0.54, 1.08 M)
     dd78_13_B = np.array([540.0, 1080.0])
     dd78_13_r = np.array([0.00054 / 0.0019, 0.00054 / 0.0021])
-    axB.scatter(
-        dd78_13_B,
-        dd78_13_r,
-        facecolor="white",
-        edgecolor="#191919",
-        linewidth=1.3,
-        marker="s",
-        s=44,
-        zorder=6,
-        label="Dickenson & Dickinson 1978 (pH 7.05, 13.5 °C)",
-    )
+    axB.scatter(dd78_13_B, dd78_13_r, facecolor="white", edgecolor="#191919", linewidth=1.6, marker="s", s=56, zorder=6, label="Dickenson 1978 (13.5 °C)")
 
-    # 3. Gould 1988 / Gould & Plapp 1990 raw rates (30 C, pH 7.3; thesis Fig. 7A / KPADH1C extrapolated V2_app, NADH-corrected)
     gould_B = np.array([63.0, 125.0, 250.0])
     gould_r = np.array([0.644, 0.552, 0.466])
-    axB.scatter(
-        gould_B,
-        gould_r,
-        facecolor="#ffffff",
-        edgecolor="#257de0",
-        linewidth=1.3,
-        marker="o",
-        s=44,
-        zorder=5,
-        label="Gould 1988 raw rates (pH 7.3, 30 °C)",
-    )
+    axB.scatter(gould_B, gould_r, facecolor="#ffffff", edgecolor="#257de0", linewidth=1.6, marker="o", s=56, zorder=5, label="Gould 1988 (30 °C)")
 
-    axB.set_xlabel("Ethanol concentration (mM)", fontsize=9.5)
-    axB.set_ylabel(r"Relative max acetaldehyde-reduction rate ($V_{2,\mathrm{app}} / V_2$)", fontsize=9.5)
-    axB.set_ylim(0, 1.10)
-    axB.set_xlim(-15, 1125)
-    axB.set_title("B. High-ethanol product inhibition (saturating substrates)", loc="left", fontweight="bold", fontsize=10.5)
-    axB.legend(frameon=True, facecolor="white", edgecolor="#dddddd", fontsize=7.5, loc="upper right", bbox_to_anchor=(0.99, 0.90))
+    axB.set_xlabel("Ethanol concentration (mM)")
+    axB.set_ylabel(r"Relative rate ($V_{2,\mathrm{app}} / V_2$)")
+    axB.set_ylim(0, 1.12)
+    axB.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    axB.set_xlim(-20, 1130)
+    axB.set_xticks([0, 250, 500, 750, 1000])
+    axB.set_title("B. High-ethanol inhibition", loc="left", fontweight="bold", pad=10)
+    axB.legend(frameon=True, facecolor="white", edgecolor="#dddddd", fontsize=10.8, loc="upper right", bbox_to_anchor=(0.99, 0.96), labelspacing=0.35)
 
-    fig.suptitle(
-        "Quantitative comparison of published yeast ADH1 kinetic models",
-        x=0.015,
-        ha="left",
-        fontsize=11.5,
-        fontweight="bold",
-    )
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout(w_pad=1.6)
     fig_path = _P.FIGURES_DIR / "fig3_existing_models.png"
     fig.savefig(fig_path, dpi=300, facecolor="white")
     ms_fig_dir = _P.FIGURES_DIR
     if ms_fig_dir.exists():
-        pass
         fig.savefig(ms_fig_dir / "fig3_existing_models.svg", facecolor="white")
     plt.close(fig)
     print(f"\nSaved {out_csv}, {fig_path}, and manuscript/figures/fig2_existing_models.png")

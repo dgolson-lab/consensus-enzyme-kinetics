@@ -1,6 +1,6 @@
 # Yeast ADH1 Kinetic Models (`ADH1_Sc`)
 
-All 15 Antimony kinetic models described in the manuscript live in one self-contained file, **`ADH1_Sc.ant`**, accompanied by SBML Level 3 Version 2 exports of the two primary consensus models (`ADH1_Sc.xml` and `ADH1_Sc_constants_only.xml`). All models use consistent units (`mM`, `s`, `°C`, `kJ mol⁻¹`).
+All 15 Antimony kinetic models described in the manuscript live in one self-contained file, **`ADH1_Sc.ant`**, accompanied by SBML Level 3 Version 2 exports of the two primary consensus models (`ADH1_Sc.xml` and `ADH1_Sc_constants_only.xml`). All models use consistent units (`mM`, `s`, `°C`, `kJ mol⁻¹`). The primary consensus model (`ADH1_Sc.xml`) is deposited in BioModels under accession **[MODEL2612160001](https://www.ebi.ac.uk/biomodels/MODEL2612160001)**.
 
 Run `python verify_models.py` to validate all 15 Antimony models, modular imports, the protein-to-active-site helper function, Haldane equilibrium zero-flux, and both SBML exports in Tellurium.
 
